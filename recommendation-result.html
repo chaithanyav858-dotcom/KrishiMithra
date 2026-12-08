@@ -48,10 +48,16 @@
         <a href="recommendation.html" class="btn btn-outline btn-sm">
           ← Back to Soil Inputs / ಹೊಸ ಪರಿಶೀಲನೆ
         </a>
-        <div style="display: flex; gap: 8px;">
-          <a href="history.html" class="btn btn-outline btn-sm">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span id="firebase-sync-status" class="badge" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;">
+            ☁️ Syncing to Firebase...
+          </span>
+          <button type="button" id="btn-save-history" class="btn btn-primary btn-sm">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
             <span>Save to History / ಉಳಿಸಿ</span>
+          </button>
+          <a href="history.html" class="btn btn-outline btn-sm">
+            <span>View History →</span>
           </a>
         </div>
       </div>
@@ -401,8 +407,11 @@
     </div>
   </footer>
 
-  <!-- Include AgriEngine Script -->
+  <!-- Include AgriEngine & Firebase Scripts -->
   <script src="js/agriEngine.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebaseClient.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
       // 1. Parse URL Search Params
@@ -555,10 +564,14 @@
       document.getElementById('btn-view-weather').href = weatherUrl;
       document.getElementById('btn-proceed-irrigation').href = irrigationUrl;
 
-      // 4. AUTOMATIC WEATHER & IRRIGATION ADVISORY GENERATION
+      // 4. AUTOMATIC WEATHER & IRRIGATION ADVISORY GENERATION + FIREBASE SAVE
+      let derivedAdvice = null;
+      let derivedWeather = null;
       try {
         const weatherData = await fetchDistrictWeather(location);
+        derivedWeather = weatherData;
         const advice = getCropAgroAdvice(crop, soilType, weatherData);
+        derivedAdvice = advice;
 
         // Update Checklist Step 2 & 3 with Live Derived Values
         document.getElementById('step-2-en').innerText = advice.sprayAdvisory.summaryEn;
@@ -632,6 +645,93 @@
 
       } catch (err) {
         console.error('Error generating automated weather and irrigation advice:', err);
+      }
+
+      // 5. Save Consultation Record to Firebase Firestore (krishimithra07)
+      const syncStatusEl = document.getElementById('firebase-sync-status');
+      const saveBtn = document.getElementById('btn-save-history');
+
+      async function saveCurrentEvaluationToFirebase(isManual) {
+        if (typeof KrishiDB === 'undefined' || !KrishiDB.isConnected()) {
+          if (syncStatusEl) syncStatusEl.innerText = '⚠️ Offline Mode (Not Synced)';
+          return;
+        }
+        try {
+          if (saveBtn && isManual) {
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<span>Saving to Firebase...</span>';
+          }
+          const recPayload = {
+            crop,
+            kannadaName: profile.kannadaName,
+            score,
+            isMLModel,
+            location,
+            district: locInfo.district,
+            taluk: locInfo.taluk || locInfo.district,
+            soilType,
+            season,
+            nitrogen,
+            phosphorus,
+            potassium,
+            ph,
+            temperature: derivedAdvice ? derivedAdvice.weather.temperature : (derivedWeather ? derivedWeather.temperature : null),
+            humidity: derivedAdvice ? derivedAdvice.weather.humidity : null,
+            rainChance: derivedAdvice ? derivedAdvice.weather.rainChance : null,
+            weatherSummary: derivedAdvice ? `${derivedAdvice.weather.temperature}°C, ${derivedAdvice.weather.conditionText}` : '',
+            sprayStatus: derivedAdvice ? derivedAdvice.sprayAdvisory.badgeText : '',
+            irrigationBadge: derivedAdvice ? derivedAdvice.irrigationDirective.badgeEn : 'Irrigate as Needed',
+            irrigationHeadline: derivedAdvice ? derivedAdvice.irrigationDirective.headlineEn : '',
+            irrigationStatus: derivedAdvice ? derivedAdvice.irrigationDirective.status : 'irrigate',
+            waterNeedMm: derivedAdvice ? derivedAdvice.irrigationDirective.waterNeedMm : 0,
+            queryUrl: window.location.search
+          };
+
+          await KrishiDB.saveRecommendation(recPayload);
+
+          if (syncStatusEl) {
+            syncStatusEl.innerText = '🔥 Saved to Firebase (krishimithra07)';
+            syncStatusEl.style.background = '#dcfce7';
+            syncStatusEl.style.color = '#166534';
+            syncStatusEl.style.borderColor = '#86efac';
+          }
+          if (saveBtn) {
+            saveBtn.innerHTML = '<span>✓ Saved in History</span>';
+            saveBtn.disabled = false;
+          }
+        } catch (err) {
+          console.warn('Firebase save error:', err);
+          if (syncStatusEl) {
+            syncStatusEl.innerText = '⚠️ Firebase Sync Error';
+            syncStatusEl.style.background = '#fee2e2';
+            syncStatusEl.style.color = '#991b1b';
+          }
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = '<span>Retry Save to History</span>';
+          }
+        }
+      }
+
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => saveCurrentEvaluationToFirebase(true));
+      }
+
+      // Auto-save new evaluations once per browser tab query string (unless opened from history)
+      const fromHistory = params.get('fromHistory') === '1';
+      if (window.location.search && !fromHistory) {
+        const dedupeKey = 'km_saved_' + window.location.search + '_' + (typeof KrishiDB !== 'undefined' ? KrishiDB.getSessionFarmer().email : 'demo');
+        if (!sessionStorage.getItem(dedupeKey)) {
+          await saveCurrentEvaluationToFirebase(false);
+          sessionStorage.setItem(dedupeKey, '1');
+        } else if (syncStatusEl) {
+          syncStatusEl.innerText = '🔥 Saved to Firebase (krishimithra07)';
+          syncStatusEl.style.background = '#dcfce7';
+          syncStatusEl.style.color = '#166534';
+          syncStatusEl.style.borderColor = '#86efac';
+        }
+      } else if (syncStatusEl) {
+        syncStatusEl.innerText = fromHistory ? '📂 Loaded from Firebase History' : '🔥 Firebase Connected';
       }
     });
   </script>

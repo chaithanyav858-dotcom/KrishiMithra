@@ -57,7 +57,7 @@
         <p style="font-size: 0.8rem; color: var(--amber-800); line-height: 1.4; margin-bottom: 16px;">
           Instant access preloaded with farmer <strong>Ramesh Patil (Hassan)</strong>, 2 active farm plots, and consultation history.
         </p>
-        <a href="dashboard.html" class="btn btn-amber" style="width: 100%; padding: 12px; font-size: 0.9rem;">
+        <a href="dashboard.html" id="btn-demo-login" class="btn btn-amber" style="width: 100%; padding: 12px; font-size: 0.9rem;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <span>Continue as Ramesh Patil (Hassan)</span>
         </a>
@@ -70,17 +70,19 @@
             Farmer Sign In / ಲಾಗಿನ್
           </h2>
           <p style="font-size: 0.82rem; color: var(--gray-500);">
-            Access your registered farm plots, soil records, and saved advice.
+            Access your registered farm plots, soil records, and saved advice from Firebase.
           </p>
         </div>
 
-        <form action="dashboard.html" method="get">
+        <div id="login-alert" style="display: none; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; margin-bottom: 16px;"></div>
+
+        <form id="login-form">
           <div class="form-group">
             <label class="form-label">
               <span>Email Address / ಇಮೇಲ್</span>
               <span class="req">*</span>
             </label>
-            <input type="email" class="form-input" required value="demo@krishimitra.agr" placeholder="farmer@example.com">
+            <input type="email" id="login-email" class="form-input" required value="demo@krishimitra.agr" placeholder="farmer@example.com">
           </div>
 
           <div class="form-group">
@@ -88,7 +90,7 @@
               <span>Password / ಪಾಸ್‌ವರ್ಡ್</span>
               <span class="req">*</span>
             </label>
-            <input type="password" class="form-input" required value="Demo@123" placeholder="••••••••">
+            <input type="password" id="login-password" class="form-input" required value="Demo@123" placeholder="••••••••">
           </div>
 
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; font-size: 0.8rem;">
@@ -96,10 +98,10 @@
               <input type="checkbox" checked style="accent-color: var(--agri-primary);">
               <span>Remember this device</span>
             </label>
-            <a href="#" style="color: var(--agri-primary); font-weight: 700;">Forgot password?</a>
+            <span style="color: var(--agri-primary); font-weight: 700;">🔥 Firebase Synced</span>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 0.95rem;">
+          <button type="submit" id="btn-login-submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 0.95rem;">
             <span>Sign In to Dashboard</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </button>
@@ -120,9 +122,62 @@
   <footer class="site-footer">
     <div class="container footer-bottom" style="border: 0; padding-top: 0;">
       <div>KrishiMitra • Department of CSE, Malnad College of Engineering, Hassan</div>
-      <div>Pure HTML & CSS Implementation</div>
+      <div>Firebase Firestore Integration (krishimithra07)</div>
     </div>
   </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebaseClient.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const demoBtn = document.getElementById('btn-demo-login');
+      const form = document.getElementById('login-form');
+      const alertBox = document.getElementById('login-alert');
+      const submitBtn = document.getElementById('btn-login-submit');
+
+      function showAlert(msg, isError) {
+        alertBox.style.display = 'block';
+        alertBox.style.background = isError ? '#fee2e2' : '#dcfce7';
+        alertBox.style.color = isError ? '#991b1b' : '#166534';
+        alertBox.style.border = isError ? '1px solid #fca5a5' : '1px solid #86efac';
+        alertBox.innerText = msg;
+      }
+
+      if (demoBtn) {
+        demoBtn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          demoBtn.style.opacity = '0.7';
+          try {
+            await KrishiDB.loginDemoFarmer();
+            window.location.href = 'dashboard.html';
+          } catch (err) {
+            window.location.href = 'dashboard.html';
+          }
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('login-email').value.trim();
+          const password = document.getElementById('login-password').value;
+          submitBtn.disabled = true;
+          submitBtn.innerText = 'Verifying in Firebase...';
+
+          try {
+            await KrishiDB.loginFarmer({ email, password });
+            showAlert('Signed in! Redirecting to dashboard...', false);
+            window.location.href = 'dashboard.html';
+          } catch (err) {
+            showAlert(err.message || 'Sign in failed.', true);
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'Sign In to Dashboard';
+          }
+        });
+      }
+    });
+  </script>
 
 </body>
 </html>

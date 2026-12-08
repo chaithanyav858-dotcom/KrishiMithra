@@ -34,7 +34,7 @@
       </nav>
 
       <div class="nav-cta">
-        <a href="login.html" class="btn btn-outline btn-sm">Sign Out</a>
+        <a href="login.html" id="btn-nav-signout" class="btn btn-outline btn-sm">Sign Out</a>
       </div>
     </div>
   </header>
@@ -59,20 +59,20 @@
           </p>
         </div>
 
-        <span class="badge badge-demo">Demo Farmer Account</span>
+        <span id="profile-account-badge" class="badge badge-demo">Firebase Synced (krishimithra07)</span>
       </div>
 
       <!-- Farmer Credentials Card -->
       <div class="card" style="padding: 28px;">
         <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 24px;">
-          <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--agri-primary), var(--agri-deep)); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 900;">
+          <div id="profile-initials" style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--agri-primary), var(--agri-deep)); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 900;">
             RP
           </div>
           <div>
-            <h2 style="font-size: 1.4rem; font-weight: 900; color: var(--gray-900);">
-              Ramesh Patil / ರಮೇಶ್ ಪಾಟೀಲ್
+            <h2 id="profile-display-name" style="font-size: 1.4rem; font-weight: 900; color: var(--gray-900);">
+              Ramesh Patil
             </h2>
-            <div style="font-size: 0.85rem; color: var(--gray-500); margin-top: 2px;">
+            <div id="profile-display-meta" style="font-size: 0.85rem; color: var(--gray-500); margin-top: 2px;">
               demo@krishimitra.agr • Member since 2026
             </div>
           </div>
@@ -81,65 +81,67 @@
         <div class="grid-2">
           <div class="form-group">
             <label class="form-label">Full Name</label>
-            <input type="text" class="form-input" value="Ramesh Patil" readonly style="background: #f5f5f5;">
+            <input type="text" id="prof-name" class="form-input" value="Ramesh Patil" readonly style="background: #f5f5f5;">
           </div>
           <div class="form-group">
             <label class="form-label">Email</label>
-            <input type="email" class="form-input" value="demo@krishimitra.agr" readonly style="background: #f5f5f5;">
+            <input type="email" id="prof-email" class="form-input" value="demo@krishimitra.agr" readonly style="background: #f5f5f5;">
           </div>
           <div class="form-group">
             <label class="form-label">Primary District</label>
-            <input type="text" class="form-input" value="Hassan, Karnataka" readonly style="background: #f5f5f5;">
+            <input type="text" id="prof-district" class="form-input" value="Hassan, Karnataka" readonly style="background: #f5f5f5;">
           </div>
           <div class="form-group">
             <label class="form-label">Total Land Holding</label>
-            <input type="text" class="form-input" value="6.5 Acres (2 Plots)" readonly style="background: #f5f5f5;">
+            <input type="text" id="prof-land" class="form-input" value="6.5 Acres" readonly style="background: #f5f5f5;">
           </div>
         </div>
       </div>
 
       <!-- Registered Land Plots -->
       <div class="card" style="padding: 28px;">
-        <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--gray-900); margin-bottom: 16px;">
-          Registered Land Plots / ಜಮೀನಿನ ವಿವರಗಳು
-        </h3>
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--gray-900);">
+            Registered Land Plots / ಜಮೀನಿನ ವಿವರಗಳು
+          </h3>
+          <button type="button" id="btn-toggle-add-plot" class="btn btn-primary btn-sm">+ Add Farm Plot</button>
+        </div>
 
-        <div style="display: flex; flex-direction: column; gap: 16px;">
-          <!-- Plot 1 -->
-          <div class="card" style="padding: 18px; border-left: 4px solid var(--agri-primary); background: #fafdf8;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-              <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--gray-900);">
-                Plot A: Hassan Main Farm / ಹಾಸನ ಮುಖ್ಯ ಜಮೀನು
-              </h4>
-              <span class="badge badge-live">Primary Plot</span>
+        <!-- Add Plot Form -->
+        <form id="add-plot-form" style="display: none; background: var(--soil-50); border: 1px solid var(--soil-200); padding: 16px; border-radius: var(--radius-md); margin-bottom: 18px;">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Plot Name *</label>
+              <input type="text" id="new-plot-name" class="form-input" required placeholder="e.g. Borewell Plot 2">
             </div>
-            <p style="font-size: 0.82rem; color: var(--gray-600); margin-bottom: 8px;">
-              Location: <strong>Hassan Rural, Karnataka</strong> • Size: <strong>4.5 Acres</strong>
-            </p>
-            <div class="grid-3" style="font-size: 0.78rem; gap: 8px;">
-              <div>Soil Type: <strong>Red Sandy / Loamy Soil</strong></div>
-              <div>Current Crop: <strong>Finger Millet (Ragi • ರಾಗಿ)</strong></div>
-              <div>Water Source: <strong>Borewell & Canal Channel</strong></div>
+            <div class="form-group">
+              <label class="form-label">District *</label>
+              <select id="new-plot-dist" class="form-select" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Area (Acres)</label>
+              <input type="number" step="0.5" id="new-plot-acres" class="form-input" value="3.0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Soil Type</label>
+              <select id="new-plot-soil" class="form-select">
+                <option value="red_loamy">Red Sandy / Loamy</option>
+                <option value="black_regur">Black / Regur</option>
+                <option value="alluvial">Alluvial</option>
+                <option value="laterite">Laterite</option>
+                <option value="clayey">Clayey</option>
+                <option value="loamy">Loamy</option>
+              </select>
             </div>
           </div>
-
-          <!-- Plot 2 -->
-          <div class="card" style="padding: 18px; border-left: 4px solid #854d0e; background: #fffdf5;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-              <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--gray-900);">
-                Plot B: Sakleshpur Estate / ಸಕಲೇಶಪುರ ತೋಟ
-              </h4>
-              <span class="badge badge-demo">Hill Tract</span>
-            </div>
-            <p style="font-size: 0.82rem; color: var(--gray-600); margin-bottom: 8px;">
-              Location: <strong>Sakleshpur, Hassan District</strong> • Size: <strong>2.0 Acres</strong>
-            </p>
-            <div class="grid-3" style="font-size: 0.78rem; gap: 8px;">
-              <div>Soil Type: <strong>Laterite / Forest Humus</strong></div>
-              <div>Current Crop: <strong>Coffee (Arabica • ಕಾಫಿ)</strong></div>
-              <div>Water Source: <strong>Monsoon Rain & Sprinkler</strong></div>
-            </div>
+          <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px;">
+            <button type="button" id="btn-cancel-plot" class="btn btn-outline btn-sm">Cancel</button>
+            <button type="submit" id="btn-save-plot" class="btn btn-primary btn-sm">Save Plot to Firebase</button>
           </div>
+        </form>
+
+        <div id="plots-container" style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="color: var(--gray-500); font-size: 0.85rem;">Loading registered farm plots from Firebase...</div>
         </div>
       </div>
 
@@ -148,7 +150,7 @@
         <a href="dashboard.html" class="btn btn-outline">
           ← Return to Farmer Dashboard
         </a>
-        <a href="login.html" class="btn btn-primary">
+        <a href="login.html" id="btn-bottom-signout" class="btn btn-primary">
           <span>Switch Account / Sign Out</span>
         </a>
       </div>
@@ -159,9 +161,119 @@
   <footer class="site-footer">
     <div class="container footer-bottom" style="border: 0; padding-top: 0;">
       <div>KrishiMitra • Department of CSE, Malnad College of Engineering, Hassan</div>
-      <div>Pure HTML & CSS Implementation</div>
+      <div>Firebase Firestore Integration (krishimithra07)</div>
     </div>
   </footer>
+
+  <script src="js/agriEngine.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebaseClient.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const farmer = await KrishiDB.fetchFarmerProfile();
+      const initials = (farmer.name || 'KM').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+
+      document.getElementById('profile-initials').innerText = initials;
+      document.getElementById('profile-display-name').innerText = farmer.name;
+      document.getElementById('profile-display-meta').innerText = `${farmer.email} • Member since ${farmer.memberSince || '2026'}`;
+      document.getElementById('profile-account-badge').innerText = farmer.isDemo
+        ? 'Demo Farmer Account • Firebase'
+        : '🔥 Verified Farmer • Firebase Firestore';
+
+      document.getElementById('prof-name').value = farmer.name;
+      document.getElementById('prof-email').value = farmer.email;
+      document.getElementById('prof-district').value = `${farmer.district || 'Hassan'}, Karnataka`;
+
+      // Populate District select in Add Plot form
+      const distSelect = document.getElementById('new-plot-dist');
+      if (distSelect && typeof KARNATAKA_DISTRICTS_TALUKS !== 'undefined') {
+        for (const distName of Object.keys(KARNATAKA_DISTRICTS_TALUKS)) {
+          const opt = document.createElement('option');
+          opt.value = distName;
+          opt.innerText = distName;
+          if (distName === (farmer.district || 'Hassan')) opt.selected = true;
+          distSelect.appendChild(opt);
+        }
+      }
+
+      async function renderPlots() {
+        const plots = await KrishiDB.getFarmPlots(farmer.email);
+        const totalAcres = plots.reduce((acc, p) => acc + (parseFloat(p.areaAcres) || 0), 0) || farmer.farmSize || 4.0;
+        document.getElementById('prof-land').value = `${totalAcres} Acres (${plots.length} Plot${plots.length === 1 ? '' : 's'})`;
+
+        const container = document.getElementById('plots-container');
+        if (!plots.length) {
+          container.innerHTML = '<div style="color: var(--gray-500); font-size: 0.85rem;">No plots added yet. Click "+ Add Farm Plot" above!</div>';
+          return;
+        }
+        container.innerHTML = '';
+        plots.forEach(p => {
+          const soilReadable = (p.soilType || 'red_loamy').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.style.padding = '18px';
+          card.style.borderLeft = p.isPrimary ? '4px solid var(--agri-primary)' : '4px solid #854d0e';
+          card.style.background = p.isPrimary ? '#fafdf8' : '#fffdf5';
+          card.innerHTML = `
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+              <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--gray-900);">${p.plotName}</h4>
+              <span class="badge ${p.isPrimary ? 'badge-live' : 'badge-demo'}">${p.isPrimary ? 'Primary Plot' : 'Plot'}</span>
+            </div>
+            <p style="font-size: 0.82rem; color: var(--gray-600); margin-bottom: 8px;">
+              Location: <strong>${p.location || p.district + ', Karnataka'}</strong> • Size: <strong>${p.areaAcres} Acres</strong>
+            </p>
+            <div class="grid-3" style="font-size: 0.78rem; gap: 8px;">
+              <div>Soil Type: <strong>${soilReadable}</strong></div>
+              <div>Current Crop: <strong>${p.currentCrop || 'Seasonal'}</strong></div>
+              <div>Water Source: <strong>${p.waterSource || 'Borewell / Rainfed'}</strong></div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      await renderPlots();
+
+      const addForm = document.getElementById('add-plot-form');
+      document.getElementById('btn-toggle-add-plot').addEventListener('click', () => {
+        addForm.style.display = addForm.style.display === 'none' ? 'block' : 'none';
+      });
+      document.getElementById('btn-cancel-plot').addEventListener('click', () => {
+        addForm.style.display = 'none';
+      });
+      addForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const saveBtn = document.getElementById('btn-save-plot');
+        saveBtn.disabled = true;
+        saveBtn.innerText = 'Saving...';
+        try {
+          await KrishiDB.addFarmPlot({
+            plotName: document.getElementById('new-plot-name').value,
+            district: document.getElementById('new-plot-dist').value,
+            areaAcres: document.getElementById('new-plot-acres').value,
+            soilType: document.getElementById('new-plot-soil').value
+          });
+          addForm.reset();
+          addForm.style.display = 'none';
+          await renderPlots();
+        } catch (err) {
+          alert(err.message);
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.innerText = 'Save Plot to Firebase';
+        }
+      });
+
+      const signOutHandler = (e) => {
+        e.preventDefault();
+        KrishiDB.clearSession();
+        window.location.href = 'login.html';
+      };
+      document.getElementById('btn-nav-signout').addEventListener('click', signOutHandler);
+      document.getElementById('btn-bottom-signout').addEventListener('click', signOutHandler);
+    });
+  </script>
 
 </body>
 </html>
