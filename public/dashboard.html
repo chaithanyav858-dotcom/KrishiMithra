@@ -52,15 +52,15 @@
           <div>
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
               <span class="badge badge-pill">Farmer Dashboard</span>
-              <span class="badge badge-demo">
+              <span id="dash-account-badge" class="badge badge-demo">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                Demo Account (Ramesh Patil)
+                Firebase Synced (krishimithra07)
               </span>
             </div>
-            <h1 style="font-size: 2.1rem; font-weight: 900; line-height: 1.2; margin-bottom: 6px;">
-              Welcome back, Ramesh Patil! / ನಮಸ್ಕಾರ ರಮೇಶ್ ಪಾಟೀಲ್
+            <h1 id="dash-welcome-name" style="font-size: 2.1rem; font-weight: 900; line-height: 1.2; margin-bottom: 6px;">
+              Welcome back, Ramesh Patil! / ನಮಸ್ಕಾರ
             </h1>
-            <p style="font-size: 0.9rem; color: #d1fae5; display: flex; align-items: center; gap: 6px;">
+            <p id="dash-welcome-meta" style="font-size: 0.9rem; color: #d1fae5; display: flex; align-items: center; gap: 6px;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <span>Hassan, Karnataka • Primary Farm: 4.5 Acres (Red Sandy / Loamy Soil)</span>
             </p>
@@ -89,28 +89,28 @@
               <span style="font-size: 0.72rem; color: var(--gray-500);">Open-Meteo Feed</span>
             </div>
             <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px;">
-              <span style="font-size: 2.4rem; font-weight: 900; color: var(--gray-900);">27.2°C</span>
-              <span style="font-size: 0.95rem; font-weight: 700; color: var(--sky-700);">Light Drizzle / ತುಂತುರು ಮಳೆ</span>
+              <span id="dash-weather-temp" style="font-size: 2.4rem; font-weight: 900; color: var(--gray-900);">27.2°C</span>
+              <span id="dash-weather-cond" style="font-size: 0.95rem; font-weight: 700; color: var(--sky-700);">Loading weather...</span>
             </div>
-            <p style="font-size: 0.8rem; color: var(--gray-500); margin-bottom: 16px;">
-              Hassan, Karnataka (Lat: 13.00°N, Lon: 76.10°E)
+            <p id="dash-weather-loc" style="font-size: 0.8rem; color: var(--gray-500); margin-bottom: 16px;">
+              Hassan, Karnataka
             </p>
             <div class="grid-2" style="gap: 10px; font-size: 0.78rem;">
               <div style="background: var(--soil-50); padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--soil-200);">
                 <div style="color: var(--gray-500);">Relative Humidity</div>
-                <div style="font-weight: 800; color: var(--gray-800); margin-top: 2px;">78% (High)</div>
+                <div id="dash-weather-hum" style="font-weight: 800; color: var(--gray-800); margin-top: 2px;">--%</div>
               </div>
               <div style="background: var(--soil-50); padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--soil-200);">
                 <div style="color: var(--gray-500);">Rain Probability</div>
-                <div style="font-weight: 800; color: var(--sky-700); margin-top: 2px;">65% Today</div>
+                <div id="dash-weather-rain" style="font-weight: 800; color: var(--sky-700); margin-top: 2px;">--% Today</div>
               </div>
             </div>
           </div>
           <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--soil-100); display: flex; align-items: center; justify-content: space-between;">
-            <span style="font-size: 0.75rem; color: var(--amber-900); font-weight: 700; background: var(--amber-100); padding: 3px 8px; rounded: 4px;">
-              Spraying: Risky (Wind 14 km/h)
+            <span id="dash-weather-wind" style="font-size: 0.75rem; color: var(--amber-900); font-weight: 700; background: var(--amber-100); padding: 3px 8px; border-radius: 4px;">
+              Wind: -- km/h
             </span>
-            <a href="weather.html" style="font-size: 0.82rem; font-weight: 700; color: var(--sky-700);">
+            <a id="dash-weather-link" href="weather.html" style="font-size: 0.82rem; font-weight: 700; color: var(--sky-700);">
               Full Forecast →
             </a>
           </div>
@@ -121,23 +121,22 @@
           <div>
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
               <span class="badge badge-live">Latest Advisory</span>
-              <span style="font-size: 0.72rem; color: var(--gray-500);">Oct 16, 2026</span>
+              <span id="dash-latest-date" style="font-size: 0.72rem; color: var(--gray-500);">Firebase Synced</span>
             </div>
             <div style="font-size: 0.8rem; font-weight: 700; color: var(--agri-primary); text-transform: uppercase;">Recommended Crop</div>
-            <div style="font-size: 1.5rem; font-weight: 900; color: var(--gray-900); margin-bottom: 4px;">
-              Finger Millet (Ragi)
+            <div id="dash-latest-crop" style="font-size: 1.5rem; font-weight: 900; color: var(--gray-900); margin-bottom: 4px;">
+              Run Crop Engine
             </div>
-            <div style="font-size: 1.1rem; font-weight: 800; color: var(--agri-primary); margin-bottom: 12px;">
-              • ರಾಗಿ (Ragi)
+            <div id="dash-latest-crop-kn" style="font-size: 1.1rem; font-weight: 800; color: var(--agri-primary); margin-bottom: 12px;">
+              • ಕೃಷಿಮಿತ್ರ ಸಲಹೆ
             </div>
-            <p style="font-size: 0.8rem; color: var(--gray-600); line-height: 1.4;">
-              Ranked highest compatibility for Southern Karnataka Red Loamy soil during Kharif season.
+            <p id="dash-latest-desc" style="font-size: 0.8rem; color: var(--gray-600); line-height: 1.4;">
+              Evaluate your district, taluk, and soil type to save your first crop advisory to Firebase.
             </p>
           </div>
           <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--soil-100); display: flex; align-items: center; justify-content: space-between;">
-            <a href="recommendation-result.html" class="btn btn-primary btn-sm">
-              <span>View Full Checklist / ವಿವರ</span>
-              <span>→</span>
+            <a id="dash-latest-link" href="recommendation.html" class="btn btn-primary btn-sm">
+              <span>View / Evaluate →</span>
             </a>
             <a href="irrigation.html" style="font-size: 0.82rem; font-weight: 700; color: var(--agri-primary);">
               Irrigation Plan →
@@ -174,11 +173,11 @@
             <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--gray-900);">
               Recent Soil & Crop Consultations / ಇತ್ತೀಚಿನ ದಾಖಲೆಗಳು
             </h3>
-            <p style="font-size: 0.8rem; color: var(--gray-500);">
-              Saved agricultural evaluations for Ramesh Patil's registered land plots.
+            <p id="dash-history-sub" style="font-size: 0.8rem; color: var(--gray-500);">
+              Saved agricultural evaluations synced with Firebase Firestore (krishimithra07).
             </p>
           </div>
-          <a href="history.html" class="btn btn-outline btn-sm">View All 7 Records →</a>
+          <a id="dash-history-all-btn" href="history.html" class="btn btn-outline btn-sm">View All Records →</a>
         </div>
 
         <div style="overflow-x: auto;">
@@ -193,58 +192,10 @@
                 <th style="padding: 10px 14px; text-align: right;">Action</th>
               </tr>
             </thead>
-            <tbody>
-              <tr style="border-bottom: 1px solid var(--soil-100);">
-                <td style="padding: 14px; font-weight: 600; color: var(--gray-800);">Oct 16, 2026</td>
-                <td style="padding: 14px;">
-                  <strong style="color: var(--gray-900);">Finger Millet (Ragi)</strong>
-                  <div style="color: var(--agri-primary); font-size: 0.75rem;">• ರಾಗಿ (Ragi)</div>
-                </td>
-                <td style="padding: 14px; color: var(--gray-600);">Red Loamy • Kharif</td>
-                <td style="padding: 14px; color: var(--gray-600);">Hassan, Karnataka</td>
-                <td style="padding: 14px;">
-                  <span style="background: var(--amber-100); color: var(--amber-900); padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 0.72rem;">
-                    Delay Irrigation (Rain)
-                  </span>
-                </td>
-                <td style="padding: 14px; text-align: right;">
-                  <a href="recommendation-result.html" class="btn btn-outline btn-sm">Inspect</a>
-                </td>
-              </tr>
-
-              <tr style="border-bottom: 1px solid var(--soil-100);">
-                <td style="padding: 14px; font-weight: 600; color: var(--gray-800);">Sep 02, 2026</td>
-                <td style="padding: 14px;">
-                  <strong style="color: var(--gray-900);">Maize (Corn)</strong>
-                  <div style="color: var(--agri-primary); font-size: 0.75rem;">• ಮೆಕ್ಕೆಜೋಳ (Maize)</div>
-                </td>
-                <td style="padding: 14px; color: var(--gray-600);">Loamy • Kharif</td>
-                <td style="padding: 14px; color: var(--gray-600);">Hassan, Karnataka</td>
-                <td style="padding: 14px;">
-                  <span style="background: var(--forest-100); color: var(--forest-800); padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 0.72rem;">
-                    Moderate Irrigation
-                  </span>
-                </td>
-                <td style="padding: 14px; text-align: right;">
-                  <a href="recommendation-result.html" class="btn btn-outline btn-sm">Inspect</a>
-                </td>
-              </tr>
-
+            <tbody id="dash-history-tbody">
               <tr>
-                <td style="padding: 14px; font-weight: 600; color: var(--gray-800);">Jul 14, 2026</td>
-                <td style="padding: 14px;">
-                  <strong style="color: var(--gray-900);">Paddy (Rice)</strong>
-                  <div style="color: var(--agri-primary); font-size: 0.75rem;">• ಭತ್ತ (Paddy)</div>
-                </td>
-                <td style="padding: 14px; color: var(--gray-600);">Clayey • Kharif</td>
-                <td style="padding: 14px; color: var(--gray-600);">Hassan Hemavathi Basin</td>
-                <td style="padding: 14px;">
-                  <span style="background: #eff6ff; color: #1e40af; padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 0.72rem;">
-                    Maintain Standing Water
-                  </span>
-                </td>
-                <td style="padding: 14px; text-align: right;">
-                  <a href="recommendation-result.html" class="btn btn-outline btn-sm">Inspect</a>
+                <td colspan="6" style="padding: 24px; text-align: center; color: var(--gray-500);">
+                  Loading consultations from Firebase Firestore...
                 </td>
               </tr>
             </tbody>
@@ -258,9 +209,103 @@
   <footer class="site-footer">
     <div class="container footer-bottom" style="border: 0; padding-top: 0;">
       <div>KrishiMitra • Department of CSE, Malnad College of Engineering, Hassan</div>
-      <div>Pure HTML & CSS Implementation</div>
+      <div>Firebase Firestore Integration (krishimithra07)</div>
     </div>
   </footer>
+
+  <script src="js/agriEngine.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebaseClient.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const farmer = await KrishiDB.fetchFarmerProfile();
+      const soilReadable = (farmer.soilType || 'red_loamy').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+
+      document.getElementById('dash-welcome-name').innerText = `Welcome back, ${farmer.name}! / ನಮಸ್ಕಾರ`;
+      document.getElementById('dash-welcome-meta').querySelector('span').innerText =
+        `${farmer.district || 'Hassan'}, Karnataka • Farm: ${farmer.farmSize || 4.0} Acres (${soilReadable} Soil)`;
+      document.getElementById('dash-account-badge').innerText = farmer.isDemo
+        ? `Demo Account (${farmer.name}) • Firebase`
+        : `🔥 ${farmer.name} • Firebase Connected`;
+      document.getElementById('dash-history-sub').innerText =
+        `Saved agricultural evaluations for ${farmer.name} in Firebase Firestore.`;
+
+      // 1. Fetch Live Weather for farmer's district
+      try {
+        const w = await fetchDistrictWeather(farmer.district || 'Hassan');
+        document.getElementById('dash-weather-temp').innerText = `${w.temperature}°C`;
+        document.getElementById('dash-weather-cond').innerText = `${w.conditionText} / ${w.conditionKn}`;
+        document.getElementById('dash-weather-loc').innerText = `${w.districtName}, Karnataka (Lat: ${w.lat.toFixed(2)}°N, Lon: ${w.lon.toFixed(2)}°E)`;
+        document.getElementById('dash-weather-hum').innerText = `${w.humidity}%`;
+        document.getElementById('dash-weather-rain').innerText = `${w.rainChance}% Today`;
+        document.getElementById('dash-weather-wind').innerText = `Wind: ${w.windSpeed} km/h`;
+        document.getElementById('dash-weather-link').href = `weather.html?location=${encodeURIComponent(farmer.district || 'Hassan')}`;
+      } catch (e) {
+        console.warn('Weather load skipped:', e);
+      }
+
+      // 2. Load Recommendations from Firebase Firestore
+      const recs = await KrishiDB.getRecommendations(5);
+      const tbody = document.getElementById('dash-history-tbody');
+      document.getElementById('dash-history-all-btn').innerText = `View All (${recs.length}) Records →`;
+
+      if (recs.length > 0) {
+        const latest = recs[0];
+        const soilFmt = (latest.soilType || 'red_loamy').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        document.getElementById('dash-latest-date').innerText = latest.createdAt ? new Date(latest.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Recent';
+        document.getElementById('dash-latest-crop').innerText = latest.crop;
+        document.getElementById('dash-latest-crop-kn').innerText = latest.kannadaName ? `• ${latest.kannadaName}` : '';
+        document.getElementById('dash-latest-desc').innerText =
+          `Saved advisory for ${latest.taluk || latest.district}, ${soilFmt} soil during ${(latest.season || 'kharif').toUpperCase()} season.`;
+        const latestHref = latest.queryUrl
+          ? `recommendation-result.html${latest.queryUrl}&fromHistory=1`
+          : `recommendation-result.html?district=${encodeURIComponent(latest.district)}&soilType=${encodeURIComponent(latest.soilType)}&season=${encodeURIComponent(latest.season)}&fromHistory=1`;
+        document.getElementById('dash-latest-link').href = latestHref;
+        document.getElementById('dash-latest-link').innerHTML = '<span>View Full Checklist / ವಿವರ →</span>';
+
+        tbody.innerHTML = '';
+        recs.forEach(rec => {
+          const sFmt = (rec.soilType || 'red_loamy').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+          const dStr = rec.createdAt ? new Date(rec.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : 'Recent';
+          const isDelay = rec.irrigationStatus === 'delay';
+          const badgeStyle = isDelay ? 'background: var(--amber-100); color: var(--amber-900);' : 'background: var(--forest-100); color: var(--forest-800);';
+          const linkUrl = rec.queryUrl
+            ? `recommendation-result.html${rec.queryUrl}&fromHistory=1`
+            : `recommendation-result.html?district=${encodeURIComponent(rec.district || 'Hassan')}&soilType=${encodeURIComponent(rec.soilType || 'red_loamy')}&season=${encodeURIComponent(rec.season || 'kharif')}&fromHistory=1`;
+
+          const tr = document.createElement('tr');
+          tr.style.borderBottom = '1px solid var(--soil-100)';
+          tr.innerHTML = `
+            <td style="padding: 14px; font-weight: 600; color: var(--gray-800);">${dStr}</td>
+            <td style="padding: 14px;">
+              <strong style="color: var(--gray-900);">${rec.crop}</strong>
+              <div style="color: var(--agri-primary); font-size: 0.75rem;">• ${rec.kannadaName || ''}</div>
+            </td>
+            <td style="padding: 14px; color: var(--gray-600);">${sFmt} • ${(rec.season || 'kharif').toUpperCase()}</td>
+            <td style="padding: 14px; color: var(--gray-600);">${rec.taluk ? `${rec.taluk}, ${rec.district}` : (rec.location || rec.district)}</td>
+            <td style="padding: 14px;">
+              <span style="${badgeStyle} padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 0.72rem;">
+                ${rec.irrigationBadge || 'Irrigation Plan'}
+              </span>
+            </td>
+            <td style="padding: 14px; text-align: right;">
+              <a href="${linkUrl}" class="btn btn-outline btn-sm">Inspect</a>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } else {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="padding: 24px; text-align: center; color: var(--gray-600);">
+              No records in Firebase yet for ${farmer.name}. <a href="recommendation.html" style="color: var(--agri-primary); font-weight: 700; text-decoration: underline;">Run a crop recommendation</a> to save your first record!
+            </td>
+          </tr>
+        `;
+      }
+    });
+  </script>
 
 </body>
 </html>

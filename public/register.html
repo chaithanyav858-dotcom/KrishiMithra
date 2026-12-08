@@ -53,14 +53,16 @@
           </p>
         </div>
 
-        <form action="dashboard.html" method="get">
+        <div id="reg-alert" style="display: none; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; margin-bottom: 16px;"></div>
+
+        <form id="register-form">
           <div class="grid-2">
             <div class="form-group">
               <label class="form-label">
                 <span>Full Name / ಹೆಸರು</span>
                 <span class="req">*</span>
               </label>
-              <input type="text" class="form-input" required placeholder="e.g. Ramesh Patil">
+              <input type="text" id="reg-name" class="form-input" required placeholder="e.g. Ramesh Patil">
             </div>
 
             <div class="form-group">
@@ -68,15 +70,8 @@
                 <span>District / ಜಿಲ್ಲೆ</span>
                 <span class="req">*</span>
               </label>
-              <select class="form-select" required>
+              <select id="reg-district" class="form-select" required>
                 <option value="Hassan" selected>Hassan / ಹಾಸನ</option>
-                <option value="Mandya">Mandya / ಮಂಡ್ಯ</option>
-                <option value="Mysuru">Mysuru / ಮೈಸೂರು</option>
-                <option value="Shivamogga">Shivamogga / ಶಿವಮೊಗ್ಗ</option>
-                <option value="Chikkamagaluru">Chikkamagaluru / ಚಿಕ್ಕಮಗಳೂರು</option>
-                <option value="Belagavi">Belagavi / ಬೆಳಗಾವಿ</option>
-                <option value="Dharwad">Dharwad / ಧಾರವಾಡ</option>
-                <option value="Tumakuru">Tumakuru / ತುಮಕೂರು</option>
               </select>
             </div>
           </div>
@@ -86,7 +81,7 @@
               <span>Email Address / ಇಮೇಲ್</span>
               <span class="req">*</span>
             </label>
-            <input type="email" class="form-input" required placeholder="farmer@krishimitra.agr">
+            <input type="email" id="reg-email" class="form-input" required placeholder="farmer@krishimitra.agr">
           </div>
 
           <div class="grid-2">
@@ -94,14 +89,14 @@
               <label class="form-label">
                 <span>Farm Size (Acres) / ಜಮೀನು (ಎಕರೆ)</span>
               </label>
-              <input type="number" step="0.5" class="form-input" placeholder="4.5" value="4.0">
+              <input type="number" id="reg-size" step="0.5" class="form-input" placeholder="4.5" value="4.0">
             </div>
 
             <div class="form-group">
               <label class="form-label">
                 <span>Primary Soil Type / ಮಣ್ಣಿನ ಪ್ರಕಾರ</span>
               </label>
-              <select class="form-select">
+              <select id="reg-soil" class="form-select">
                 <option value="red_loamy" selected>Red Sandy / Loamy (ಕೆಂಪು ಮಣ್ಣು)</option>
                 <option value="black_regur">Black / Regur (ಕಪ್ಪು / ಎರೇ ಮಣ್ಣು)</option>
                 <option value="alluvial">Alluvial (ಮೆಕ್ಕಲು ಮಣ್ಣು)</option>
@@ -117,10 +112,10 @@
               <span>Create Password / ಪಾಸ್‌ವರ್ಡ್</span>
               <span class="req">*</span>
             </label>
-            <input type="password" class="form-input" required placeholder="Minimum 6 characters">
+            <input type="password" id="reg-password" minlength="6" class="form-input" required placeholder="Minimum 6 characters">
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 0.95rem; margin-top: 10px;">
+          <button type="submit" id="btn-reg-submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 0.95rem; margin-top: 10px;">
             <span>Create Account & Open Dashboard</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </button>
@@ -140,9 +135,66 @@
   <footer class="site-footer">
     <div class="container footer-bottom" style="border: 0; padding-top: 0;">
       <div>KrishiMitra • Department of CSE, Malnad College of Engineering, Hassan</div>
-      <div>Pure HTML & CSS Implementation</div>
+      <div>Firebase Firestore Integration (krishimithra07)</div>
     </div>
   </footer>
+
+  <script src="js/agriEngine.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebaseClient.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const distSelect = document.getElementById('reg-district');
+      if (distSelect && typeof KARNATAKA_DISTRICTS_TALUKS !== 'undefined') {
+        distSelect.innerHTML = '';
+        for (const [distName, distVal] of Object.entries(KARNATAKA_DISTRICTS_TALUKS)) {
+          const opt = document.createElement('option');
+          opt.value = distName;
+          opt.innerText = `${distName} / ${distVal.kannada}`;
+          if (distName === 'Hassan') opt.selected = true;
+          distSelect.appendChild(opt);
+        }
+      }
+
+      const form = document.getElementById('register-form');
+      const alertBox = document.getElementById('reg-alert');
+      const submitBtn = document.getElementById('btn-reg-submit');
+
+      function showAlert(msg, isError) {
+        alertBox.style.display = 'block';
+        alertBox.style.background = isError ? '#fee2e2' : '#dcfce7';
+        alertBox.style.color = isError ? '#991b1b' : '#166534';
+        alertBox.style.border = isError ? '1px solid #fca5a5' : '1px solid #86efac';
+        alertBox.innerText = msg;
+      }
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          submitBtn.disabled = true;
+          submitBtn.innerText = 'Saving Farmer Profile to Firebase...';
+
+          try {
+            await KrishiDB.registerFarmer({
+              name: document.getElementById('reg-name').value,
+              district: document.getElementById('reg-district').value,
+              email: document.getElementById('reg-email').value,
+              farmSize: document.getElementById('reg-size').value,
+              soilType: document.getElementById('reg-soil').value,
+              password: document.getElementById('reg-password').value
+            });
+            showAlert('Account created in Firebase Firestore! Opening dashboard...', false);
+            window.location.href = 'dashboard.html';
+          } catch (err) {
+            showAlert(err.message || 'Registration failed.', true);
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'Create Account & Open Dashboard';
+          }
+        });
+      }
+    });
+  </script>
 
 </body>
 </html>
