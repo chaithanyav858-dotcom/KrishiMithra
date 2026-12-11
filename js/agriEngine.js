@@ -754,16 +754,19 @@ async function fetchDistrictWeather(locationName) {
     zone: locInfo.zone
   };
 
-  const params = new URLSearchParams({
-    location: locationName,
-    lat: String(locInfo.lat),
-    lon: String(locInfo.lon)
-  });
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 8000);
 
   try {
-    const response = await fetch(`/api/weather?${params.toString()}`, {
+    const params = new URLSearchParams({
+      latitude: String(locInfo.lat),
+      longitude: String(locInfo.lon),
+      current: 'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,surface_pressure',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+      timezone: 'auto',
+      forecast_days: '5'
+    });
+    const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`, {
       headers: { Accept: 'application/json' },
       signal: controller.signal
     });
@@ -772,32 +775,40 @@ async function fetchDistrictWeather(locationName) {
       throw new Error(`Weather API returned status ${response.status}`);
     }
 
-    const payload = await response.json();
-    if (!payload.success || !payload.data) {
-      throw new Error(payload.error || 'Weather API returned invalid data');
+    const data = await response.json();
+    const current = data.current;
+    const daily = data.daily;
+    if (!current || !daily || !Array.isArray(daily.time)) {
+      throw new Error('Open-Meteo returned incomplete weather data');
     }
 
-    const data = payload.data;
-    const forecast = Array.isArray(data.forecast) ? data.forecast : [];
-    const condition = decodeWeatherCode(data.conditionCode);
+    const condition = decodeWeatherCode(current.weather_code);
+    const forecast = daily.time.map((date, index) => ({
+      day: index === 0 ? 'Today' : new Date(`${date}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'long' }),
+      date,
+      maxTemp: daily.temperature_2m_max[index],
+      minTemp: daily.temperature_2m_min[index],
+      rainChance: daily.precipitation_probability_max[index] ?? 0,
+      weatherCode: daily.weather_code[index] ?? 0
+    }));
 
     return {
       ...fallbackData,
-      location: data.location || fallbackData.location,
+      location: fallbackData.location,
       districtName: locInfo.district,
       talukName: locInfo.isTaluk ? locInfo.taluk : null,
       kannadaName: locInfo.isTaluk ? locInfo.talukKn : locInfo.districtKn,
       zone: locInfo.zone,
-      lat: data.latitude ?? locInfo.lat,
-      lon: data.longitude ?? locInfo.lon,
-      temperature: data.temperature,
-      apparentTemperature: data.apparentTemperature,
-      humidity: data.humidity,
-      precipitation: data.precipitation,
-      rainChance: data.rainChance,
-      windSpeed: data.windSpeed,
-      pressure: data.pressure ?? 1012,
-      conditionText: data.conditionText || condition.textEn,
+      lat: locInfo.lat,
+      lon: locInfo.lon,
+      temperature: current.temperature_2m,
+      apparentTemperature: current.apparent_temperature,
+      humidity: current.relative_humidity_2m,
+      precipitation: current.precipitation ?? 0,
+      rainChance: forecast[0]?.rainChance ?? 0,
+      windSpeed: current.wind_speed_10m,
+      pressure: current.surface_pressure ?? 1012,
+      conditionText: condition.textEn,
       conditionKn: condition.textKn,
       icon: condition.icon,
       forecast: forecast.map((day, index) => {
@@ -815,8 +826,8 @@ async function fetchDistrictWeather(locationName) {
           icon: dayCondition.icon
         };
       }),
-      isLive: data.providerStatus === 'live-provider',
-      observationTime: data.observationTime || 'Live Model'
+      isLive: true,
+      observationTime: current.time || 'Live Model'
     };
   } catch (error) {
     console.warn('Live weather unavailable; using regional fallback:', error);
