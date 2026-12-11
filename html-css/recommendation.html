@@ -43,88 +43,81 @@
   <main class="main-content">
     <div class="container" style="max-width: 960px; display: flex; flex-direction: column; gap: 28px;">
 
-      <!-- Header Section -->
-      <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--soil-200);">
+      <!-- Hero Header Bar -->
+      <div class="page-hero-bar">
         <div>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <div style="padding: 8px; border-radius: var(--radius-md); background: rgba(45, 106, 79, 0.1); color: var(--agri-primary);">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 22 12 2l10 20H2zM12 6v10M8 14h8"/></svg>
-            </div>
-            <h1 style="font-size: 2rem; font-weight: 900; color: var(--gray-900);">
-              Crop Recommendation / ಬೆಳೆ ಶಿಫಾರಸು
-            </h1>
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+            <span class="badge badge-pill">ICAR + Scikit-Learn ML</span>
+            <span class="badge badge-pill">31 Karnataka Districts</span>
           </div>
-          <p style="font-size: 0.85rem; color: var(--gray-500); margin-top: 6px;">
-            Simple agricultural guidance for your land. Select your district, taluk, soil and season to discover the best crops. / ನಿಮ್ಮ ಜಿಲ್ಲೆ, ತಾಲೂಕು ಮತ್ತು ಮಣ್ಣಿಗೆ ಸೂಕ್ತವಾದ ಬೆಳೆಯನ್ನು ತಿಳಿಯಿರಿ.
+          <h1 style="font-size: 1.9rem; font-weight: 900; line-height: 1.2;">
+            Smart Crop Recommendation Engine
+          </h1>
+          <p style="font-size: 0.88rem; color: #d1fae5; margin-top: 4px;">
+            ಬೆಳೆ ಶಿಫಾರಸು • Enter your district, taluk, soil & season for scientific crop, weather & irrigation guidance.
           </p>
         </div>
+        <a href="history.html" class="btn btn-white btn-sm">
+          <span>Saved History →</span>
+        </a>
+      </div>
 
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <span class="badge badge-demo">Dynamic ICAR Agronomic Model</span>
+      <!-- Compact 4-Step Progress Strip -->
+      <div class="step-strip">
+        <div class="step-pill">
+          <div class="step-pill-num">1</div>
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 800; color: var(--gray-900);">District & Taluk</div>
+            <div style="font-size: 0.7rem; color: var(--gray-500);">ಜಿಲ್ಲೆ ಮತ್ತು ತಾಲೂಕು</div>
+          </div>
+        </div>
+        <div class="step-pill">
+          <div class="step-pill-num">2</div>
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 800; color: var(--gray-900);">Soil & Season</div>
+            <div style="font-size: 0.7rem; color: var(--gray-500);">ಮಣ್ಣು ಮತ್ತು ಬಿತ್ತನೆ ಕಾಲ</div>
+          </div>
+        </div>
+        <div class="step-pill">
+          <div class="step-pill-num">3</div>
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 800; color: var(--gray-900);">N-P-K (Optional)</div>
+            <div style="font-size: 0.7rem; color: var(--gray-500);">ಮಣ್ಣು ಪರೀಕ್ಷೆ ಇದ್ದರೆ ಮಾತ್ರ</div>
+          </div>
+        </div>
+        <div class="step-pill">
+          <div class="step-pill-num">4</div>
+          <div>
+            <div style="font-size: 0.78rem; font-weight: 800; color: var(--gray-900);">Action Plan</div>
+            <div style="font-size: 0.7rem; color: var(--gray-500);">ಬೆಳೆ, ಹವಾಮಾನ, ನೀರಾವರಿ</div>
+          </div>
         </div>
       </div>
 
-      <!-- Quick Preset Selection Helper (Try Different Combinations) -->
-      <div style="background: #ffffff; border: 1px solid var(--soil-200); border-radius: var(--radius-md); padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.8rem;">
-        <span style="font-weight: 700; color: var(--gray-700);">Quick Presets (ವಿವಿಧ ಜಿಲ್ಲೆಗಳ ಪರೀಕ್ಷೆ):</span>
+      <!-- Quick Preset Selection Helper -->
+      <div class="card" style="padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+        <span style="font-size: 0.78rem; font-weight: 800; color: var(--gray-700); text-transform: uppercase; letter-spacing: 0.04em;">
+          Try Regional Presets:
+        </span>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="setPreset('Hassan', 'Channarayapatna', 'red_loamy', 'kharif', 65, 40, 40)">
-            Hassan - Channarayapatna (Ragi)
+          <button type="button" class="preset-btn" onclick="setPreset('Hassan', 'Channarayapatna', 'red_loamy', 'kharif', 65, 40, 40, this)">
+            🌾 Hassan (Ragi)
           </button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="setPreset('Dharwad', 'Hubballi', 'black_regur', 'rabi', 25, 45, 30)">
-            Dharwad - Hubballi (Bengal Gram)
+          <button type="button" class="preset-btn" onclick="setPreset('Kalaburagi', 'Aland', 'black_regur', 'kharif', 28, 60, 30, this)">
+            🌱 Kalaburagi (Tur / Red Gram)
           </button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="setPreset('Belagavi', 'Bailhongal', 'black_regur', 'kharif', 100, 50, 50)">
-            Belagavi - Bailhongal (Cotton)
+          <button type="button" class="preset-btn" onclick="setPreset('Dharwad', 'Hubballi', 'black_regur', 'rabi', 25, 45, 30, this)">
+            🫘 Dharwad (Chickpea)
           </button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="setPreset('Mandya', 'Maddur', 'clayey', 'kharif', 120, 60, 60)">
-            Mandya - Maddur (Paddy)
+          <button type="button" class="preset-btn" onclick="setPreset('Belagavi', 'Bailhongal', 'black_regur', 'kharif', 100, 50, 50, this)">
+            ☁️ Belagavi (Cotton)
           </button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="setPreset('Chikkamagaluru', 'Mudigere', 'laterite', 'whole_year', 90, 50, 90)">
-            Chikkamagaluru - Mudigere (Coffee)
+          <button type="button" class="preset-btn" onclick="setPreset('Mandya', 'Maddur', 'clayey', 'kharif', 120, 60, 60, this)">
+            💧 Mandya (Paddy)
           </button>
-        </div>
-      </div>
-
-      <!-- Simple Farmer Action Guide / ರೈತರಿಗೆ ಸುಲಭ ಸೂಚನೆಗಳು -->
-      <div style="background-color: #f5f9f4; border: 1px solid var(--agri-mist); border-radius: var(--radius-lg); padding: 20px;">
-        <h4 style="font-size: 0.82rem; font-weight: 800; color: var(--agri-deep); text-transform: uppercase; letter-spacing: 0.04em; display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--agri-primary);"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span>Simple Guide for Farmers / ರೈತರಿಗೆ ಸುಲಭ ಹಂತಗಳು</span>
-        </h4>
-
-        <div class="grid-4">
-          <div class="card" style="padding: 14px;">
-            <strong style="color: var(--agri-primary); font-size: 0.85rem; display: block;">1. District & Taluk / ಜಿಲ್ಲೆ & ತಾಲೂಕು</strong>
-            <p style="font-size: 0.75rem; color: var(--gray-600); margin-top: 4px; line-height: 1.4;">
-              Select your District and Taluk.<br>
-              <span style="color: var(--gray-500);">ನಿಮ್ಮ ಜಿಲ್ಲೆ ಮತ್ತು ತಾಲೂಕು ಆಯ್ಕೆಮಾಡಿ.</span>
-            </p>
-          </div>
-
-          <div class="card" style="padding: 14px;">
-            <strong style="color: var(--agri-primary); font-size: 0.85rem; display: block;">2. Soil & Season / ಮಣ್ಣು ಮತ್ತು ಕಾಲ</strong>
-            <p style="font-size: 0.75rem; color: var(--gray-600); margin-top: 4px; line-height: 1.4;">
-              Select your soil type and sowing season.<br>
-              <span style="color: var(--gray-500);">ನಿಮ್ಮ ಮಣ್ಣು ಮತ್ತು ಬಿತ್ತನೆ ಕಾಲ ಆಯ್ಕೆಮಾಡಿ.</span>
-            </p>
-          </div>
-
-          <div class="card" style="padding: 14px;">
-            <strong style="color: var(--agri-primary); font-size: 0.85rem; display: block;">3. N-P-K (Optional / ಐಚ್ಛಿಕ)</strong>
-            <p style="font-size: 0.75rem; color: var(--gray-600); margin-top: 4px; line-height: 1.4;">
-              Have soil test numbers? Tick the box, or skip it!<br>
-              <span style="color: var(--gray-500);">ಮಣ್ಣು ಪರೀಕ್ಷೆ ಚೀಟಿ ಇದ್ದರೆ ಹಾಕಿ, ಇಲ್ಲದಿದ್ದರೆ ಬಿಡಿ!</span>
-            </p>
-          </div>
-
-          <div class="card" style="padding: 14px;">
-            <strong style="color: var(--agri-primary); font-size: 0.85rem; display: block;">4. Get Best Crop / ಬೆಳೆ ತಿಳಿಯಿರಿ</strong>
-            <p style="font-size: 0.75rem; color: var(--gray-600); margin-top: 4px; line-height: 1.4;">
-              Click the green button below to see suggestions.<br>
-              <span style="color: var(--gray-500);">ಉತ್ತಮ ಬೆಳೆ ತಿಳಿಯಲು ಕೆಳಗೆ ಕ್ಲಿಕ್ ಮಾಡಿ.</span>
-            </p>
-          </div>
+          <button type="button" class="preset-btn" onclick="setPreset('Chikkamagaluru', 'Mudigere', 'laterite', 'whole_year', 90, 50, 90, this)">
+            ☕ Chikkamagaluru (Coffee)
+          </button>
         </div>
       </div>
 
@@ -162,7 +155,7 @@
               <select id="input-taluk" name="taluk" class="form-select" onchange="onTalukChange()" required>
                 <!-- Populated dynamically based on district -->
               </select>
-              <div class="form-help">Select Taluk / ತಾಲೂಕು</div>
+              <div id="zone-preview" class="form-help" style="color: var(--agri-primary); font-weight: 700;">Agro-Climatic Zone</div>
             </div>
 
             <!-- Hidden location query for backwards compatibility -->
@@ -174,7 +167,7 @@
                 <span>Soil Type / ಮಣ್ಣಿನ ಪ್ರಕಾರ</span>
                 <span class="req">*</span>
               </label>
-              <select id="input-soil" name="soilType" class="form-select" required>
+              <select id="input-soil" name="soilType" class="form-select" onchange="updateSoilPreview()" required>
                 <option value="red_loamy" selected>Red Sandy / Loamy (ಕೆಂಪು ಮಣ್ಣು)</option>
                 <option value="black_regur">Black / Regur (ಕಪ್ಪು / ಎರೇ ಮಣ್ಣು)</option>
                 <option value="alluvial">Alluvial Soil (ಮೆಕ್ಕಲು ಮಣ್ಣು)</option>
@@ -183,7 +176,7 @@
                 <option value="loamy">Loamy Soil (ಗೋಡು ಮಣ್ಣು)</option>
                 <option value="sandy">Sandy Soil (ಮರಳು ಮಣ್ಣು)</option>
               </select>
-              <div class="form-help">Soil texture & moisture retention.</div>
+              <div id="soil-preview" class="form-help">Well-drained; ideal for Ragi, Maize, Groundnut.</div>
             </div>
 
             <!-- Sowing Season -->
@@ -384,9 +377,26 @@
           opt.innerText = `${t.en} (${t.kn})`;
           talukSelect.appendChild(opt);
         });
+        const zonePreview = document.getElementById('zone-preview');
+        if (zonePreview) zonePreview.innerText = distData.zone || 'Karnataka Agro Zone';
       }
 
       onTalukChange();
+    }
+
+    function updateSoilPreview() {
+      const soil = document.getElementById('input-soil').value;
+      const notes = {
+        red_loamy: 'Well-drained upland soil; ideal for Ragi, Maize, Groundnut, Tur.',
+        black_regur: 'Deep moisture-retaining clay; ideal for Cotton, Chickpea, Jowar, Tur.',
+        alluvial: 'Fertile river-basin soil; best for Paddy, Sugarcane, Maize.',
+        laterite: 'Acidic hill/coastal soil; ideal for Coffee, Plantation & Paddy.',
+        clayey: 'High water-holding soil; best suited for Paddy (Rice).',
+        loamy: 'Balanced silt-sand texture; versatile for most cereals & pulses.',
+        sandy: 'Light friable soil; great for Groundnut & drought-hardy Millets.'
+      };
+      const el = document.getElementById('soil-preview');
+      if (el) el.innerText = notes[soil] || 'Soil texture & moisture retention.';
     }
 
     function onTalukChange() {
@@ -395,7 +405,10 @@
       document.getElementById('input-location').value = `${talukKey}, ${distKey}, Karnataka`;
     }
 
-    function setPreset(dist, taluk, soil, season, n, p, k) {
+    function setPreset(dist, taluk, soil, season, n, p, k, btnEl) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
       document.getElementById('input-district').value = dist;
       onDistrictChange();
       if (taluk) {
@@ -404,6 +417,7 @@
       onTalukChange();
 
       document.getElementById('input-soil').value = soil;
+      updateSoilPreview();
       document.getElementById('input-season').value = season;
       
       const toggle = document.getElementById('toggle-npk');

@@ -864,19 +864,38 @@ function evaluateCrop(inputs) {
     scores.push({
       crop: cropName,
       profile,
-      score: Math.round(score),
+      rawScore: Math.round(score),
       matchReasons
     });
   }
 
   // Sort descending
-  scores.sort((a, b) => b.score - a.score);
+  scores.sort((a, b) => b.rawScore - a.rawScore);
+
+  const hasAnyNPK = (nitrogen != null && !isNaN(Number(nitrogen)) && Number(nitrogen) > 0)
+    || (phosphorus != null && !isNaN(Number(phosphorus)) && Number(phosphorus) > 0)
+    || (potassium != null && !isNaN(Number(potassium)) && Number(potassium) > 0);
+  const maxTheoretical = (hasAnyNPK ? 128 : 110) + (ph != null && !isNaN(Number(ph)) && Number(ph) > 0 ? 8 : 0);
+
+  const normalizeScore = (raw) => {
+    const pct = Math.round((Math.max(0, raw) / maxTheoretical) * 100);
+    return Math.min(98, Math.max(45, pct));
+  };
+
+  scores.forEach(s => {
+    s.score = normalizeScore(s.rawScore);
+  });
 
   const topMatch = scores[0];
   const alternatives = scores.slice(1, 4).map(s => s.crop);
+  const topCandidates = scores.slice(0, 4).map(s => ({
+    crop: s.crop,
+    kannadaName: s.profile.kannadaName,
+    score: s.score
+  }));
 
   const explanations = [
-    `Recommended crop '${topMatch.crop}' achieved the highest agronomic compatibility score (${topMatch.score}/100) based on your selected ${soilType.replace('_', ' ')} soil, ${season.toUpperCase()} seasonal cycle, and ${dist} agro-climatic zone.`,
+    `Recommended crop '${topMatch.crop}' achieved the highest agronomic compatibility (${topMatch.score}/100) for your ${soilType.replace('_', ' ')} soil, ${season.toUpperCase()} window, and ${dist} agro-climatic zone.`,
     ...topMatch.matchReasons.slice(0, 3),
     `Agronomic summary: ${topMatch.profile.summary}`
   ];
@@ -887,6 +906,7 @@ function evaluateCrop(inputs) {
     score: topMatch.score,
     explanation: explanations,
     suitableAlternatives: alternatives,
+    topCandidates,
     evaluatedAt: new Date().toISOString()
   };
 }
