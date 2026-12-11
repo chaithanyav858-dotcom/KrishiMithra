@@ -65,11 +65,11 @@
       </div>
 
       <!-- Crop Advisory Context Banner (when navigated from recommendation) -->
-      <div id="crop-context-banner" style="display: none; padding: 12px 18px; border-radius: var(--radius-md); background: #f2f7f1; border: 1.5px solid var(--agri-primary); font-size: 0.85rem; color: var(--agri-deep); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+      <div id="crop-context-banner" style="display: none; padding: 12px 18px; border-radius: var(--radius-md); background: #f2f7f1; border: 1.5px solid var(--agri-primary); font-size: 0.85rem; color: var(--agri-deep); align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
         <div style="display: flex; align-items: center; gap: 10px;">
           <span style="font-size: 1.5rem;">🌾</span>
           <div>
-            <strong>Focused Advice for Recommended Crop:</strong> <span id="crop-context-name" style="font-weight: 800; color: var(--agri-deep);">Chickpea (Bengal Gram)</span>
+            <strong>Focused Advice for Recommended Crop:</strong> <span id="crop-context-name" style="font-weight: 800; color: var(--agri-deep);">Crop</span>
             <div style="font-size: 0.75rem; color: var(--gray-600);" id="crop-context-kannada">ಕೃಷಿ ಸಲಹೆ</div>
           </div>
         </div>
@@ -80,32 +80,24 @@
 
       <!-- District Search Bar -->
       <div class="card" style="padding: 16px 20px; background: #ffffff;">
-        <form id="search-form" onsubmit="handleSearch(event)" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <form id="search-form" onsubmit="handleSearch(event)" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
           <div style="flex: 1; min-width: 240px; position: relative;">
-            <input type="text" id="district-search-input" class="form-input" placeholder="Type Karnataka district or taluk name (e.g. Channarayapatna, Hubballi, Bailhongal, Hassan...)" value="Hassan">
+            <input type="text" id="district-search-input" class="form-input" placeholder="Type any Karnataka district, taluk or town (e.g. Hassan, Hubballi, Kolar, Mangaluru...)" value="Hassan">
           </div>
           <button type="submit" class="btn btn-primary">
             <span>Check Weather / ಹವಾಮಾನ ನೋಡಿ</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </button>
+          <button type="button" id="btn-gps-weather" onclick="useGpsLocation()" class="btn btn-outline">
+            <span>📍 Use My GPS</span>
+          </button>
         </form>
       </div>
 
-      <!-- District Selector Quick Filter Chips -->
-      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem;">
+      <!-- District Selector Quick Filter Chips (Dynamically populated for all Karnataka districts) -->
+      <div id="district-chips-wrapper" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.8rem;">
         <span style="font-weight: 700; color: var(--gray-600);">Select District / ಜಿಲ್ಲೆ ಆಯ್ಕೆ:</span>
-        <button type="button" class="btn btn-outline btn-sm district-chip" onclick="switchDistrict('Hassan')">Hassan (ಹಾಸನ)</button>
-        <button type="button" class="btn btn-outline btn-sm district-chip" onclick="switchDistrict('Dharwad')">Dharwad (ಧಾರವಾಡ)</button>
-        <button type="button" class="btn btn-outline btn-sm district-chip" onclick="switchDistrict('Belagavi')">Belagavi (ಬೆಳಗಾವಿ)</button>
-        <button type="button" class="btn btn-outline btn-sm district-chip" onclick="switchDistrict('Mandya')">Mandya (ಮಂಡ್ಯ)</button>
-        <button type="button" class="btn btn-outline btn-sm district-chip" onclick="switchDistrict('Mysuru')">Mysuru (ಮೈಸೂರು)</button>
-        <button type="button" class="btn btn-outline btn-sm district-chip" onclick="switchDistrict('Shivamogga')">Shivamogga (ಶಿವಮೊಗ್ಗ)</button>
-        <button type="button" class="btn btn-outline btn-sm district-chip" onclick="switchDistrict('Chikkamagaluru')">Chikkamagaluru (ಚಿಕ್ಕಮಗಳೂರು)</button>
-        <button type="button" class="btn btn-outline btn-sm district-chip" onclick="switchDistrict('Tumakuru')">Tumakuru (ತುಮಕೂರು)</button>
-        <button type="button" class="btn btn-outline btn-sm district-chip" onclick="switchDistrict('Davangere')">Davangere (ದಾವಣಗೆರೆ)</button>
-        <button type="button" class="btn btn-outline btn-sm district-chip" onclick="switchDistrict('Ballari')">Ballari (ಬಳ್ಳಾರಿ)</button>
-        <button type="button" class="btn btn-outline btn-sm district-chip" onclick="switchDistrict('Kalaburagi')">Kalaburagi (ಕಲಬುರಗಿ)</button>
-        <button type="button" class="btn btn-outline btn-sm district-chip" onclick="switchDistrict('Vijayapura')">Vijayapura (ವಿಜಯಪುರ)</button>
+        <div id="district-chips-container" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
       </div>
 
       <!-- Taluk Selector Quick Filter Chips -->
@@ -150,26 +142,26 @@
         <div class="grid-4" style="margin-top: 30px; gap: 16px;">
           <div style="background: rgba(255, 255, 255, 0.12); padding: 14px 18px; border-radius: var(--radius-md); backdrop-filter: blur(4px);">
             <div style="font-size: 0.72rem; color: #bae6fd; text-transform: uppercase;">Relative Humidity</div>
-            <div id="metric-humidity" style="font-size: 1.5rem; font-weight: 800; margin-top: 4px;">74%</div>
-            <div style="font-size: 0.7rem; color: #e0f2fe;">Foliar moisture high</div>
+            <div id="metric-humidity" style="font-size: 1.5rem; font-weight: 800; margin-top: 4px;">--%</div>
+            <div id="metric-humidity-note" style="font-size: 0.7rem; color: #e0f2fe;">Checking ambient moisture...</div>
           </div>
 
           <div style="background: rgba(255, 255, 255, 0.12); padding: 14px 18px; border-radius: var(--radius-md); backdrop-filter: blur(4px);">
             <div style="font-size: 0.72rem; color: #bae6fd; text-transform: uppercase;">Rain Probability</div>
-            <div id="metric-rain" style="font-size: 1.5rem; font-weight: 800; margin-top: 4px;">65% Today</div>
-            <div id="metric-precip" style="font-size: 0.7rem; color: #e0f2fe;">Precipitation: 4.2 mm</div>
+            <div id="metric-rain" style="font-size: 1.5rem; font-weight: 800; margin-top: 4px;">--% Today</div>
+            <div id="metric-precip" style="font-size: 0.7rem; color: #e0f2fe;">Precipitation: -- mm</div>
           </div>
 
           <div style="background: rgba(255, 255, 255, 0.12); padding: 14px 18px; border-radius: var(--radius-md); backdrop-filter: blur(4px);">
             <div style="font-size: 0.72rem; color: #bae6fd; text-transform: uppercase;">Wind Speed</div>
-            <div id="metric-wind" style="font-size: 1.5rem; font-weight: 800; margin-top: 4px;">12.4 km/h</div>
-            <div style="font-size: 0.7rem; color: #e0f2fe;">Gentle south-west breeze</div>
+            <div id="metric-wind" style="font-size: 1.5rem; font-weight: 800; margin-top: 4px;">-- km/h</div>
+            <div id="metric-wind-note" style="font-size: 0.7rem; color: #e0f2fe;">Checking wind drift...</div>
           </div>
 
           <div style="background: rgba(255, 255, 255, 0.12); padding: 14px 18px; border-radius: var(--radius-md); backdrop-filter: blur(4px);">
             <div style="font-size: 0.72rem; color: #bae6fd; text-transform: uppercase;">Barometric Pressure</div>
-            <div id="metric-pressure" style="font-size: 1.15rem; font-weight: 800; margin-top: 4px;">1012 hPa</div>
-            <div style="font-size: 0.7rem; color: #e0f2fe;">Stable atmospheric layer</div>
+            <div id="metric-pressure" style="font-size: 1.15rem; font-weight: 800; margin-top: 4px;">-- hPa</div>
+            <div id="metric-pressure-note" style="font-size: 0.7rem; color: #e0f2fe;">Sea-level equivalent</div>
           </div>
         </div>
       </div>
@@ -210,33 +202,33 @@
           <div id="card-moisture" class="card" style="border-top: 4px solid var(--agri-primary);">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
               <span style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--gray-500);">Moisture Balance</span>
-              <span id="badge-moisture" style="background: var(--forest-100); color: var(--forest-800); font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">FAVORABLE / ತೇವಾಂಶ ಉತ್ತಮ</span>
+              <span id="badge-moisture" style="background: var(--forest-100); color: var(--forest-800); font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">CHECKING...</span>
             </div>
             <h4 id="title-moisture" style="font-size: 1rem; font-weight: 800; color: var(--gray-900); margin-bottom: 6px;">
-              Sustained Root Moisture
+              Evaluating Root Moisture
             </h4>
             <p id="desc-moisture" style="font-size: 0.8rem; color: var(--gray-600); line-height: 1.4;">
-              Daily transpiration rate is balanced by ambient cloud cover. Rootzone drying will be minimal.
+              Analyzing evapotranspiration and ambient humidity...
             </p>
-            <div style="margin-top: 12px; font-size: 0.75rem; color: var(--gray-500); border-top: 1px solid var(--soil-100); padding-top: 8px;">
-              Hold off supplementary pumping for 48 hours.
+            <div id="footer-moisture" style="margin-top: 12px; font-size: 0.75rem; color: var(--gray-500); border-top: 1px solid var(--soil-100); padding-top: 8px;">
+              Syncing live weather feed...
             </div>
           </div>
 
           <!-- Advice 3: Field Operations -->
           <div id="card-operations" class="card" style="border-top: 4px solid var(--sky-600);">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
-              <span style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--gray-500);">Tillage / Sowing</span>
-              <span id="badge-operations" style="background: var(--sky-100); color: var(--sky-700); font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">CONDITIONAL / ಸಾಧಾರಣ</span>
+              <span style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--gray-500);">Tillage / Harvesting</span>
+              <span id="badge-operations" style="background: var(--sky-100); color: var(--sky-700); font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;">CHECKING...</span>
             </div>
             <h4 id="title-operations" style="font-size: 1rem; font-weight: 800; color: var(--gray-900); margin-bottom: 6px;">
-              Plowing & Harvesting Caution
+              Evaluating Field Conditions
             </h4>
             <p id="desc-operations" style="font-size: 0.8rem; color: var(--gray-600); line-height: 1.4;">
-              Soil surface may be slick; heavy tractor implements should avoid low-lying saturated corners.
+              Checking soil workability and drying conditions...
             </p>
-            <div style="margin-top: 12px; font-size: 0.75rem; color: var(--gray-500); border-top: 1px solid var(--soil-100); padding-top: 8px;">
-              Cover harvested ragi/grain bags with tarpaulin.
+            <div id="footer-operations" style="margin-top: 12px; font-size: 0.75rem; color: var(--gray-500); border-top: 1px solid var(--soil-100); padding-top: 8px;">
+              Syncing live weather feed...
             </div>
           </div>
         </div>
@@ -318,10 +310,26 @@
         }
       }
 
+      renderDistrictChips();
       renderTalukChips(currentDistrict, currentTaluk);
       highlightDistrictChip(currentDistrict);
-      loadWeather(locInfo.isTaluk ? `${currentTaluk}, ${currentDistrict}` : currentDistrict);
+      loadWeather(locInfo.matched ? (locInfo.isTaluk ? `${currentTaluk}, ${currentDistrict}` : currentDistrict) : initialQuery);
     });
+
+    function renderDistrictChips() {
+      const container = document.getElementById('district-chips-container');
+      if (!container || typeof KARNATAKA_DISTRICTS_TALUKS === 'undefined') return;
+      container.innerHTML = '';
+      for (const [distName, distObj] of Object.entries(KARNATAKA_DISTRICTS_TALUKS)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn-outline btn-sm district-chip';
+        btn.dataset.district = distName;
+        btn.innerText = `${distName} (${distObj.kannada})`;
+        btn.onclick = () => switchDistrict(distName);
+        container.appendChild(btn);
+      }
+    }
 
     function handleSearch(e) {
       if (e) e.preventDefault();
@@ -329,17 +337,60 @@
       const val = input.value.trim();
       if (val) {
         const locInfo = resolveKarnatakaLocation(val);
-        currentDistrict = locInfo.district;
-        currentTaluk = locInfo.taluk;
-        highlightDistrictChip(currentDistrict);
-        renderTalukChips(currentDistrict, currentTaluk);
-        loadWeather(locInfo.isTaluk ? `${currentTaluk}, ${currentDistrict}` : currentDistrict);
+        if (locInfo.matched) {
+          currentDistrict = locInfo.district;
+          currentTaluk = locInfo.taluk;
+          highlightDistrictChip(currentDistrict);
+          renderTalukChips(currentDistrict, currentTaluk);
+          loadWeather(locInfo.isTaluk ? `${currentTaluk}, ${currentDistrict}` : currentDistrict);
+        } else {
+          // Clear chip highlights and let Open-Meteo Geocoding resolve the custom place
+          highlightDistrictChip('');
+          document.getElementById('taluk-chips-container').innerHTML = '';
+          loadWeather(val);
+        }
       }
+    }
+
+    function useGpsLocation() {
+      if (!navigator.geolocation) {
+        alert('Geolocation is not supported by your browser. Please search by district or town name.');
+        return;
+      }
+      const gpsBtn = document.getElementById('btn-gps-weather');
+      if (gpsBtn) {
+        gpsBtn.disabled = true;
+        gpsBtn.innerHTML = '<span>📍 Locating...</span>';
+      }
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          highlightDistrictChip('');
+          document.getElementById('taluk-chips-container').innerHTML = '';
+          await loadWeather({
+            lat: Number(pos.coords.latitude.toFixed(4)),
+            lon: Number(pos.coords.longitude.toFixed(4)),
+            label: 'Your Farm GPS Location'
+          });
+          if (gpsBtn) {
+            gpsBtn.disabled = false;
+            gpsBtn.innerHTML = '<span>📍 Use My GPS</span>';
+          }
+        },
+        (err) => {
+          alert('Unable to access GPS location: ' + err.message);
+          if (gpsBtn) {
+            gpsBtn.disabled = false;
+            gpsBtn.innerHTML = '<span>📍 Use My GPS</span>';
+          }
+        },
+        { timeout: 8000 }
+      );
     }
 
     function highlightDistrictChip(name) {
       document.querySelectorAll('.district-chip').forEach(btn => {
-        if (btn.innerText.toLowerCase().includes(name.toLowerCase())) {
+        const dist = btn.dataset.district || btn.innerText;
+        if (name && dist.toLowerCase() === name.toLowerCase()) {
           btn.className = 'btn btn-primary btn-sm district-chip';
         } else {
           btn.className = 'btn btn-outline btn-sm district-chip';
@@ -388,11 +439,18 @@
       loadWeather(`${talukName}, ${districtName}`);
     }
 
-    async function loadWeather(districtName) {
+    async function loadWeather(locationQuery) {
       document.getElementById('weather-temp').innerText = '...';
       document.getElementById('weather-cond-en').innerText = 'Updating...';
 
-      const data = await fetchDistrictWeather(districtName);
+      let data;
+      try {
+        data = await fetchDistrictWeather(locationQuery);
+      } catch (err) {
+        console.error('Weather load error:', err);
+        document.getElementById('weather-cond-en').innerText = 'Weather Feed Error';
+        return;
+      }
 
       document.getElementById('weather-location').innerText = `${data.displayName || data.location} • ${data.kannadaName}`;
       document.getElementById('weather-zone').innerText = `${data.zone}`;
@@ -400,26 +458,34 @@
       document.getElementById('weather-cond-en').innerText = data.conditionText;
       document.getElementById('weather-cond-kn').innerText = '• ' + data.conditionKn;
       document.getElementById('weather-icon-large').innerText = data.icon;
-      document.getElementById('geo-coords').innerText = `Lat: ${data.lat || 13.0}°N, Lon: ${data.lon || 76.1}°E`;
+      document.getElementById('geo-coords').innerText = `Lat: ${Number(data.lat || 13.0).toFixed(4)}°N, Lon: ${Number(data.lon || 76.1).toFixed(4)}°E`;
       document.getElementById('observation-time').innerText = `Updated: ${data.observationTime}`;
 
       document.getElementById('metric-humidity').innerText = `${data.humidity}%`;
+      document.getElementById('metric-humidity-note').innerText =
+        data.humidity >= 75 ? 'High ambient moisture' : data.humidity >= 45 ? 'Balanced humidity' : 'Dry air / faster evaporation';
+
       document.getElementById('metric-rain').innerText = `${data.rainChance}% Today`;
       document.getElementById('metric-precip').innerText = `Precipitation: ${data.precipitation} mm`;
-      document.getElementById('metric-wind').innerText = `${data.windSpeed} km/h`;
-      document.getElementById('metric-pressure').innerText = `${data.pressure} hPa`;
 
-      document.getElementById('feed-badge').innerText = data.isLive ? 'Live Open-Meteo Feed' : 'Regional Agro Feed';
+      document.getElementById('metric-wind').innerText = `${data.windSpeed} km/h`;
+      document.getElementById('metric-wind-note').innerText =
+        data.windSpeed > 15 ? 'Gusty (Spray drift risk)' : data.windSpeed >= 8 ? 'Moderate breeze' : 'Calm spray window';
+
+      document.getElementById('metric-pressure').innerText = `${data.pressure} hPa`;
+      document.getElementById('metric-pressure-note').innerText =
+        data.pressure < 1005 ? 'Low pressure (Rain potential)' : 'Stable atmospheric pressure';
+
+      document.getElementById('feed-badge').innerText = data.isLive ? '⚡ Live Open-Meteo Feed' : '🛰️ Regional Baseline (Offline)';
       document.getElementById('interpretations-subtitle').innerText = `Translating live atmospheric data into practical field actions for ${data.talukName ? data.talukName + ' (' + data.districtName + ' Dist)' : data.districtName} farmers.`;
 
-      // Dynamic Agricultural Interpretations
+      // Card 1: Chemical Spraying Window
       const sprayBadge = document.getElementById('badge-spray');
       const sprayTitle = document.getElementById('title-spray');
       const sprayDesc = document.getElementById('desc-spray');
       const sprayCard = document.getElementById('card-spray');
 
       if (currentCrop) {
-        // Customized for recommended crop
         const advice = getCropAgroAdvice(currentCrop, 'red_loamy', data);
         if (advice.sprayAdvisory.status === 'risky') {
           sprayCard.style.borderTopColor = '#dc2626';
@@ -439,22 +505,91 @@
         sprayDesc.innerText = advice.sprayAdvisory.adviceEn;
         document.getElementById('footer-spray').innerText = advice.sprayAdvisory.adviceKn;
       } else {
-        const isRainingOrWindy = data.rainChance > 45 || data.windSpeed > 15;
-        if (isRainingOrWindy) {
+        const isHighRain = data.rainChance >= 45 || data.precipitation >= 2;
+        const isHighWind = data.windSpeed > 15;
+        if (isHighRain) {
           sprayCard.style.borderTopColor = '#dc2626';
           sprayBadge.style.background = 'var(--red-100)';
           sprayBadge.style.color = 'var(--red-700)';
           sprayBadge.innerText = 'RISKY / ಅಪಾಯಕಾರಿ';
           sprayTitle.innerText = 'Hold Off Chemical Sprays';
-          sprayDesc.innerText = `Rain probability (${data.rainChance}%) and wind (${data.windSpeed} km/h) will blow chemicals off-target or wash them away before absorption.`;
+          sprayDesc.innerText = `Rain probability (${data.rainChance}%) will wash away foliar sprays before absorption.`;
+          document.getElementById('footer-spray').innerText = 'ಮಳೆಯ ಸಾಧ್ಯತೆ ಇರುವುದರಿಂದ ಸಿಂಪಡಣೆ ಮುಂದೂಡಿ.';
+        } else if (isHighWind) {
+          sprayCard.style.borderTopColor = '#d97706';
+          sprayBadge.style.background = '#fef3c7';
+          sprayBadge.style.color = '#92400e';
+          sprayBadge.innerText = 'WIND CAUTION / ಗಾಳಿ ಎಚ್ಚರಿಕೆ';
+          sprayTitle.innerText = 'Spray Early Morning Only';
+          sprayDesc.innerText = `Wind speed (${data.windSpeed} km/h) can cause spray drift. Apply between 6:30–8:30 AM.`;
+          document.getElementById('footer-spray').innerText = 'ಗಾಳಿಯ ವೇಗ ಹೆಚ್ಚಿರುವುದರಿಂದ ಮುಂಜಾನೆ ಮಾತ್ರ ಸಿಂಪಡಿಸಿ.';
         } else {
           sprayCard.style.borderTopColor = 'var(--agri-primary)';
           sprayBadge.style.background = 'var(--forest-100)';
           sprayBadge.style.color = 'var(--forest-800)';
           sprayBadge.innerText = 'FAVORABLE / ಅನುಕೂಲಕರ';
           sprayTitle.innerText = 'Optimal Spraying Window';
-          sprayDesc.innerText = `Calm winds (${data.windSpeed} km/h) and low rain risk (${data.rainChance}%) allow systemic foliar pesticides or fertilizers to absorb safely.`;
+          sprayDesc.innerText = `Calm winds (${data.windSpeed} km/h) and low rain risk (${data.rainChance}%) allow foliar pesticides or nutrients to absorb effectively.`;
+          document.getElementById('footer-spray').innerText = 'ಶಾಂತ ಹವಾಮಾನವಿದ್ದು ಸಿಂಪಡಣೆಗೆ ಸೂಕ್ತ ಸಮಯವಾಗಿದೆ.';
         }
+      }
+
+      // Card 2: Dynamic Moisture Balance & Irrigation Hint
+      const moistureCard = document.getElementById('card-moisture');
+      const moistureBadge = document.getElementById('badge-moisture');
+      const moistureTitle = document.getElementById('title-moisture');
+      const moistureDesc = document.getElementById('desc-moisture');
+      const moistureFooter = document.getElementById('footer-moisture');
+
+      if (data.rainChance >= 50 || data.precipitation >= 3) {
+        moistureCard.style.borderTopColor = 'var(--agri-primary)';
+        moistureBadge.style.background = 'var(--forest-100)';
+        moistureBadge.style.color = 'var(--forest-800)';
+        moistureBadge.innerText = 'RAINFALL SUPPLY / ಮಳೆ ಲಭ್ಯತೆ';
+        moistureTitle.innerText = 'Natural Soil Moisture';
+        moistureDesc.innerText = `Expected rainfall (${data.rainChance}% chance) supplements root-zone moisture and lowers evaporation loss.`;
+        moistureFooter.innerText = 'ಮಳೆಯ ಸಾಧ್ಯತೆ ಇರುವುದರಿಂದ ಪಂಪ್‌ಸೆಟ್ ನೀರಾವರಿ ಮುಂದೂಡಿ (Hold irrigation for 24–48 hrs).';
+      } else if (data.humidity < 45 || data.temperature >= 31) {
+        moistureCard.style.borderTopColor = '#d97706';
+        moistureBadge.style.background = '#fef3c7';
+        moistureBadge.style.color = '#92400e';
+        moistureBadge.innerText = 'DRY AIR / ನೀರಾವರಿ ಅಗತ್ಯ';
+        moistureTitle.innerText = 'Higher Surface Evaporation';
+        moistureDesc.innerText = `Low humidity (${data.humidity}%) and dry skies accelerate topsoil moisture loss around shallow roots.`;
+        moistureFooter.innerText = 'ಮಣ್ಣಿನ ತೇವಾಂಶ ಪರಿಶೀಲಿಸಿ; ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ಲಘು ನೀರಾವರಿ ನೀಡಿ.';
+      } else {
+        moistureCard.style.borderTopColor = 'var(--agri-primary)';
+        moistureBadge.style.background = 'var(--forest-100)';
+        moistureBadge.style.color = 'var(--forest-800)';
+        moistureBadge.innerText = 'BALANCED / ಸಮತೋಲಿತ ತೇವಾಂಶ';
+        moistureTitle.innerText = 'Moderate Evapotranspiration';
+        moistureDesc.innerText = `Temperature (${data.temperature}°C) and ${data.humidity}% humidity indicate steady root moisture demand.`;
+        moistureFooter.innerText = 'ಬೆಳೆ ಹಾಗೂ ಮಣ್ಣಿನ ಪ್ರಕಾರಕ್ಕೆ ಅನುಗುಣವಾಗಿ ನಿಗದಿತ ನೀರಾವರಿ ಮುಂದುವರಿಸಿ.';
+      }
+
+      // Card 3: Dynamic Tillage / Harvesting / Field Operations
+      const opsCard = document.getElementById('card-operations');
+      const opsBadge = document.getElementById('badge-operations');
+      const opsTitle = document.getElementById('title-operations');
+      const opsDesc = document.getElementById('desc-operations');
+      const opsFooter = document.getElementById('footer-operations');
+
+      if (data.rainChance >= 50 || data.precipitation >= 2) {
+        opsCard.style.borderTopColor = '#d97706';
+        opsBadge.style.background = '#fef3c7';
+        opsBadge.style.color = '#92400e';
+        opsBadge.innerText = 'WET CAUTION / ಮಳೆ ಎಚ್ಚರಿಕೆ';
+        opsTitle.innerText = 'Protect Harvest & Check Drainage';
+        opsDesc.innerText = `Wet conditions (${data.rainChance}% rain chance) can slow tractor movement and dampen harvested produce.`;
+        opsFooter.innerText = 'ಕಟಾವು ಮಾಡಿದ ಧಾನ್ಯಗಳಿಗೆ ಟಾರ್ಪಾಲ್ ಮುಚ್ಚಿ ಹಾಗೂ ಬಸಿಗಾಲುವೆ ಸ್ವಚ್ಛಗೊಳಿಸಿ.';
+      } else {
+        opsCard.style.borderTopColor = 'var(--sky-600)';
+        opsBadge.style.background = 'var(--forest-100)';
+        opsBadge.style.color = 'var(--forest-800)';
+        opsBadge.innerText = 'CLEAR / ಉತ್ತಮ ಸಮಯ';
+        opsTitle.innerText = 'Ideal for Harvesting & Sun-Drying';
+        opsDesc.innerText = `Dry weather (${data.rainChance}% rain chance, ${data.temperature}°C) is excellent for plowing, weeding, threshing, and drying grains.`;
+        opsFooter.innerText = 'ಉಳುಮೆ, ಕಳೆ ನಿರ್ವಹಣೆ ಮತ್ತು ಧಾನ್ಯ ಒಣಗಿಸಲು ಅತ್ಯಂತ ಅನುಕೂಲಕರ ದಿನ.';
       }
 
       // Forecast cards
@@ -467,6 +602,7 @@
         card.style.padding = '14px';
         card.style.background = idx === 0 ? 'var(--sky-50)' : '#faf9f7';
         card.style.borderColor = idx === 0 ? 'var(--sky-200)' : 'var(--soil-200)';
+        const mmInfo = day.rainMm > 0 ? ` (${day.rainMm}mm)` : '';
         card.innerHTML = `
           <div style="font-size: 0.8rem; font-weight: 800; color: var(--gray-900);">${day.dayName}</div>
           <div style="font-size: 0.7rem; color: var(--gray-500); margin-bottom: 6px;">${day.date}</div>
@@ -474,7 +610,7 @@
           <div style="font-weight: 900; font-size: 1.1rem; color: var(--gray-900);">${day.maxTemp}°C</div>
           <div style="font-size: 0.75rem; color: var(--gray-500);">Min: ${day.minTemp}°C</div>
           <div style="margin-top: 6px; font-size: 0.72rem; font-weight: 700; color: ${day.rainChance > 40 ? 'var(--sky-700)' : 'var(--gray-600)'}; background: ${day.rainChance > 40 ? 'var(--sky-100)' : 'var(--gray-100)'}; padding: 2px 4px; border-radius: 4px;">
-            Rain: ${day.rainChance}%
+            Rain: ${day.rainChance}%${mmInfo}
           </div>
         `;
         forecastContainer.appendChild(card);
