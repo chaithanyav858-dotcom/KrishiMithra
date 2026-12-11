@@ -113,9 +113,9 @@ CROPS_DISTRIBUTIONS = {
     'Maize (Corn)': {
         'n': (90, 150), 'p': (45, 80), 'k': (35, 65),
         'temp': (20.0, 31.0), 'humidity': (55.0, 75.0), 'ph': (6.0, 7.5), 'rainfall': (60.0, 125.0),
-        'soils': ['red_loamy', 'loamy', 'alluvial', 'black_regur'],
+        'soils': ['red_loamy', 'loamy', 'alluvial'],
         'seasons': ['kharif', 'rabi', 'zaid'],
-        'zones': ['central_maize', 'southern_dry', 'north_dry'],
+        'zones': ['central_maize', 'southern_dry'],
         'blocked_zones': ['coastal'],
         'kannada': 'ಮೆಕ್ಕೆಜೋಳ (Maize / Corn)', 'category': 'Cereals'
     },
