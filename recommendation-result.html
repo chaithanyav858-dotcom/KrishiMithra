@@ -63,180 +63,179 @@
       </div>
 
       <!-- Main Result Card -->
-      <div class="card" style="background: linear-gradient(135deg, #ffffff 0%, #ffffff 70%, #f6faf5 100%); border-color: rgba(45, 106, 79, 0.4); padding: 36px; box-shadow: var(--shadow-md);">
-        
-        <!-- Top Crop Badge & Header -->
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--soil-100);">
-          <div>
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <span style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--agri-primary);">
-                Recommended Crop / ನಿಮಗೆ ಸೂಕ್ತವಾದ ಬೆಳೆ
-              </span>
-              <span id="score-badge" class="badge badge-live">Compatibility: 95/100</span>
-            </div>
-            <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 4px;">
-              <h1 id="crop-name" style="font-size: 2.4rem; font-weight: 900; color: var(--gray-900);">
-                Evaluating Best Crop...
-              </h1>
-              <span id="crop-kannada" style="font-size: 1.8rem; font-weight: 800; color: var(--agri-primary);">
-                • ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...
-              </span>
-            </div>
-            <p id="crop-botanical" style="font-size: 0.85rem; font-style: italic; color: var(--gray-500); font-family: serif; margin-top: 4px;">
-              Botanical classification & crop family
-            </p>
-          </div>
+      <div class="card" style="padding: 0; overflow: hidden; border: 1.5px solid rgba(45, 106, 79, 0.35); box-shadow: var(--shadow-lg);">
 
-          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
-            <span class="badge badge-demo">
-              ICAR Agronomic Heuristic Engine
-            </span>
-            <span style="font-size: 0.72rem; color: var(--gray-500);">
-              Inputs: <span id="summary-inputs" style="font-weight: bold; color: var(--gray-700);">Red Loamy, Kharif</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- ==========================================================================
-             Prominent Bilingual Action Guide: What Should You Do Next?
-             ========================================================================== -->
-        <div class="action-checklist">
-          <div class="checklist-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--agri-primary);"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            <span>What You Need To Do Next / ಮುಂದೆ ನೀವು ಏನು ಮಾಡಬೇಕು?</span>
-          </div>
-
-          <div class="grid-2" style="gap: 16px;">
-            <!-- Step 1: Prepare Field -->
-            <div class="step-card">
-              <div>
-                <span class="step-number" style="color: var(--agri-primary);">1. Prepare Your Field / ಜಮೀನು ಸಿದ್ಧಪಡಿಸಿ</span>
-                <p id="step-1-en" class="step-en">
-                  Plow and level your soil. Buy good quality certified seeds.
-                </p>
+        <!-- Hero Gradient Banner -->
+        <div style="background: linear-gradient(135deg, #163d2d 0%, #2d6a4f 68%, #347b5c 100%); color: #ffffff; padding: 30px 34px;">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+                <span class="badge badge-pill">Recommended Crop / ಸೂಕ್ತ ಬೆಳೆ</span>
+                <span id="score-badge" class="badge" style="background: #dcfce7; color: #14532d; border: 0;">Compatibility: --/100</span>
+                <span id="engine-mode-badge" class="badge" style="background: rgba(251, 191, 36, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4);">
+                  ICAR Agro-Climatic Engine
+                </span>
               </div>
-              <p id="step-1-kn" class="step-kn">
-                ಭೂಮಿಯನ್ನು ಚೆನ್ನಾಗಿ ಉಳುಮೆ ಮಾಡಿ. ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಬಿತ್ತನೆ ಬೀಜಗಳನ್ನು ಆಯ್ದುಕೊಳ್ಳಿ.
+
+              <div style="display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+                <h1 id="crop-name" style="font-size: 2.3rem; font-weight: 900; line-height: 1.15; color: #ffffff;">
+                  Evaluating Best Crop...
+                </h1>
+                <span id="crop-kannada" style="font-size: 1.45rem; font-weight: 800; color: #a7f3d0;">
+                  • ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...
+                </span>
+              </div>
+              <p id="crop-botanical" style="font-size: 0.85rem; font-style: italic; color: #d1fae5; margin-top: 4px;">
+                Botanical classification & crop family
               </p>
             </div>
 
-            <!-- Step 2: Weather -->
-            <div class="step-card">
-              <div>
-                <span class="step-number" style="color: var(--sky-700);">2. Local Weather & Spray / ಇಂದಿನ ಹವಾಮಾನ & ಸಿಂಪಡಣೆ</span>
-                <p id="step-2-en" class="step-en">
-                  Checking real-time weather and spray conditions...
-                </p>
+            <!-- Input Pills Summary -->
+            <div style="background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: var(--radius-md); padding: 12px 16px; min-width: 240px; backdrop-filter: blur(6px);">
+              <div style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #a7f3d0; margin-bottom: 6px;">
+                Evaluated Farm Inputs
               </div>
-              <p id="step-2-kn" class="step-kn">
-                ಹವಾಮಾನ ಮತ್ತು ಕೀಟನಾಶಕ ಸಿಂಪಡಣೆಯ ಮಾಹಿತಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ...
-              </p>
-            </div>
-
-            <!-- Step 3: Irrigation -->
-            <div class="step-card">
-              <div>
-                <span class="step-number" style="color: #2563eb;">3. Automated Irrigation / ಸ್ವಯಂಚಾಲಿತ ನೀರಾವರಿ ಸಲಹೆ</span>
-                <p id="step-3-en" class="step-en">
-                  Calculating daily crop water demand (ETc) and soil retention...
-                </p>
+              <div id="summary-inputs" style="font-size: 0.82rem; font-weight: 700; color: #ffffff;">
+                Hassan • Red Loamy • KHARIF
               </div>
-              <p id="step-3-kn" class="step-kn">
-                ಬೆಳೆಗೆ ಇಂದಿನ ನೀರಿನ ಅಗತ್ಯತೆಯನ್ನು ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತಿದೆ...
-              </p>
-            </div>
-
-            <!-- Step 4: Save Record -->
-            <div class="step-card">
-              <div>
-                <span class="step-number" style="color: var(--amber-900);">4. Save This Record / ಈ ದಾಖಲೆ ಉಳಿಸಿಕೊಳ್ಳಿ</span>
-                <p class="step-en">
-                  Save this consultation record to your farmer account history.
-                </p>
-              </div>
-              <p class="step-kn">
-                ಈ ಬೆಳೆ ಮಾಹಿತಿಯನ್ನು ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಸೇವ್ (Save) ಮಾಡಿ ಇಟ್ಟುಕೊಳ್ಳಿ.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Regional Relevance Callout -->
-        <div style="margin-top: 20px; padding: 14px 18px; border-radius: var(--radius-md); background: #f2f7f1; border: 1px solid var(--agri-mist); font-size: 0.85rem; color: var(--agri-deep); display: flex; align-items: flex-start; gap: 10px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--agri-primary); flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <div>
-            <strong>Regional Relevance (ಪ್ರಾದೇಶಿಕ ಮಹತ್ವ):</strong> <span id="regional-text">Primary staple crop of Southern Karnataka.</span>
-          </div>
-        </div>
-
-        <!-- Why This Crop Fits -->
-        <div style="margin-top: 28px;">
-          <h4 style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-700); margin-bottom: 12px;">
-            Agronomic Match Factors / ಹೊಂದಾಣಿಕೆಯ ಕಾರಣಗಳು:
-          </h4>
-          <div id="match-factors-list" style="display: flex; flex-direction: column; gap: 10px;">
-            <!-- Injected dynamically -->
-          </div>
-        </div>
-
-        <!-- Cultivation Guidelines Matrix -->
-        <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--soil-100);">
-          <h4 style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-700); margin-bottom: 14px;">
-            Cultivation Guidelines / ಬೆಳೆ ನಿರ್ವಹಣಾ ಮಾರ್ಗದರ್ಶಿ:
-          </h4>
-          <div class="grid-3">
-            <div class="card" style="padding: 14px; background: #faf9f7;">
-              <div style="font-size: 0.72rem; color: var(--gray-500); font-weight: 600;">Ideal N-P-K Range (ಪೋಷಕಾಂಶ)</div>
-              <div id="ideal-npk" style="font-size: 0.88rem; font-weight: 800; color: var(--gray-900); margin-top: 4px;">
-                N: 40-80 | P: 25-45 | K: 25-50 kg/ha
-              </div>
-            </div>
-
-            <div class="card" style="padding: 14px; background: #faf9f7;">
-              <div style="font-size: 0.72rem; color: var(--gray-500); font-weight: 600;">Water Requirement (ನೀರಿನ ಅಗತ್ಯತೆ)</div>
-              <div id="water-req" style="font-size: 0.88rem; font-weight: 800; color: var(--gray-900); margin-top: 4px;">
-                Moderate (450 - 550 mm)
-              </div>
-            </div>
-
-            <div class="card" style="padding: 14px; background: #faf9f7;">
-              <div style="font-size: 0.72rem; color: var(--gray-500); font-weight: 600;">Critical Growth Stages (ಮುಖ್ಯ ಹಂತಗಳು)</div>
-              <div id="growth-stages" style="font-size: 0.88rem; font-weight: 800; color: var(--gray-900); margin-top: 4px;">
-                Tillering, Flowering, Grain filling
+              <div id="summary-npk" style="font-size: 0.74rem; color: #d1fae5; margin-top: 4px;">
+                Mode: Soil Texture & Agro-Zone Matching
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Suitable Alternatives -->
-        <div style="margin-top: 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.8rem;">
-          <span style="font-weight: 700; color: var(--gray-700);">Other Suitable Crops / ಇತರ ಸೂಕ್ತ ಬೆಳೆಗಳು:</span>
-          <div id="alternatives-chips" style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <!-- Injected dynamically -->
+        <!-- Card Body -->
+        <div style="padding: 30px 34px;">
+
+          <!-- Top-3 Candidate Compatibility Comparison -->
+          <div id="candidates-comparison" style="margin-bottom: 24px; background: #fafcf9; border: 1px solid var(--soil-200); border-radius: var(--radius-md); padding: 16px 20px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+              <h4 style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-700);">
+                Top Crop Match Comparison / ಅತ್ಯುತ್ತಮ ಬೆಳೆಗಳ ಹೋಲಿಕೆ
+              </h4>
+              <span style="font-size: 0.72rem; color: var(--gray-500);">Click any alternative below to view its guidelines</span>
+            </div>
+            <div id="candidates-bars" class="grid-3" style="gap: 14px;">
+              <!-- Dynamically populated -->
+            </div>
           </div>
-        </div>
 
-        <!-- Action Buttons Footer -->
-        <div style="margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--soil-200); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
-          <a href="history.html" class="btn btn-outline">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            <span>Save to History / ಹಿಸ್ಟರಿಗೆ ಸೇವ್ ಮಾಡಿ</span>
-          </a>
+          <!-- Prominent Bilingual Action Guide -->
+          <div class="action-checklist" style="margin-top: 0;">
+            <div class="checklist-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--agri-primary);"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>What You Need To Do Next / ಮುಂದೆ ನೀವು ಏನು ಮಾಡಬೇಕು?</span>
+            </div>
 
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a id="btn-view-weather" href="weather.html" class="btn btn-sky">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
-              <span>View Weather for this Location / ಹವಾಮಾನ ನೋಡಿ</span>
-            </a>
+            <div class="grid-2" style="gap: 16px;">
+              <div class="step-card">
+                <div>
+                  <span class="step-number" style="color: var(--agri-primary);">1. Prepare Your Field / ಜಮೀನು ಸಿದ್ಧಪಡಿಸಿ</span>
+                  <p id="step-1-en" class="step-en">Plow and level your soil. Buy good quality certified seeds.</p>
+                </div>
+                <p id="step-1-kn" class="step-kn">ಭೂಮಿಯನ್ನು ಚೆನ್ನಾಗಿ ಉಳುಮೆ ಮಾಡಿ.</p>
+              </div>
 
-            <a id="btn-proceed-irrigation" href="irrigation.html" class="btn btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-              <span>Proceed to Irrigation Advice / ನೀರಾವರಿ ಸಲಹೆ ಪಡೆಯಿರಿ</span>
-              <span>→</span>
-            </a>
+              <div class="step-card">
+                <div>
+                  <span class="step-number" style="color: var(--sky-700);">2. Local Weather & Spray / ಇಂದಿನ ಹವಾಮಾನ & ಸಿಂಪಡಣೆ</span>
+                  <p id="step-2-en" class="step-en">Checking real-time weather and spray conditions...</p>
+                </div>
+                <p id="step-2-kn" class="step-kn">ಹವಾಮಾನ ಮತ್ತು ಸಿಂಪಡಣೆ ಮಾಹಿತಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ...</p>
+              </div>
+
+              <div class="step-card">
+                <div>
+                  <span class="step-number" style="color: #2563eb;">3. Automated Irrigation / ಸ್ವಯಂಚಾಲಿತ ನೀರಾವರಿ ಸಲಹೆ</span>
+                  <p id="step-3-en" class="step-en">Calculating daily crop water demand (ETc)...</p>
+                </div>
+                <p id="step-3-kn" class="step-kn">ಬೆಳೆಗೆ ನೀರಿನ ಅಗತ್ಯತೆ ಲೆಕ್ಕಹಾಕಲಾಗುತ್ತಿದೆ...</p>
+              </div>
+
+              <div class="step-card">
+                <div>
+                  <span class="step-number" style="color: var(--amber-900);">4. Firebase Consultation Log / ದಾಖಲೆ ಉಳಿತಾಯ</span>
+                  <p class="step-en">Automatically synced to your KrishiMitra Firebase history for quick reference.</p>
+                </div>
+                <p class="step-kn">ಈ ಬೆಳೆ ಮಾಹಿತಿಯನ್ನು ನಿಮ್ಮ ಖಾತೆಯ ಇತಿಹಾಸದಲ್ಲಿ ಸೇವ್ ಮಾಡಲಾಗುತ್ತದೆ.</p>
+              </div>
+            </div>
           </div>
-        </div>
 
+          <!-- Regional Relevance + Why It Fits (2 Columns) -->
+          <div class="grid-2" style="margin-top: 24px; gap: 20px;">
+            <div style="padding: 18px; border-radius: var(--radius-md); background: #f2f7f1; border: 1px solid var(--agri-mist); font-size: 0.85rem; color: var(--agri-deep);">
+              <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--agri-primary); margin-bottom: 6px;">
+                Regional Relevance (ಪ್ರಾದೇಶಿಕ ಮಹತ್ವ)
+              </div>
+              <p id="regional-text" style="line-height: 1.5;">Primary staple crop of Karnataka.</p>
+            </div>
+
+            <div style="padding: 18px; border-radius: var(--radius-md); background: #ffffff; border: 1px solid var(--soil-200);">
+              <h4 style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-700); margin-bottom: 10px;">
+                Why This Crop Fits / ಹೊಂದಾಣಿಕೆಯ ಕಾರಣಗಳು
+              </h4>
+              <div id="match-factors-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+            </div>
+          </div>
+
+          <!-- Cultivation Guidelines Matrix -->
+          <div style="margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--soil-100);">
+            <h4 style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-700); margin-bottom: 12px;">
+              Cultivation Guidelines / ಬೆಳೆ ನಿರ್ವಹಣಾ ಮಾರ್ಗದರ್ಶಿ
+            </h4>
+            <div class="grid-3">
+              <div class="card" style="padding: 14px; background: #faf9f7;">
+                <div style="font-size: 0.72rem; color: var(--gray-500); font-weight: 600;">Ideal N-P-K Range (ಪೋಷಕಾಂಶ)</div>
+                <div id="ideal-npk" style="font-size: 0.88rem; font-weight: 800; color: var(--gray-900); margin-top: 4px;">
+                  N: 40-80 | P: 25-45 | K: 25-50 kg/ha
+                </div>
+              </div>
+
+              <div class="card" style="padding: 14px; background: #faf9f7;">
+                <div style="font-size: 0.72rem; color: var(--gray-500); font-weight: 600;">Water Requirement (ನೀರಿನ ಅಗತ್ಯತೆ)</div>
+                <div id="water-req" style="font-size: 0.88rem; font-weight: 800; color: var(--gray-900); margin-top: 4px;">
+                  Moderate (450 - 550 mm)
+                </div>
+              </div>
+
+              <div class="card" style="padding: 14px; background: #faf9f7;">
+                <div style="font-size: 0.72rem; color: var(--gray-500); font-weight: 600;">Critical Growth Stages (ಮುಖ್ಯ ಹಂತಗಳು)</div>
+                <div id="growth-stages" style="font-size: 0.88rem; font-weight: 800; color: var(--gray-900); margin-top: 4px;">
+                  Tillering, Flowering, Grain filling
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Suitable Alternatives -->
+          <div style="margin-top: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.8rem;">
+            <span style="font-weight: 700; color: var(--gray-700);">Switch to Alternative / ಇತರ ಸೂಕ್ತ ಬೆಳೆಗಳು:</span>
+            <div id="alternatives-chips" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+          </div>
+
+          <!-- Action Buttons Footer -->
+          <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--soil-200); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+            <button type="button" id="btn-save-history-bottom" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span>Save to History / ಹಿಸ್ಟರಿಗೆ ಸೇವ್ ಮಾಡಿ</span>
+            </button>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a id="btn-view-weather" href="weather.html" class="btn btn-sky">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
+                <span>View Weather / ಹವಾಮಾನ ನೋಡಿ</span>
+              </a>
+
+              <a id="btn-proceed-irrigation" href="irrigation.html" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                <span>Irrigation Plan / ನೀರಾವರಿ ಸಲಹೆ →</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
       </div>
 
       <!-- ==========================================================================
@@ -437,21 +436,23 @@
       const ph = params.get('ph') ? parseFloat(params.get('ph')) : null;
 
       // 2. Run Crop Evaluation (Check Scikit-Learn Serverless API when NPK provided, fallback to Client Agro-Ecological Engine)
+      const overrideCrop = params.get('overrideCrop');
       let finalCrop = null;
       let finalConfidence = null;
       let isMLModel = false;
-      let mlFeatureImportance = null;
+      let mlExplanation = null;
+      let mlAlternatives = null;
 
-      if (nitrogen !== null && phosphorus !== null && potassium !== null) {
+      if (!overrideCrop && nitrogen !== null && phosphorus !== null && potassium !== null) {
         try {
           const mlPayload = {
             nitrogen,
             phosphorus,
             potassium,
             ph: ph !== null ? ph : 6.5,
-            temperature: params.get('temperature') ? parseFloat(params.get('temperature')) : 27.0,
-            humidity: params.get('soilMoisture') ? parseFloat(params.get('soilMoisture')) : 65.0,
-            rainfall: params.get('rainfall') ? parseFloat(params.get('rainfall')) : 100.0,
+            temperature: params.get('temperature') ? parseFloat(params.get('temperature')) : null,
+            humidity: params.get('soilMoisture') ? parseFloat(params.get('soilMoisture')) : null,
+            rainfall: params.get('rainfall') ? parseFloat(params.get('rainfall')) : null,
             soilType,
             season,
             location
@@ -469,7 +470,8 @@
               finalCrop = mlData.crop;
               finalConfidence = mlData.confidence;
               isMLModel = true;
-              mlFeatureImportance = mlData.featureImportance;
+              mlExplanation = mlData.explanation;
+              mlAlternatives = mlData.alternatives;
             }
           }
         } catch (e) {
@@ -487,31 +489,94 @@
         ph
       });
 
-      const crop = finalCrop || result.crop;
+      let crop = finalCrop || result.crop;
+      if (overrideCrop && CROP_PROFILES[overrideCrop]) {
+        crop = overrideCrop;
+        isMLModel = false;
+      }
+
       const profile = CROP_PROFILES[crop] || result.profile;
-      const score = finalConfidence !== null ? finalConfidence : result.score;
-      const explanation = result.explanation;
-      const suitableAlternatives = result.suitableAlternatives;
+      const overrideCandidate = (result.topCandidates || []).find(c => c.crop === crop);
+      const score = overrideCrop && overrideCandidate
+        ? overrideCandidate.score
+        : (finalConfidence !== null ? finalConfidence : result.score);
+
+      const explanation = (isMLModel && mlExplanation && mlExplanation.length)
+        ? [...mlExplanation, `Agronomic summary: ${profile.summary}`]
+        : (overrideCrop
+          ? [`Selected alternative '${crop}' for ${locInfo.district} (${soilType.replace('_', ' ')} soil, ${season.toUpperCase()}).`, `Agronomic summary: ${profile.summary}`, `Ideal N-P-K requirement: N ${profile.idealNPK.n.join('-')}, P ${profile.idealNPK.p.join('-')}, K ${profile.idealNPK.k.join('-')} kg/ha.`]
+          : result.explanation);
+
+      const suitableAlternatives = (isMLModel && mlAlternatives && mlAlternatives.length)
+        ? mlAlternatives.map(a => a.crop)
+        : result.suitableAlternatives;
 
       // 3. Update Crop Recommendation DOM
       document.getElementById('crop-name').innerText = crop;
       document.getElementById('crop-kannada').innerText = '• ' + profile.kannadaName;
       document.getElementById('crop-botanical').innerText = `${profile.botanicalName} (${profile.category})`;
+
+      const engineModeBadge = document.getElementById('engine-mode-badge');
       if (isMLModel) {
-        document.getElementById('score-badge').innerText = `⚡ Scikit-Learn ML: ${score}% Confidence`;
-        document.getElementById('score-badge').style.background = '#dcfce7';
-        document.getElementById('score-badge').style.color = '#15803d';
-        document.getElementById('score-badge').style.borderColor = '#86efac';
-        const engineBadge = document.querySelector('.badge-demo');
-        if (engineBadge) engineBadge.innerText = 'Scikit-Learn RandomForestClassifier (Vercel Serverless)';
+        document.getElementById('score-badge').innerText = `⚡ ML Confidence: ${score}%`;
+        if (engineModeBadge) engineModeBadge.innerText = 'Scikit-Learn RandomForestClassifier';
       } else {
-        document.getElementById('score-badge').innerText = `Compatibility Score: ${score}/100`;
+        document.getElementById('score-badge').innerText = `Compatibility: ${score}/100`;
+        if (engineModeBadge) engineModeBadge.innerText = overrideCrop ? 'Alternative Crop View' : 'ICAR Agro-Climatic Engine';
       }
-      
-      const soilFormatted = soilType.replace('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
+
+      const soilFormatted = soilType.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
       const seasonFormatted = season.toUpperCase();
-      const placeDisplay = locInfo.isTaluk ? `${locInfo.taluk} Taluk, ${locInfo.district}` : `${locInfo.district}`;
+      const placeDisplay = locInfo.isTaluk && locInfo.taluk.toLowerCase() !== locInfo.district.toLowerCase()
+        ? `${locInfo.taluk} Taluk, ${locInfo.district}`
+        : `${locInfo.district}`;
       document.getElementById('summary-inputs').innerText = `${placeDisplay} • ${soilFormatted} • ${seasonFormatted}`;
+      const summaryNpkEl = document.getElementById('summary-npk');
+      if (summaryNpkEl) {
+        summaryNpkEl.innerText = nitrogen !== null
+          ? `N=${nitrogen}, P=${phosphorus}, K=${potassium} kg/ha` + (ph !== null ? ` • pH ${ph}` : '')
+          : 'Mode: District, Soil Texture & Season (No NPK card)';
+      }
+
+      // Render Top-3 Comparison Bars
+      const barsContainer = document.getElementById('candidates-bars');
+      if (barsContainer) {
+        let topList = [];
+        if (isMLModel && mlAlternatives) {
+          topList = [{ crop, score, kannadaName: profile.kannadaName }, ...mlAlternatives.slice(0, 2).map(a => ({ crop: a.crop, score: a.confidence, kannadaName: a.kannada }))];
+        } else {
+          topList = (result.topCandidates || []).slice(0, 3);
+        }
+        barsContainer.innerHTML = '';
+        topList.forEach((item, idx) => {
+          const isCurrent = item.crop === crop;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.style.textAlign = 'left';
+          card.style.padding = '12px 14px';
+          card.style.borderRadius = 'var(--radius-md)';
+          card.style.border = isCurrent ? '1.5px solid var(--agri-primary)' : '1px solid var(--soil-200)';
+          card.style.background = isCurrent ? '#f0fdf4' : '#ffffff';
+          card.style.cursor = 'pointer';
+          card.style.transition = 'var(--transition)';
+          card.innerHTML = `
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px;">
+              <span style="font-size: 0.78rem; font-weight: 800; color: var(--gray-900);">${idx + 1}. ${item.crop.split(' (')[0]}</span>
+              <span style="font-size: 0.75rem; font-weight: 800; color: ${isCurrent ? 'var(--agri-deep)' : 'var(--gray-600)'};">${item.score}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${Math.min(100, Math.max(15, item.score))}%; opacity: ${isCurrent ? 1 : 0.55};"></div>
+            </div>
+            <div style="font-size: 0.7rem; color: var(--gray-500); margin-top: 5px;">${item.kannadaName || ''}</div>
+          `;
+          card.addEventListener('click', () => {
+            const nextParams = new URLSearchParams(window.location.search);
+            nextParams.set('overrideCrop', item.crop);
+            window.location.search = nextParams.toString();
+          });
+          barsContainer.appendChild(card);
+        });
+      }
 
       // Step Instructions (Field Prep)
       document.getElementById('step-1-en').innerText = profile.simpleInstructionEn;
@@ -528,7 +593,7 @@
         div.style.display = 'flex';
         div.style.alignItems = 'flex-start';
         div.style.gap = '10px';
-        div.style.fontSize = '0.85rem';
+        div.style.fontSize = '0.84rem';
         div.style.color = 'var(--gray-700)';
         div.innerHTML = `
           <span style="width: 22px; height: 22px; border-radius: 50%; background: var(--agri-mist); color: var(--agri-deep); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; flex-shrink: 0;">${idx + 1}</span>
@@ -542,19 +607,21 @@
       document.getElementById('water-req').innerText = profile.waterRequirement;
       document.getElementById('growth-stages').innerText = profile.criticalStages.join(', ');
 
-      // Alternative Crops Chips
+      // Alternative Crops Chips (Clickable!)
       const altsContainer = document.getElementById('alternatives-chips');
       altsContainer.innerHTML = '';
-      suitableAlternatives.forEach(alt => {
+      suitableAlternatives.filter(alt => alt !== crop).forEach(alt => {
         const altProfile = CROP_PROFILES[alt];
-        const span = document.createElement('span');
-        span.style.background = 'var(--gray-100)';
-        span.style.border = '1px solid var(--gray-200)';
-        span.style.padding = '4px 10px';
-        span.style.borderRadius = 'var(--radius-sm)';
-        span.style.fontWeight = '600';
-        span.innerText = `${alt} (${altProfile ? altProfile.kannadaName.split(' ')[0] : ''})`;
-        altsContainer.appendChild(span);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'alt-chip-btn';
+        btn.innerText = `${alt} (${altProfile ? altProfile.kannadaName.split(' ')[0] : ''}) →`;
+        btn.addEventListener('click', () => {
+          const nextParams = new URLSearchParams(window.location.search);
+          nextParams.set('overrideCrop', alt);
+          window.location.search = nextParams.toString();
+        });
+        altsContainer.appendChild(btn);
       });
 
       // Update Top Action Links
@@ -650,6 +717,7 @@
       // 5. Save Consultation Record to Firebase Firestore (krishimithra07)
       const syncStatusEl = document.getElementById('firebase-sync-status');
       const saveBtn = document.getElementById('btn-save-history');
+      const saveBtnBottom = document.getElementById('btn-save-history-bottom');
 
       async function saveCurrentEvaluationToFirebase(isManual) {
         if (typeof KrishiDB === 'undefined' || !KrishiDB.isConnected()) {
@@ -657,9 +725,9 @@
           return;
         }
         try {
-          if (saveBtn && isManual) {
-            saveBtn.disabled = true;
-            saveBtn.innerHTML = '<span>Saving to Firebase...</span>';
+          if (isManual) {
+            if (saveBtn) { saveBtn.disabled = true; saveBtn.innerHTML = '<span>Saving...</span>'; }
+            if (saveBtnBottom) { saveBtnBottom.disabled = true; saveBtnBottom.innerHTML = '<span>Saving to Firebase...</span>'; }
           }
           const recPayload = {
             crop,
@@ -699,6 +767,10 @@
             saveBtn.innerHTML = '<span>✓ Saved in History</span>';
             saveBtn.disabled = false;
           }
+          if (saveBtnBottom) {
+            saveBtnBottom.innerHTML = '<span>✓ Saved to Firebase History</span>';
+            saveBtnBottom.disabled = false;
+          }
         } catch (err) {
           console.warn('Firebase save error:', err);
           if (syncStatusEl) {
@@ -710,11 +782,18 @@
             saveBtn.disabled = false;
             saveBtn.innerHTML = '<span>Retry Save to History</span>';
           }
+          if (saveBtnBottom) {
+            saveBtnBottom.disabled = false;
+            saveBtnBottom.innerHTML = '<span>Retry Save</span>';
+          }
         }
       }
 
       if (saveBtn) {
         saveBtn.addEventListener('click', () => saveCurrentEvaluationToFirebase(true));
+      }
+      if (saveBtnBottom) {
+        saveBtnBottom.addEventListener('click', () => saveCurrentEvaluationToFirebase(true));
       }
 
       // Auto-save new evaluations once per browser tab query string (unless opened from history)
