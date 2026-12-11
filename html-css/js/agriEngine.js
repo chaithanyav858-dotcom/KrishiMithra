@@ -740,6 +740,92 @@ function decodeWeatherCode(code) {
   return { textEn: 'Mild Weather', textKn: 'ಸಾಧಾರಣ ಹವಾಮಾನ', icon: '🌤️' };
 }
 
+async function fetchDistrictWeather(locationName) {
+  const locInfo = resolveKarnatakaLocation(locationName);
+  const fallback = getFallbackWeather(locInfo.district);
+  const fallbackData = {
+    ...fallback,
+    location: locInfo.isTaluk ? `${locInfo.taluk}, ${locInfo.district}, Karnataka` : `${locInfo.district}, Karnataka`,
+    districtName: locInfo.district,
+    talukName: locInfo.isTaluk ? locInfo.taluk : null,
+    kannadaName: locInfo.isTaluk ? locInfo.talukKn : locInfo.districtKn,
+    lat: locInfo.lat,
+    lon: locInfo.lon,
+    zone: locInfo.zone
+  };
+
+  const params = new URLSearchParams({
+    location: locationName,
+    lat: String(locInfo.lat),
+    lon: String(locInfo.lon)
+  });
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+  try {
+    const response = await fetch(`/api/weather?${params.toString()}`, {
+      headers: { Accept: 'application/json' },
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      throw new Error(`Weather API returned status ${response.status}`);
+    }
+
+    const payload = await response.json();
+    if (!payload.success || !payload.data) {
+      throw new Error(payload.error || 'Weather API returned invalid data');
+    }
+
+    const data = payload.data;
+    const forecast = Array.isArray(data.forecast) ? data.forecast : [];
+    const condition = decodeWeatherCode(data.conditionCode);
+
+    return {
+      ...fallbackData,
+      location: data.location || fallbackData.location,
+      districtName: locInfo.district,
+      talukName: locInfo.isTaluk ? locInfo.taluk : null,
+      kannadaName: locInfo.isTaluk ? locInfo.talukKn : locInfo.districtKn,
+      zone: locInfo.zone,
+      lat: data.latitude ?? locInfo.lat,
+      lon: data.longitude ?? locInfo.lon,
+      temperature: data.temperature,
+      apparentTemperature: data.apparentTemperature,
+      humidity: data.humidity,
+      precipitation: data.precipitation,
+      rainChance: data.rainChance,
+      windSpeed: data.windSpeed,
+      pressure: data.pressure ?? 1012,
+      conditionText: data.conditionText || condition.textEn,
+      conditionKn: condition.textKn,
+      icon: condition.icon,
+      forecast: forecast.map((day, index) => {
+        const dayCondition = decodeWeatherCode(day.weatherCode);
+        const date = new Date(`${day.date}T00:00:00`);
+        return {
+          dayName: index === 0 ? 'Today' : day.day,
+          date: Number.isNaN(date.getTime()) ? day.date : date.toLocaleDateString('en-IN', {
+            month: 'short',
+            day: 'numeric'
+          }),
+          maxTemp: day.maxTemp,
+          minTemp: day.minTemp,
+          rainChance: day.rainChance,
+          icon: dayCondition.icon
+        };
+      }),
+      isLive: data.providerStatus === 'live-provider',
+      observationTime: data.observationTime || 'Live Model'
+    };
+  } catch (error) {
+    console.warn('Live weather unavailable; using regional fallback:', error);
+    return fallbackData;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 function getFallbackWeather(districtName) {
   const district = DISTRICT_DATA[districtName] || DISTRICT_DATA['Hassan'];
   const baselines = {
