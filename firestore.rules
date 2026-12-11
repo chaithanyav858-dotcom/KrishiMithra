@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Every farmer can reach only their own data. Anything not listed here is denied,
+// including the old email-keyed farmer records that hold password hashes.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /farmers/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /farms/{id} {
+      allow create: if ownsNew();
+      allow read, delete: if ownsExisting();
+      allow update: if ownsExisting() && ownsNew();
+    }
+
+    match /recommendations/{id} {
+      allow create: if ownsNew();
+      allow read, delete: if ownsExisting();
+      allow update: if ownsExisting() && ownsNew();
+    }
+
+    function ownsNew() {
+      return request.auth != null && request.resource.data.farmerUid == request.auth.uid;
+    }
+
+    function ownsExisting() {
+      return request.auth != null && resource.data.farmerUid == request.auth.uid;
+    }
+  }
+}

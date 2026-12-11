@@ -112,7 +112,7 @@
               <span>Create Password / ಪಾಸ್‌ವರ್ಡ್</span>
               <span class="req">*</span>
             </label>
-            <input type="password" id="reg-password" minlength="6" class="form-input" required placeholder="Minimum 6 characters">
+            <input type="password" id="reg-password" minlength="6" autocomplete="new-password" class="form-input" required placeholder="Minimum 6 characters">
           </div>
 
           <button type="submit" id="btn-reg-submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 0.95rem; margin-top: 10px;">
@@ -135,12 +135,13 @@
   <footer class="site-footer">
     <div class="container footer-bottom" style="border: 0; padding-top: 0;">
       <div>KrishiMitra • Department of CSE, Malnad College of Engineering, Hassan</div>
-      <div>Firebase Firestore Integration (krishimithra07)</div>
+      <div>Secure farmer accounts by Firebase</div>
     </div>
   </footer>
 
   <script src="js/agriEngine.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="js/firebaseClient.js"></script>
   <script>
@@ -173,7 +174,7 @@
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
           submitBtn.disabled = true;
-          submitBtn.innerText = 'Saving Farmer Profile to Firebase...';
+          submitBtn.innerText = 'Creating your account...';
 
           try {
             await KrishiDB.registerFarmer({
@@ -184,7 +185,7 @@
               soilType: document.getElementById('reg-soil').value,
               password: document.getElementById('reg-password').value
             });
-            showAlert('Account created in Firebase Firestore! Opening dashboard...', false);
+            showAlert('Account created! Opening dashboard...', false);
             window.location.href = 'dashboard.html';
           } catch (err) {
             showAlert(err.message || 'Registration failed.', true);

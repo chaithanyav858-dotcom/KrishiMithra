@@ -94,11 +94,11 @@ npm --prefix client install
 ```
 
 ### Step 3: Configure Environment Variables
-A pre-configured `.env` is ready in `server/.env`. You can adjust it if needed:
+Copy `server/.env.example` to `server/.env` and set your own long random `JWT_SECRET`:
 ```env
 PORT=5000
 NODE_ENV=development
-JWT_SECRET=krishimitra-mce-cse-mini-project-secret-key-2026
+JWT_SECRET=<your own long random value>
 DEMO_MODE=true
 WEATHER_PROVIDER=open-meteo
 MODEL_SERVICE_URL=

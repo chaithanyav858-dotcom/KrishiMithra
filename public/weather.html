@@ -122,19 +122,19 @@
             </div>
             <div style="display: flex; align-items: baseline; gap: 16px; margin-top: 10px; flex-wrap: wrap;">
               <h2 id="weather-temp" style="font-size: 3.5rem; font-weight: 900; line-height: 1;">
-                26.8°C
+                --°C
               </h2>
               <div style="display: flex; flex-direction: column;">
-                <span id="weather-cond-en" style="font-size: 1.25rem; font-weight: 700;">Light Drizzle</span>
-                <span id="weather-cond-kn" style="font-size: 1rem; color: #bae6fd; font-weight: 600;">• ತುಂತುರು ಮಳೆ</span>
+                <span id="weather-cond-en" style="font-size: 1.25rem; font-weight: 700;">Loading live weather...</span>
+                <span id="weather-cond-kn" style="font-size: 1rem; color: #bae6fd; font-weight: 600;"></span>
               </div>
             </div>
           </div>
 
           <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
-            <div id="weather-icon-large" style="font-size: 4rem; line-height: 1;">🌦️</div>
+            <div id="weather-icon-large" style="font-size: 4rem; line-height: 1;">⏳</div>
             <div id="geo-coords" style="font-size: 0.72rem; color: #bae6fd;">Lat: 13.0033°N, Lon: 76.1004°E</div>
-            <div id="observation-time" style="font-size: 0.72rem; color: #e0f2fe;">Updated: Live Model</div>
+            <div id="observation-time" style="font-size: 0.72rem; color: #e0f2fe;"></div>
           </div>
         </div>
 
@@ -277,6 +277,9 @@
     let currentDistrict = 'Hassan';
     let currentTaluk = 'Hassan';
     let currentCrop = null;
+    let lastQuery = null;      // what is on screen, for auto-refresh
+    let lastLoadedAt = 0;
+    let weatherRequestId = 0;  // only the newest request may update the page
 
     document.addEventListener('DOMContentLoaded', () => {
       // Check query param for location & crop
@@ -315,6 +318,36 @@
       highlightDistrictChip(currentDistrict);
       loadWeather(locInfo.matched ? (locInfo.isTaluk ? `${currentTaluk}, ${currentDistrict}` : currentDistrict) : initialQuery);
     });
+
+    // Keep the reading current while the page stays open
+    const WEATHER_REFRESH_MS = 10 * 60 * 1000;
+    function refreshIfStale() {
+      if (lastQuery && !document.hidden && Date.now() - lastLoadedAt >= WEATHER_REFRESH_MS) loadWeather(lastQuery);
+    }
+    setInterval(refreshIfStale, 60 * 1000);
+    document.addEventListener('visibilitychange', refreshIfStale);
+
+    // Clears every reading so one town's numbers never stay on screen under another town's name
+    function showWeatherError(locationQuery, err) {
+      const setText = (id, text) => { document.getElementById(id).innerText = text; };
+      const message = err.code ? err.message : 'Weather could not be loaded. Please try again.';
+      setText('weather-location', typeof locationQuery === 'string' ? locationQuery : locationQuery.label);
+      setText('weather-zone', err.code === 'LOCATION_NOT_FOUND' ? 'Place not found' : 'Not available');
+      setText('weather-temp', '--°C');
+      setText('weather-cond-en', message);
+      setText('weather-cond-kn', 'ಹವಾಮಾನ ಮಾಹಿತಿ ಸದ್ಯಕ್ಕೆ ಲಭ್ಯವಿಲ್ಲ');
+      setText('weather-icon-large', '⚠️');
+      setText('feed-badge', '⚠️ No live data');
+      for (const id of ['geo-coords', 'observation-time', 'metric-humidity-note', 'metric-precip', 'metric-wind-note', 'metric-pressure-note', 'interpretations-subtitle']) setText(id, '');
+      for (const id of ['metric-humidity', 'metric-rain', 'metric-wind', 'metric-pressure']) setText(id, '--');
+      for (const card of ['spray', 'moisture', 'operations']) {
+        setText('badge-' + card, 'NOT AVAILABLE');
+        setText('title-' + card, 'Needs live weather');
+        setText('desc-' + card, message);
+        setText('footer-' + card, '');
+      }
+      document.getElementById('forecast-cards-container').innerHTML = '';
+    }
 
     function renderDistrictChips() {
       const container = document.getElementById('district-chips-container');
@@ -443,14 +476,18 @@
       document.getElementById('weather-temp').innerText = '...';
       document.getElementById('weather-cond-en').innerText = 'Updating...';
 
+      const requestId = ++weatherRequestId;
+      lastQuery = locationQuery;
+      lastLoadedAt = Date.now();
       let data;
       try {
         data = await fetchDistrictWeather(locationQuery);
       } catch (err) {
         console.error('Weather load error:', err);
-        document.getElementById('weather-cond-en').innerText = 'Weather Feed Error';
+        if (requestId === weatherRequestId) showWeatherError(locationQuery, err);
         return;
       }
+      if (requestId !== weatherRequestId) return; // a newer place was picked meanwhile
 
       document.getElementById('weather-location').innerText = `${data.displayName || data.location} • ${data.kannadaName}`;
       document.getElementById('weather-zone').innerText = `${data.zone}`;
@@ -458,7 +495,7 @@
       document.getElementById('weather-cond-en').innerText = data.conditionText;
       document.getElementById('weather-cond-kn').innerText = '• ' + data.conditionKn;
       document.getElementById('weather-icon-large').innerText = data.icon;
-      document.getElementById('geo-coords').innerText = `Lat: ${Number(data.lat || 13.0).toFixed(4)}°N, Lon: ${Number(data.lon || 76.1).toFixed(4)}°E`;
+      document.getElementById('geo-coords').innerText = `Lat: ${Number(data.lat).toFixed(4)}°N, Lon: ${Number(data.lon).toFixed(4)}°E`;
       document.getElementById('observation-time').innerText = `Updated: ${data.observationTime}`;
 
       document.getElementById('metric-humidity').innerText = `${data.humidity}%`;
@@ -476,7 +513,7 @@
       document.getElementById('metric-pressure-note').innerText =
         data.pressure < 1005 ? 'Low pressure (Rain potential)' : 'Stable atmospheric pressure';
 
-      document.getElementById('feed-badge').innerText = data.isLive ? '⚡ Live Open-Meteo Feed' : '🛰️ Regional Baseline (Offline)';
+      document.getElementById('feed-badge').innerText = data.isLive ? '⚡ Live Open-Meteo Feed' : '🕒 Last Saved Reading';
       document.getElementById('interpretations-subtitle').innerText = `Translating live atmospheric data into practical field actions for ${data.talukName ? data.talukName + ' (' + data.districtName + ' Dist)' : data.districtName} farmers.`;
 
       // Card 1: Chemical Spraying Window
@@ -623,6 +660,7 @@
   </script>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="js/firebaseClient.js"></script>
 </body>

@@ -1,9 +1,9 @@
+import './config/env.js'; // must stay first: other modules read process.env while loading
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import path from 'node:path';
 import fs from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { seedDatabase } from './db/seed.js';
 
 import metaRoutes from './routes/metaRoutes.js';
@@ -15,13 +15,12 @@ import weatherRoutes from './routes/weatherRoutes.js';
 import irrigationRoutes from './routes/irrigationRoutes.js';
 import historyRoutes from './routes/historyRoutes.js';
 
-dotenv.config();
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const databaseReady = seedDatabase();
 
 // Enable CORS for frontend development
 app.use(cors({
@@ -30,6 +29,15 @@ app.use(cors({
 }));
 
 app.use(express.json());
+
+app.use(async (req, res, next) => {
+  try {
+    await databaseReady;
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 // Request logger for development transparency
 app.use((req, res, next) => {
@@ -95,8 +103,11 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Ensure database is seeded with demo account and plots
-seedDatabase().then(() => {
+const isDirectRun = process.argv[1]
+  && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+
+if (isDirectRun) {
+  databaseReady.then(() => {
   app.listen(PORT, () => {
     console.log(`=======================================================`);
     console.log(`🌾 KrishiMitra Backend API Service Started`);
@@ -105,6 +116,10 @@ seedDatabase().then(() => {
     console.log(`🌱 Demo Login: demo@krishimitra.agr / Demo@123`);
     console.log(`=======================================================`);
   });
-}).catch(err => {
-  console.error('Failed to initialize seed on startup:', err);
-});
+  }).catch(err => {
+    console.error('Failed to initialize seed on startup:', err);
+    process.exitCode = 1;
+  });
+}
+
+export default app;

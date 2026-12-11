@@ -5,3 +5,8 @@ server/
 html-css/
 public/server.js
 .git/
+public/README.md
+.env*
+.github/
+README.md
+firestore.rules

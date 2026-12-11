@@ -8,7 +8,7 @@
     "seed": "node server/src/db/seed.js",
     "server": "node server/src/index.js",
     "client": "node client/node_modules/vite/bin/vite.js client --host 0.0.0.0 --port 5173",
-    "build": "npm.cmd --prefix client run build",
+    "build": "npm --prefix client run build",
     "test": "node server/test-e2e.js"
   },
   "dependencies": {

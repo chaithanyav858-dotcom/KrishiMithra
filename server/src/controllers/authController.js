@@ -2,8 +2,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { randomUUID } from 'node:crypto';
 import db from '../db/db.js';
-
-const JWT_SECRET = process.env.JWT_SECRET || 'krishimitra-mce-cse-mini-project-secret-key-2026';
+import { JWT_SECRET } from '../config/env.js';
 
 function generateToken(userId) {
   return jwt.sign({ userId }, JWT_SECRET, { expiresIn: '7d' });

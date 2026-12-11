@@ -50,7 +50,7 @@
         </a>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <span id="firebase-sync-status" class="badge" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;">
-            ☁️ Syncing to Firebase...
+            Saving...
           </span>
           <button type="button" id="btn-save-history" class="btn btn-primary btn-sm">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -155,8 +155,8 @@
 
               <div class="step-card">
                 <div>
-                  <span class="step-number" style="color: var(--amber-900);">4. Firebase Consultation Log / ದಾಖಲೆ ಉಳಿತಾಯ</span>
-                  <p class="step-en">Automatically synced to your KrishiMitra Firebase history for quick reference.</p>
+                  <span class="step-number" style="color: var(--amber-900);">4. Consultation Log / ದಾಖಲೆ ಉಳಿತಾಯ</span>
+                  <p class="step-en">Automatically saved to your KrishiMitra history for quick reference.</p>
                 </div>
                 <p class="step-kn">ಈ ಬೆಳೆ ಮಾಹಿತಿಯನ್ನು ನಿಮ್ಮ ಖಾತೆಯ ಇತಿಹಾಸದಲ್ಲಿ ಸೇವ್ ಮಾಡಲಾಗುತ್ತದೆ.</p>
               </div>
@@ -406,9 +406,10 @@
     </div>
   </footer>
 
-  <!-- Include AgriEngine & Firebase Scripts -->
+  <!-- Include AgriEngine & account scripts -->
   <script src="js/agriEngine.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="js/firebaseClient.js"></script>
   <script>
@@ -428,15 +429,19 @@
         }
       }
       const locInfo = typeof resolveKarnatakaLocation === 'function' ? resolveKarnatakaLocation(location) : { isTaluk: false, district: 'Hassan', taluk: 'Hassan' };
-      const soilType = params.get('soilType') || 'red_loamy';
-      const season = params.get('season') || 'kharif';
+      const SOIL_TYPES = ['red_loamy', 'black_regur', 'alluvial', 'laterite', 'clayey', 'loamy', 'sandy'];
+      const SEASON_TYPES = ['kharif', 'rabi', 'zaid', 'whole_year'];
+      const soilType = SOIL_TYPES.includes(params.get('soilType')) ? params.get('soilType') : 'red_loamy';
+      const season = SEASON_TYPES.includes(params.get('season')) ? params.get('season') : 'kharif';
       const nitrogen = params.get('nitrogen') ? parseFloat(params.get('nitrogen')) : null;
       const phosphorus = params.get('phosphorus') ? parseFloat(params.get('phosphorus')) : null;
       const potassium = params.get('potassium') ? parseFloat(params.get('potassium')) : null;
       const ph = params.get('ph') ? parseFloat(params.get('ph')) : null;
 
       // 2. Run Crop Evaluation (Check Scikit-Learn Serverless API when NPK provided, fallback to Client Agro-Ecological Engine)
-      const overrideCrop = params.get('overrideCrop');
+      const result = evaluateCrop({ location, soilType, season, nitrogen, phosphorus, potassium, ph });
+      // Ignore an override (e.g. from an old saved link) for a crop that is not grown here
+      const overrideCrop = result.suitableCrops.includes(params.get('overrideCrop')) ? params.get('overrideCrop') : null;
       let finalCrop = null;
       let finalConfidence = null;
       let isMLModel = false;
@@ -451,11 +456,13 @@
             potassium,
             ph: ph !== null ? ph : 6.5,
             temperature: params.get('temperature') ? parseFloat(params.get('temperature')) : null,
-            humidity: params.get('soilMoisture') ? parseFloat(params.get('soilMoisture')) : null,
+            // Soil moisture is not air humidity: let the model use its zone and season default
+            humidity: null,
             rainfall: params.get('rainfall') ? parseFloat(params.get('rainfall')) : null,
             soilType,
             season,
-            location
+            location,
+            allowedCrops: result.suitableCrops
           };
 
           const apiRes = await fetch('/api/predict', {
@@ -466,28 +473,19 @@
 
           if (apiRes.ok) {
             const mlData = await apiRes.json();
-            if (mlData && mlData.status === 'success' && mlData.crop) {
+            // The model may only rank crops that are actually grown at this location
+            if (mlData && mlData.status === 'success' && result.suitableCrops.includes(mlData.crop)) {
               finalCrop = mlData.crop;
               finalConfidence = mlData.confidence;
               isMLModel = true;
               mlExplanation = mlData.explanation;
-              mlAlternatives = mlData.alternatives;
+              mlAlternatives = (mlData.alternatives || []).filter(a => result.suitableCrops.includes(a.crop));
             }
           }
         } catch (e) {
           // Fallback to client-side heuristics
         }
       }
-
-      const result = evaluateCrop({
-        location,
-        soilType,
-        season,
-        nitrogen,
-        phosphorus,
-        potassium,
-        ph
-      });
 
       let crop = finalCrop || result.crop;
       if (overrideCrop && CROP_PROFILES[overrideCrop]) {
@@ -588,7 +586,7 @@
       // Match Factors List
       const factorsContainer = document.getElementById('match-factors-list');
       factorsContainer.innerHTML = '';
-      explanation.slice(0, 3).forEach((item, idx) => {
+      explanation.slice(0, 5).forEach((item, idx) => {
         const div = document.createElement('div');
         div.style.display = 'flex';
         div.style.alignItems = 'flex-start';
@@ -597,7 +595,7 @@
         div.style.color = 'var(--gray-700)';
         div.innerHTML = `
           <span style="width: 22px; height: 22px; border-radius: 50%; background: var(--agri-mist); color: var(--agri-deep); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; flex-shrink: 0;">${idx + 1}</span>
-          <span>${item}</span>
+          <span>${escapeHtml(item)}</span>
         `;
         factorsContainer.appendChild(div);
       });
@@ -650,7 +648,7 @@
         document.getElementById('auto-section-title').innerText = `Automated Weather & Smart Irrigation for ${crop}`;
         document.getElementById('auto-section-kannada').innerText = `${profile.kannadaName} ಬೆಳೆಗೆ ${locInfo.isTaluk ? locInfo.talukKn + ' (' + locInfo.districtKn + ' ಜಿಲ್ಲೆ)' : advice.districtName} ಹವಾಮಾನ ಮತ್ತು ನೀರಾವರಿ ಮಾರ್ಗದರ್ಶನ`;
         document.getElementById('auto-section-district').innerText = `${advice.displayName || advice.location} • ${weatherData.zone || 'Agro-Climatic Zone'}`;
-        document.getElementById('auto-live-status').innerText = weatherData.isLive ? '⚡ Open-Meteo Live Synced' : '🛰️ Regional Baseline Synced';
+        document.getElementById('auto-live-status').innerText = weatherData.isLive ? '⚡ Open-Meteo Live Synced' : '🕒 Last Saved Reading';
         document.getElementById('auto-observed-time').innerText = `Updated: ${weatherData.observationTime || 'Today'}`;
 
         // Update Card 1: Weather & Spray Advisory
@@ -685,7 +683,11 @@
         // Update Card 2: Smart Irrigation Directive
         const irrBadge = document.getElementById('auto-irrigation-badge');
         irrBadge.innerText = `${advice.irrigationDirective.badgeEn} / ${advice.irrigationDirective.badgeKn}`;
-        if (advice.irrigationDirective.status === 'delay') {
+        if (advice.irrigationDirective.status === 'none') {
+          irrBadge.style.background = '#dcfce7';
+          irrBadge.style.color = '#166534';
+          irrBadge.style.borderColor = '#86efac';
+        } else if (advice.irrigationDirective.status === 'delay') {
           irrBadge.style.background = '#fef3c7';
           irrBadge.style.color = '#92400e';
           irrBadge.style.borderColor = '#fcd34d';
@@ -698,8 +700,8 @@
         document.getElementById('auto-irrigation-headline').innerText = advice.irrigationDirective.headlineEn;
         document.getElementById('auto-irrigation-headline-kn').innerText = advice.irrigationDirective.headlineKn;
 
-        document.getElementById('auto-metric-etc').innerText = advice.irrigationDirective.waterNeedMm > 0 ? `${advice.irrigationDirective.waterNeedMm} mm/day` : '0.0 mm (Rain)';
-        document.getElementById('auto-metric-volume').innerText = advice.irrigationDirective.litersPerAcre > 0 ? `${advice.irrigationDirective.litersPerAcre.toLocaleString()} L/Acre` : '0 L (Rain)';
+        document.getElementById('auto-metric-etc').innerText = `${advice.irrigationDirective.etcToday} mm/day`;
+        document.getElementById('auto-metric-volume').innerText = advice.irrigationDirective.litersPerAcre > 0 ? `${advice.irrigationDirective.litersPerAcre.toLocaleString('en-IN')} L/Acre` : '0 L today';
         document.getElementById('auto-metric-pump').innerText = advice.irrigationDirective.pumpRuntimeHours;
 
         document.getElementById('auto-soil-note-en').innerText = advice.irrigationDirective.soilNoteEn;
@@ -712,6 +714,16 @@
 
       } catch (err) {
         console.error('Error generating automated weather and irrigation advice:', err);
+        const unavailable = err.code ? err.message : 'Weather advice could not be loaded.';
+        document.getElementById('auto-live-status').innerText = '⚠️ Weather unavailable';
+        document.getElementById('auto-observed-time').innerText = '';
+        document.getElementById('auto-weather-icon').innerText = '⚠️';
+        document.getElementById('auto-weather-cond').innerText = 'Not available';
+        document.getElementById('auto-spray-badge').innerText = 'NOT AVAILABLE';
+        document.getElementById('auto-irrigation-badge').innerText = 'NOT AVAILABLE';
+        document.getElementById('auto-irrigation-headline').innerText = 'Needs live weather';
+        for (const id of ['step-2-en', 'step-3-en', 'auto-spray-en', 'auto-irrigation-action-en', 'auto-soil-note-en']) document.getElementById(id).innerText = unavailable;
+        for (const id of ['step-2-kn', 'step-3-kn', 'auto-spray-kn', 'auto-irrigation-action-kn', 'auto-soil-note-kn', 'auto-irrigation-headline-kn']) document.getElementById(id).innerText = 'ಹವಾಮಾನ ಮಾಹಿತಿ ಸದ್ಯಕ್ಕೆ ಲಭ್ಯವಿಲ್ಲ.';
       }
 
       // 5. Save Consultation Record to Firebase Firestore (krishimithra07)
@@ -720,14 +732,15 @@
       const saveBtnBottom = document.getElementById('btn-save-history-bottom');
 
       async function saveCurrentEvaluationToFirebase(isManual) {
-        if (typeof KrishiDB === 'undefined' || !KrishiDB.isConnected()) {
+        if (typeof KrishiDB === 'undefined' || !KrishiDB.saveRecommendation) {
           if (syncStatusEl) syncStatusEl.innerText = '⚠️ Offline Mode (Not Synced)';
-          return;
+          return false;
         }
+        let saved = false;
         try {
           if (isManual) {
             if (saveBtn) { saveBtn.disabled = true; saveBtn.innerHTML = '<span>Saving...</span>'; }
-            if (saveBtnBottom) { saveBtnBottom.disabled = true; saveBtnBottom.innerHTML = '<span>Saving to Firebase...</span>'; }
+            if (saveBtnBottom) { saveBtnBottom.disabled = true; saveBtnBottom.innerHTML = '<span>Saving...</span>'; }
           }
           const recPayload = {
             crop,
@@ -756,9 +769,10 @@
           };
 
           await KrishiDB.saveRecommendation(recPayload);
+          saved = true;
 
           if (syncStatusEl) {
-            syncStatusEl.innerText = '🔥 Saved to Firebase (krishimithra07)';
+            syncStatusEl.innerText = `✓ ${KrishiDB.storageLabel()}`;
             syncStatusEl.style.background = '#dcfce7';
             syncStatusEl.style.color = '#166534';
             syncStatusEl.style.borderColor = '#86efac';
@@ -768,13 +782,13 @@
             saveBtn.disabled = false;
           }
           if (saveBtnBottom) {
-            saveBtnBottom.innerHTML = '<span>✓ Saved to Firebase History</span>';
+            saveBtnBottom.innerHTML = '<span>✓ Saved in History</span>';
             saveBtnBottom.disabled = false;
           }
         } catch (err) {
           console.warn('Firebase save error:', err);
           if (syncStatusEl) {
-            syncStatusEl.innerText = '⚠️ Firebase Sync Error';
+            syncStatusEl.innerText = '⚠️ Could not save';
             syncStatusEl.style.background = '#fee2e2';
             syncStatusEl.style.color = '#991b1b';
           }
@@ -787,6 +801,7 @@
             saveBtnBottom.innerHTML = '<span>Retry Save</span>';
           }
         }
+        return saved;
       }
 
       if (saveBtn) {
@@ -801,16 +816,15 @@
       if (window.location.search && !fromHistory) {
         const dedupeKey = 'km_saved_' + window.location.search + '_' + (typeof KrishiDB !== 'undefined' ? KrishiDB.getSessionFarmer().email : 'demo');
         if (!sessionStorage.getItem(dedupeKey)) {
-          await saveCurrentEvaluationToFirebase(false);
-          sessionStorage.setItem(dedupeKey, '1');
+          if (await saveCurrentEvaluationToFirebase(false)) sessionStorage.setItem(dedupeKey, '1');
         } else if (syncStatusEl) {
-          syncStatusEl.innerText = '🔥 Saved to Firebase (krishimithra07)';
+          syncStatusEl.innerText = `✓ ${KrishiDB.storageLabel()}`;
           syncStatusEl.style.background = '#dcfce7';
           syncStatusEl.style.color = '#166534';
           syncStatusEl.style.borderColor = '#86efac';
         }
       } else if (syncStatusEl) {
-        syncStatusEl.innerText = fromHistory ? '📂 Loaded from Firebase History' : '🔥 Firebase Connected';
+        syncStatusEl.innerText = fromHistory ? '📂 Opened from history' : 'Not saved yet';
       }
     });
   </script>

@@ -18,8 +18,8 @@ async function runTests() {
   }
 
   if (!isRunning) {
-    await import('./src/index.js');
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    const { default: app } = await import('./src/index.js');
+    await new Promise(resolve => app.listen(5000, resolve));
   }
 
   const baseUrl = 'http://localhost:5000/api';

@@ -1,7 +1,6 @@
 import jwt from 'jsonwebtoken';
 import db from '../db/db.js';
-
-const JWT_SECRET = process.env.JWT_SECRET || 'krishimitra-mce-cse-mini-project-secret-key-2026';
+import { JWT_SECRET } from '../config/env.js';
 
 export function authenticate(req, res, next) {
   try {

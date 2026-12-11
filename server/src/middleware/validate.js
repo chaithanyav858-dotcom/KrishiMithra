@@ -47,7 +47,9 @@ export const irrigationAdviceSchema = z.object({
   soilMoisture: z.number().min(0).max(100).optional().nullable(),
   recentRainfall: z.number().min(0).optional().nullable(),
   forecastRainChance: z.number().min(0).max(100).optional().nullable(),
-  temperature: z.number().optional().nullable()
+  forecastPrecipitation: z.number().min(0).nullish().transform(v => v ?? undefined),
+  humidity: z.number().min(0).max(100).nullish().transform(v => v ?? undefined),
+  temperature: z.number().nullish().transform(v => v ?? undefined)
 });
 
 export const saveRecommendationSchema = z.object({

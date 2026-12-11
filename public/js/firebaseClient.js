@@ -1,7 +1,8 @@
 /**
- * KrishiMitra (ಕೃಷಿಮಿತ್ರ) - Firebase Firestore Client Service
+ * KrishiMitra (ಕೃಷಿಮಿತ್ರ) - Firebase Accounts & Data Service
  * Project: krishimithra07
- * Connects static web pages directly to Google Cloud Firestore without a bundler.
+ * Signed-in farmers use Firebase Auth + Firestore (access enforced by firestore.rules).
+ * Demo visitors keep their data in this browser only.
  */
 
 const FIREBASE_CONFIG = {
@@ -13,6 +14,11 @@ const FIREBASE_CONFIG = {
   appId: "1:467779727646:web:e59519fbc4a16955c3190f",
   measurementId: "G-XPWN6DKDZ4"
 };
+
+/** Escapes text from URLs or the database before it goes into innerHTML. */
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
 
 const SESSION_KEY = 'km_current_farmer';
 
@@ -56,39 +62,31 @@ const DEMO_PLOTS = [
 ];
 
 (function initKrishiFirebase() {
+  const LOCAL_RECOMMENDATIONS_KEY = 'km_local_recommendations';
+  const LOCAL_PLOTS_KEY = 'km_local_plots';
+  const LOCAL_LIMIT = 50;
+
   let db = null;
-  let ready = false;
+  let auth = null;
 
   try {
     if (typeof firebase !== 'undefined' && firebase.initializeApp) {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(FIREBASE_CONFIG);
-      }
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
       db = firebase.firestore();
-      ready = true;
+      auth = firebase.auth();
     }
   } catch (err) {
     console.warn('[KrishiDB] Firebase initialization error:', err);
   }
 
-  async function hashPassword(password) {
-    try {
-      const msgBuffer = new TextEncoder().encode(String(password));
-      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-    } catch (e) {
-      // Fallback for non-secure contexts
-      return btoa(unescape(encodeURIComponent(String(password))));
-    }
-  }
+  // ---------------------------------------------------------------- session
+  // localStorage only remembers what to display. Access to data is decided by
+  // Firebase Auth and firestore.rules, never by this value.
 
   function getSessionFarmer() {
     try {
       const raw = localStorage.getItem(SESSION_KEY);
-      if (raw) {
-        return JSON.parse(raw);
-      }
+      if (raw) return JSON.parse(raw);
     } catch (e) {
       // ignore storage errors
     }
@@ -96,186 +94,217 @@ const DEMO_PLOTS = [
   }
 
   function setSessionFarmer(farmer) {
+    const clean = {
+      id: farmer.id,
+      name: farmer.name || 'Farmer',
+      email: (farmer.email || '').toLowerCase(),
+      district: farmer.district || 'Hassan',
+      state: farmer.state || 'Karnataka',
+      farmSize: Number(farmer.farmSize) || 4.0,
+      soilType: farmer.soilType || 'red_loamy',
+      isDemo: Boolean(farmer.isDemo),
+      memberSince: farmer.memberSince || new Date().getFullYear().toString()
+    };
     try {
-      const clean = {
-        id: farmer.id || farmer.email,
-        name: farmer.name || 'Farmer',
-        email: (farmer.email || '').toLowerCase(),
-        district: farmer.district || 'Hassan',
-        state: farmer.state || 'Karnataka',
-        farmSize: Number(farmer.farmSize) || 4.0,
-        soilType: farmer.soilType || 'red_loamy',
-        isDemo: Boolean(farmer.isDemo),
-        memberSince: farmer.memberSince || new Date().getFullYear().toString()
-      };
       localStorage.setItem(SESSION_KEY, JSON.stringify(clean));
-      return clean;
     } catch (e) {
-      return farmer;
+      // ignore storage errors
     }
+    return clean;
   }
 
-  function clearSession() {
+  async function clearSession() {
     try {
       localStorage.removeItem(SESSION_KEY);
     } catch (e) {
-      // ignore
+      // ignore storage errors
     }
+    if (auth) await auth.signOut();
   }
 
-  async function ensureDemoSeeded() {
-    if (!ready || !db) return;
+  async function loadProfile(user) {
+    let data = {};
     try {
-      const demoRef = db.collection('farmers').doc(DEMO_FARMER.email);
-      const snap = await demoRef.get();
-      if (!snap.exists) {
-        const pwHash = await hashPassword('Demo@123');
-        await demoRef.set({
-          ...DEMO_FARMER,
-          passwordHash: pwHash,
-          createdAt: new Date().toISOString(),
-          createdAtMs: Date.now()
-        });
-        for (const plot of DEMO_PLOTS) {
-          await db.collection('farms').doc(plot.id).set({
-            ...plot,
-            createdAt: new Date().toISOString()
-          });
-        }
-      }
+      const snap = await db.collection('farmers').doc(user.uid).get();
+      if (snap.exists) data = snap.data();
     } catch (err) {
-      console.warn('[KrishiDB] Demo seed check skipped:', err.message);
+      console.warn('[KrishiDB] Profile load failed:', err.message);
     }
+    return setSessionFarmer({
+      ...data,
+      id: user.uid,
+      email: user.email,
+      name: data.name || user.displayName || user.email.split('@')[0],
+      isDemo: false
+    });
+  }
+
+  // Resolves once Firebase has restored (or ruled out) a signed-in user
+  const authReady = new Promise(resolve => {
+    if (!auth) return resolve();
+    const unsubscribe = auth.onAuthStateChanged(async user => {
+      unsubscribe();
+      const session = getSessionFarmer();
+      if (user && session.id !== user.uid) await loadProfile(user);
+      if (!user && !session.isDemo) localStorage.removeItem(SESSION_KEY);
+      resolve();
+    }, () => resolve());
+  });
+
+  /** The signed-in Firebase user, or null for demo visitors (whose data stays on this device). */
+  async function currentUser() {
+    await authReady;
+    return auth ? auth.currentUser : null;
+  }
+
+  // ---------------------------------------------------------------- accounts
+
+  function friendlyAuthError(err) {
+    const code = String(err.code || '');
+    const text = `${code} ${err.message || ''}`.toLowerCase();
+    if (text.includes('configuration-not-found') || text.includes('configuration_not_found') || text.includes('operation-not-allowed')) {
+      return new Error('Farmer accounts are not switched on yet. Please use the demo farmer for now.');
+    }
+    const messages = {
+      'auth/email-already-in-use': 'An account with this email already exists. Please sign in.',
+      'auth/invalid-email': 'Please enter a valid email address.',
+      'auth/weak-password': 'Password must be at least 6 characters.',
+      'auth/invalid-credential': 'Incorrect email or password.',
+      'auth/invalid-login-credentials': 'Incorrect email or password.',
+      'auth/user-not-found': 'Incorrect email or password.',
+      'auth/wrong-password': 'Incorrect email or password.',
+      'auth/too-many-requests': 'Too many attempts. Please wait a few minutes and try again.',
+      'auth/network-request-failed': 'No internet connection. Please try again.'
+    };
+    return new Error(messages[code] || 'Something went wrong. Please try again.');
+  }
+
+  function requireAuth() {
+    if (!auth) throw new Error('Could not reach the sign-in service. Check your internet connection and reload.');
   }
 
   async function registerFarmer({ name, email, district, farmSize, soilType, password }) {
-    if (!ready || !db) {
-      throw new Error('Firebase Firestore is not connected right now.');
-    }
+    requireAuth();
+    const cleanName = String(name || '').trim();
     const cleanEmail = String(email || '').trim().toLowerCase();
-    if (!cleanEmail || !password || !name) {
-      throw new Error('Name, email, and password are required.');
+    if (!cleanName || !cleanEmail || !password) throw new Error('Name, email, and password are required.');
+
+    let user;
+    try {
+      ({ user } = await auth.createUserWithEmailAndPassword(cleanEmail, password));
+    } catch (err) {
+      throw friendlyAuthError(err);
     }
 
-    const farmerRef = db.collection('farmers').doc(cleanEmail);
-    const existing = await farmerRef.get();
-    if (existing.exists) {
-      throw new Error('An account with this email already exists. Please sign in.');
-    }
-
-    const passwordHash = await hashPassword(password);
     const now = new Date().toISOString();
-    const farmerDoc = {
-      id: cleanEmail,
-      name: name.trim(),
+    const profile = {
+      name: cleanName,
       email: cleanEmail,
       district: district || 'Hassan',
       state: 'Karnataka',
       farmSize: parseFloat(farmSize) || 4.0,
       soilType: soilType || 'red_loamy',
-      passwordHash,
-      isDemo: false,
       memberSince: new Date().getFullYear().toString(),
-      createdAt: now,
-      createdAtMs: Date.now()
-    };
-
-    await farmerRef.set(farmerDoc);
-
-    // Create default primary farm plot in Firestore
-    await db.collection('farms').add({
-      farmerEmail: cleanEmail,
-      plotName: `${district || 'Hassan'} Main Farm`,
-      location: `${district || 'Hassan'}, Karnataka`,
-      district: district || 'Hassan',
-      areaAcres: parseFloat(farmSize) || 4.0,
-      soilType: soilType || 'red_loamy',
-      currentCrop: 'Pending Evaluation',
-      waterSource: 'Rainfed / Borewell',
-      isPrimary: true,
       createdAt: now
-    });
+    };
+    const session = setSessionFarmer({ ...profile, id: user.uid });
 
-    return setSessionFarmer(farmerDoc);
-  }
-
-  async function loginFarmer({ email, password }) {
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    if (cleanEmail === DEMO_FARMER.email && password === 'Demo@123') {
-      await ensureDemoSeeded();
-      return setSessionFarmer(DEMO_FARMER);
-    }
-
-    if (!ready || !db) {
-      throw new Error('Firebase Firestore is not connected.');
-    }
-
-    const snap = await db.collection('farmers').doc(cleanEmail).get();
-    if (!snap.exists) {
-      throw new Error('No farmer account found with this email. Please register first.');
-    }
-
-    const data = snap.data();
-    const enteredHash = await hashPassword(password);
-    if (data.passwordHash && data.passwordHash !== enteredHash) {
-      throw new Error('Incorrect password. Please try again.');
-    }
-
-    return setSessionFarmer(data);
-  }
-
-  async function loginDemoFarmer() {
-    await ensureDemoSeeded();
-    return setSessionFarmer(DEMO_FARMER);
-  }
-
-  async function fetchFarmerProfile(email) {
-    const session = getSessionFarmer();
-    const targetEmail = (email || session.email || DEMO_FARMER.email).toLowerCase();
-    if (!ready || !db) return session;
     try {
-      const snap = await db.collection('farmers').doc(targetEmail).get();
-      if (snap.exists) {
-        const merged = { ...session, ...snap.data() };
-        setSessionFarmer(merged);
-        return merged;
-      }
-    } catch (e) {
-      console.warn('[KrishiDB] fetchFarmerProfile failed:', e.message);
+      await user.updateProfile({ displayName: cleanName });
+      await db.collection('farmers').doc(user.uid).set(profile);
+      await db.collection('farms').add({
+        farmerUid: user.uid,
+        plotName: `${profile.district} Main Farm`,
+        location: `${profile.district}, Karnataka`,
+        district: profile.district,
+        areaAcres: profile.farmSize,
+        soilType: profile.soilType,
+        currentCrop: 'Pending Evaluation',
+        waterSource: 'Rainfed / Borewell',
+        isPrimary: true,
+        createdAt: now
+      });
+    } catch (err) {
+      // The account itself exists, so let the farmer continue
+      console.warn('[KrishiDB] Account created, but farm details were not saved:', err.message);
     }
     return session;
   }
 
-  async function getFarmPlots(email) {
-    const session = getSessionFarmer();
-    const targetEmail = (email || session.email || DEMO_FARMER.email).toLowerCase();
-    if (!ready || !db) {
-      return targetEmail === DEMO_FARMER.email ? DEMO_PLOTS : [];
-    }
+  async function loginFarmer({ email, password }) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (cleanEmail === DEMO_FARMER.email) return loginDemoFarmer();
+    requireAuth();
     try {
-      if (targetEmail === DEMO_FARMER.email) {
-        await ensureDemoSeeded();
-      }
-      const snap = await db.collection('farms')
-        .where('farmerEmail', '==', targetEmail)
-        .get();
-      if (!snap.empty) {
-        return snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      }
-      return targetEmail === DEMO_FARMER.email ? DEMO_PLOTS : [];
+      const { user } = await auth.signInWithEmailAndPassword(cleanEmail, password);
+      return await loadProfile(user);
+    } catch (err) {
+      throw friendlyAuthError(err);
+    }
+  }
+
+  async function resetPassword(email) {
+    requireAuth();
+    try {
+      await auth.sendPasswordResetEmail(String(email || '').trim().toLowerCase());
+    } catch (err) {
+      throw friendlyAuthError(err);
+    }
+  }
+
+  async function loginDemoFarmer() {
+    await clearSession();
+    return setSessionFarmer(DEMO_FARMER);
+  }
+
+  async function fetchFarmerProfile() {
+    const user = await currentUser();
+    return user ? loadProfile(user) : getSessionFarmer();
+  }
+
+  // ---------------------------------------------------------------- farm data
+
+  function readLocal(key) {
+    try {
+      const items = JSON.parse(localStorage.getItem(key));
+      return Array.isArray(items) ? items : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function addLocal(key, item) {
+    const saved = { ...item, id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}` };
+    localStorage.setItem(key, JSON.stringify([saved, ...readLocal(key)].slice(0, LOCAL_LIMIT)));
+    return saved;
+  }
+
+  async function add(collection, localKey, data) {
+    const user = await currentUser();
+    if (!user) return addLocal(localKey, data);
+    const payload = { ...data, farmerUid: user.uid };
+    const ref = await db.collection(collection).add(payload);
+    return { ...payload, id: ref.id };
+  }
+
+  async function list(collection, user) {
+    const snap = await db.collection(collection).where('farmerUid', '==', user.uid).get();
+    return snap.docs.map(doc => ({ ...doc.data(), id: doc.id }));
+  }
+
+  async function getFarmPlots() {
+    const user = await currentUser();
+    if (!user) return [...DEMO_PLOTS, ...readLocal(LOCAL_PLOTS_KEY)];
+    try {
+      return await list('farms', user);
     } catch (err) {
       console.warn('[KrishiDB] getFarmPlots failed:', err.message);
-      return targetEmail === DEMO_FARMER.email ? DEMO_PLOTS : [];
+      return [];
     }
   }
 
   async function addFarmPlot(plotInput) {
-    if (!ready || !db) {
-      throw new Error('Firebase Firestore is not connected.');
-    }
-    const session = getSessionFarmer();
-    const docData = {
-      farmerEmail: session.email,
+    return add('farms', LOCAL_PLOTS_KEY, {
       plotName: plotInput.plotName.trim(),
       location: `${plotInput.district}, Karnataka`,
       district: plotInput.district,
@@ -285,20 +314,14 @@ const DEMO_PLOTS = [
       waterSource: plotInput.waterSource || 'Borewell / Rainfed',
       isPrimary: false,
       createdAt: new Date().toISOString()
-    };
-    const ref = await db.collection('farms').add(docData);
-    return { id: ref.id, ...docData };
+    });
   }
 
   async function saveRecommendation(recData) {
-    if (!ready || !db) {
-      throw new Error('Firebase Firestore is not connected.');
-    }
-    const session = getSessionFarmer();
     const now = new Date();
-    const payload = {
-      farmerEmail: session.email,
-      farmerName: session.name,
+    await authReady;
+    return add('recommendations', LOCAL_RECOMMENDATIONS_KEY, {
+      farmerName: getSessionFarmer().name,
       crop: recData.crop,
       kannadaName: recData.kannadaName || '',
       score: recData.score || 0,
@@ -324,34 +347,36 @@ const DEMO_PLOTS = [
       queryUrl: recData.queryUrl || '',
       createdAt: now.toISOString(),
       createdAtMs: now.getTime()
-    };
-
-    const ref = await db.collection('recommendations').add(payload);
-    return { id: ref.id, ...payload };
+    });
   }
 
   async function getRecommendations(limitCount = 25) {
-    if (!ready || !db) return [];
-    const session = getSessionFarmer();
+    const user = await currentUser();
+    let items = [];
     try {
-      // Query without composite index requirements, sort in memory cleanly
-      const snap = await db.collection('recommendations')
-        .where('farmerEmail', '==', session.email)
-        .get();
-
-      const items = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-      return items.slice(0, limitCount);
+      items = user ? await list('recommendations', user) : readLocal(LOCAL_RECOMMENDATIONS_KEY);
     } catch (err) {
       console.warn('[KrishiDB] getRecommendations failed:', err.message);
-      return [];
     }
+    items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+    return items.slice(0, limitCount);
   }
 
   async function deleteRecommendation(docId) {
-    if (!ready || !db || !docId) return false;
-    await db.collection('recommendations').doc(docId).delete();
+    if (!docId) return false;
+    const user = await currentUser();
+    if (user) {
+      await db.collection('recommendations').doc(docId).delete();
+    } else {
+      localStorage.setItem(LOCAL_RECOMMENDATIONS_KEY,
+        JSON.stringify(readLocal(LOCAL_RECOMMENDATIONS_KEY).filter(item => item.id !== docId)));
+    }
     return true;
+  }
+
+  /** Where this visitor's records are kept, for display. */
+  function storageLabel() {
+    return getSessionFarmer().isDemo ? 'Saved on this device' : 'Saved to your account';
   }
 
   function updateNavbarUser() {
@@ -361,36 +386,30 @@ const DEMO_PLOTS = [
 
     const profileLink = navCta.querySelector('a[href="profile.html"]');
     if (profileLink) {
-      const span = profileLink.querySelector('span');
-      if (span) {
-        span.textContent = farmer.name;
-      } else {
-        profileLink.textContent = farmer.name;
-      }
+      const label = farmer.isDemo ? `${farmer.name} (Demo)` : farmer.name;
+      (profileLink.querySelector('span') || profileLink).textContent = label;
     }
   }
 
   window.KrishiDB = {
-    isConnected: () => ready,
-    projectId: FIREBASE_CONFIG.projectId,
     getSessionFarmer,
-    setSessionFarmer,
     clearSession,
     registerFarmer,
     loginFarmer,
     loginDemoFarmer,
+    resetPassword,
     fetchFarmerProfile,
     getFarmPlots,
     addFarmPlot,
     saveRecommendation,
     getRecommendations,
     deleteRecommendation,
+    storageLabel,
     updateNavbarUser
   };
 
-  if (typeof document !== 'undefined') {
-    document.addEventListener('DOMContentLoaded', () => {
-      updateNavbarUser();
-    });
-  }
+  document.addEventListener('DOMContentLoaded', () => {
+    updateNavbarUser();
+    authReady.then(updateNavbarUser);
+  });
 })();

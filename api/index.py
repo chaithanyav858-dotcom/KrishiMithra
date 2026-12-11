@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
+import re
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 
@@ -21,7 +22,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -72,7 +73,7 @@ def infer_karnataka_zone(location: str) -> str:
         return 'cauvery_irrigated'
     if any(k in q for k in ['davangere', 'harihara', 'jagalur', 'shivamogga', 'shimoga', 'bhadravathi', 'sagar', 'shikaripura']):
         return 'central_maize'
-    if any(k in q for k in [
+    if any(re.search(rf'\b{k}\b', q) for k in [
         'kalaburagi', 'gulbarga', 'aland', 'sedam', 'vijayapura', 'bijapur', 'indi', 'bagalkot', 'mudhol', 'badami', 'jamkhandi',
         'belagavi', 'belgaum', 'bailhongal', 'athani', 'chikkodi', 'gokak', 'dharwad', 'hubballi', 'hubli', 'navalgund',
         'ballari', 'bellary', 'sandur', 'siruguppa', 'bidar', 'yadgir', 'raichur', 'koppal', 'gadag', 'haveri', 'vijayanagara', 'hosapete'
@@ -247,7 +248,9 @@ class PredictionInput(BaseModel):
     rainfall: Optional[float] = Field(None, ge=0, le=1000.0)
     soilType: Optional[str] = 'red_loamy'
     season: Optional[str] = 'kharif'
-    location: Optional[str] = 'Hassan, Karnataka'
+    location: Optional[str] = Field('Hassan, Karnataka', max_length=120)
+    # Crops grown at this location, as listed by the website's engine. Empty means no limit.
+    allowedCrops: Optional[List[str]] = Field(None, max_length=50)
 
 
 def zone_default_climate(zone_name: str, season: str):
@@ -338,22 +341,33 @@ def predict_crop(data: PredictionInput):
 
         adjusted[i] = (raw_probs[i] + 0.01) * weight
 
-    total = adjusted.sum()
-    probs = adjusted / total if total > 0 else raw_probs
+    if data.allowedCrops:
+        allowed = np.array([c in data.allowedCrops for c in classes])
+        # With fewer than two known crops there is nothing to compare: let the website decide
+        if allowed.sum() < 2:
+            return {"status": "no_match", "engine": "scikit-learn-randomforest"}
+        adjusted = np.where(allowed, adjusted, 0.0)
+
+    probs = adjusted / adjusted.sum()
 
     ranked_indices = np.argsort(probs)[::-1]
     top_idx = ranked_indices[0]
     recommended_crop = str(classes[top_idx])
-    confidence_score = min(97.0, max(62.0, round(float(probs[top_idx]) * 100.0, 1)))
+    # The forest's own probability, before any weighting, so it is never inflated
+    confidence_score = round(float(raw_probs[top_idx]) * 100.0, 1)
+    if confidence_score < 25:
+        return {"status": "no_match", "engine": "scikit-learn-randomforest"}
 
     alternatives = []
     for idx in ranked_indices[1:4]:
         prob = float(probs[idx])
+        if prob <= 0:
+            break
         alt_crop = str(classes[idx])
         alt_info = CROPS_DISTRIBUTIONS.get(alt_crop, {})
         alternatives.append({
             "crop": alt_crop,
-            "confidence": round(prob * 100.0, 1),
+            "confidence": round(float(raw_probs[idx]) * 100.0, 1),
             "kannada": alt_info.get('kannada', '')
         })
 
@@ -368,9 +382,10 @@ def predict_crop(data: PredictionInput):
     soil_readable = soil_key.replace('_', ' ').title()
 
     explanations = [
-        f"Scikit-Learn RandomForestClassifier selected '{recommended_crop}' ({confidence_score}% confidence) for {data.location} ({zone_label}).",
+        f"Scikit-Learn RandomForestClassifier selected '{recommended_crop}' ({confidence_score}% model probability) for {data.location} ({zone_label}).",
         f"Matched soil texture ({soil_readable}), {season_key.upper()} window, and soil nutrient profile (N={n_val}, P={p_val}, K={k_val} kg/ha, pH={ph_val}).",
-        f"Agro-climatic model baseline: Temperature {temp_val}°C, Humidity {hum_val}%, Seasonal rainfall index {rain_val} mm."
+        f"Agro-climatic model baseline: Temperature {temp_val}°C, Humidity {hum_val}%, Seasonal rainfall index {rain_val} mm.",
+        "The model is trained on published crop growing ranges, not on farm yield records."
     ]
 
     return {
