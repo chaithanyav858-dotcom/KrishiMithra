@@ -55,13 +55,13 @@
             </h1>
           </div>
           <p id="history-subtitle" style="font-size: 0.85rem; color: var(--gray-500); margin-top: 6px;">
-            Saved crop evaluations, weather snapshots, and irrigation directives from Firebase Firestore.
+            Saved crop evaluations, weather snapshots, and irrigation directives.
           </p>
         </div>
 
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
           <span id="history-firebase-badge" class="badge" style="background: #dcfce7; color: #166534; border: 1px solid #86efac;">
-            🔥 Firebase: krishimithra07
+            --
           </span>
           <a href="recommendation.html" class="btn btn-primary btn-sm">
             <span>+ New Crop Evaluation</span>
@@ -74,7 +74,7 @@
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span id="detail-badge" class="badge badge-live">Latest Record</span>
-            <span id="detail-date" style="font-size: 0.78rem; color: var(--gray-500);">Loading from Firebase...</span>
+            <span id="detail-date" style="font-size: 0.78rem; color: var(--gray-500);">Loading...</span>
           </div>
           <span id="detail-farmer" style="font-size: 0.78rem; font-weight: 700; color: var(--agri-deep);">Farmer Account</span>
         </div>
@@ -152,7 +152,7 @@
             <tbody id="history-table-body">
               <tr>
                 <td colspan="6" style="padding: 24px; text-align: center; color: var(--gray-500);">
-                  Fetching saved records from Firebase Firestore (krishimithra07)...
+                  Fetching saved records ...
                 </td>
               </tr>
             </tbody>
@@ -166,16 +166,18 @@
   <footer class="site-footer">
     <div class="container footer-bottom" style="border: 0; padding-top: 0;">
       <div>KrishiMitra • Department of CSE, Malnad College of Engineering, Hassan</div>
-      <div>Firebase Firestore Integration (krishimithra07)</div>
+      <div>Secure farmer accounts by Firebase</div>
     </div>
   </footer>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="js/firebaseClient.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
-      const farmer = KrishiDB.getSessionFarmer();
+      const farmer = await KrishiDB.fetchFarmerProfile();
+      document.getElementById('history-firebase-badge').innerText = KrishiDB.storageLabel();
       document.getElementById('history-subtitle').innerText =
         `Saved crop evaluations, weather snapshots, and irrigation directives for ${farmer.name} (${farmer.email}).`;
 
@@ -224,8 +226,8 @@
           tbody.innerHTML = `
             <tr>
               <td colspan="6" style="padding: 32px; text-align: center; color: var(--gray-600);">
-                <div style="font-weight: 700; margin-bottom: 6px;">No consultations saved in Firebase yet for ${farmer.name}.</div>
-                <div style="font-size: 0.78rem; color: var(--gray-500); margin-bottom: 14px;">Run a Crop Recommendation and it will automatically save to your Firebase Firestore database!</div>
+                <div style="font-weight: 700; margin-bottom: 6px;">No consultations saved yet for ${escapeHtml(farmer.name)}.</div>
+                <div style="font-size: 0.78rem; color: var(--gray-500); margin-bottom: 14px;">Run a Crop Recommendation and it will automatically be saved here!</div>
                 <a href="recommendation.html" class="btn btn-primary btn-sm">+ Evaluate Your First Crop</a>
               </td>
             </tr>
@@ -250,14 +252,14 @@
           tr.innerHTML = `
             <td style="padding: 14px; font-weight: 700; color: var(--gray-900);">${formatDate(rec.createdAt)}</td>
             <td style="padding: 14px;">
-              <strong style="color: var(--gray-900);">${rec.crop}</strong>
-              <div style="color: var(--agri-primary); font-size: 0.75rem;">• ${rec.kannadaName || ''}</div>
+              <strong style="color: var(--gray-900);">${escapeHtml(rec.crop)}</strong>
+              <div style="color: var(--agri-primary); font-size: 0.75rem;">• ${escapeHtml(rec.kannadaName)}</div>
             </td>
-            <td style="padding: 14px; color: var(--gray-600);">${rec.taluk ? `${rec.taluk}, ${rec.district}` : (rec.location || rec.district)}</td>
-            <td style="padding: 14px; color: var(--gray-600);">${formatSoil(rec.soilType)} • ${(rec.season || 'kharif').toUpperCase()}</td>
+            <td style="padding: 14px; color: var(--gray-600);">${escapeHtml(rec.taluk ? `${rec.taluk}, ${rec.district}` : (rec.location || rec.district))}</td>
+            <td style="padding: 14px; color: var(--gray-600);">${escapeHtml(formatSoil(rec.soilType))} • ${escapeHtml((rec.season || 'kharif').toUpperCase())}</td>
             <td style="padding: 14px;">
               <span style="${badgeStyle} padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 0.72rem;">
-                ${rec.irrigationBadge || 'Irrigation Plan'}
+                ${escapeHtml(rec.irrigationBadge || 'Irrigation Plan')}
               </span>
             </td>
             <td style="padding: 14px; text-align: right; white-space: nowrap;">
@@ -272,7 +274,7 @@
           });
 
           tr.querySelector('.btn-del').addEventListener('click', async () => {
-            if (!confirm(`Delete ${rec.crop} record from Firebase Firestore?`)) return;
+            if (!confirm(`Delete ${rec.crop} record?`)) return;
             await KrishiDB.deleteRecommendation(rec.id);
             await loadHistory();
           });

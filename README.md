@@ -5,7 +5,7 @@
 ---
 
 ## 📌 Overview
-This edition of **KrishiMitra** is built **entirely with pure HTML5 and modern CSS3** (zero JavaScript required). It replicates the exact design, layouts, color palettes, responsive cards, bilingual agricultural recommendations (English & Kannada), and farmer workflows of the full system.
+This edition of **KrishiMitra** is built with **plain HTML, CSS and JavaScript** (no framework or build step). It replicates the exact design, layouts, color palettes, responsive cards, bilingual agricultural recommendations (English & Kannada), and farmer workflows of the full system.
 
 It can be opened directly by double-clicking `index.html` in any web browser without running any servers, Node.js, or installing dependencies.
 

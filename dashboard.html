@@ -54,7 +54,7 @@
               <span class="badge badge-pill">Farmer Dashboard</span>
               <span id="dash-account-badge" class="badge badge-demo">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                Firebase Synced (krishimithra07)
+                Loading...
               </span>
             </div>
             <h1 id="dash-welcome-name" style="font-size: 2.1rem; font-weight: 900; line-height: 1.2; margin-bottom: 6px;">
@@ -89,7 +89,7 @@
               <span style="font-size: 0.72rem; color: var(--gray-500);">Open-Meteo Feed</span>
             </div>
             <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px;">
-              <span id="dash-weather-temp" style="font-size: 2.4rem; font-weight: 900; color: var(--gray-900);">27.2°C</span>
+              <span id="dash-weather-temp" style="font-size: 2.4rem; font-weight: 900; color: var(--gray-900);">--°C</span>
               <span id="dash-weather-cond" style="font-size: 0.95rem; font-weight: 700; color: var(--sky-700);">Loading weather...</span>
             </div>
             <p id="dash-weather-loc" style="font-size: 0.8rem; color: var(--gray-500); margin-bottom: 16px;">
@@ -121,7 +121,7 @@
           <div>
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
               <span class="badge badge-live">Latest Advisory</span>
-              <span id="dash-latest-date" style="font-size: 0.72rem; color: var(--gray-500);">Firebase Synced</span>
+              <span id="dash-latest-date" style="font-size: 0.72rem; color: var(--gray-500);"></span>
             </div>
             <div style="font-size: 0.8rem; font-weight: 700; color: var(--agri-primary); text-transform: uppercase;">Recommended Crop</div>
             <div id="dash-latest-crop" style="font-size: 1.5rem; font-weight: 900; color: var(--gray-900); margin-bottom: 4px;">
@@ -131,7 +131,7 @@
               • ಕೃಷಿಮಿತ್ರ ಸಲಹೆ
             </div>
             <p id="dash-latest-desc" style="font-size: 0.8rem; color: var(--gray-600); line-height: 1.4;">
-              Evaluate your district, taluk, and soil type to save your first crop advisory to Firebase.
+              Evaluate your district, taluk, and soil type to save your first crop advisory.
             </p>
           </div>
           <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--soil-100); display: flex; align-items: center; justify-content: space-between;">
@@ -174,7 +174,7 @@
               Recent Soil & Crop Consultations / ಇತ್ತೀಚಿನ ದಾಖಲೆಗಳು
             </h3>
             <p id="dash-history-sub" style="font-size: 0.8rem; color: var(--gray-500);">
-              Saved agricultural evaluations synced with Firebase Firestore (krishimithra07).
+              Your saved crop evaluations.
             </p>
           </div>
           <a id="dash-history-all-btn" href="history.html" class="btn btn-outline btn-sm">View All Records →</a>
@@ -195,7 +195,7 @@
             <tbody id="dash-history-tbody">
               <tr>
                 <td colspan="6" style="padding: 24px; text-align: center; color: var(--gray-500);">
-                  Loading consultations from Firebase Firestore...
+                  Loading consultations...
                 </td>
               </tr>
             </tbody>
@@ -209,12 +209,13 @@
   <footer class="site-footer">
     <div class="container footer-bottom" style="border: 0; padding-top: 0;">
       <div>KrishiMitra • Department of CSE, Malnad College of Engineering, Hassan</div>
-      <div>Firebase Firestore Integration (krishimithra07)</div>
+      <div>Secure farmer accounts by Firebase</div>
     </div>
   </footer>
 
   <script src="js/agriEngine.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="js/firebaseClient.js"></script>
   <script>
@@ -226,10 +227,10 @@
       document.getElementById('dash-welcome-meta').querySelector('span').innerText =
         `${farmer.district || 'Hassan'}, Karnataka • Farm: ${farmer.farmSize || 4.0} Acres (${soilReadable} Soil)`;
       document.getElementById('dash-account-badge').innerText = farmer.isDemo
-        ? `Demo Account (${farmer.name}) • Firebase`
-        : `🔥 ${farmer.name} • Firebase Connected`;
+        ? `Demo Account (${farmer.name}) • Saved on this device`
+        : `${farmer.name} • Signed in`;
       document.getElementById('dash-history-sub').innerText =
-        `Saved agricultural evaluations for ${farmer.name} in Firebase Firestore.`;
+        `Saved agricultural evaluations for ${farmer.name}.`;
 
       // 1. Fetch Live Weather for farmer's district
       try {
@@ -243,6 +244,8 @@
         document.getElementById('dash-weather-link').href = `weather.html?location=${encodeURIComponent(farmer.district || 'Hassan')}`;
       } catch (e) {
         console.warn('Weather load skipped:', e);
+        document.getElementById('dash-weather-cond').innerText = 'Weather unavailable';
+        document.getElementById('dash-weather-loc').innerText = e.message;
       }
 
       // 2. Load Recommendations from Firebase Firestore
@@ -279,18 +282,18 @@
           tr.innerHTML = `
             <td style="padding: 14px; font-weight: 600; color: var(--gray-800);">${dStr}</td>
             <td style="padding: 14px;">
-              <strong style="color: var(--gray-900);">${rec.crop}</strong>
-              <div style="color: var(--agri-primary); font-size: 0.75rem;">• ${rec.kannadaName || ''}</div>
+              <strong style="color: var(--gray-900);">${escapeHtml(rec.crop)}</strong>
+              <div style="color: var(--agri-primary); font-size: 0.75rem;">• ${escapeHtml(rec.kannadaName)}</div>
             </td>
-            <td style="padding: 14px; color: var(--gray-600);">${sFmt} • ${(rec.season || 'kharif').toUpperCase()}</td>
-            <td style="padding: 14px; color: var(--gray-600);">${rec.taluk ? `${rec.taluk}, ${rec.district}` : (rec.location || rec.district)}</td>
+            <td style="padding: 14px; color: var(--gray-600);">${escapeHtml(sFmt)} • ${escapeHtml((rec.season || 'kharif').toUpperCase())}</td>
+            <td style="padding: 14px; color: var(--gray-600);">${escapeHtml(rec.taluk ? `${rec.taluk}, ${rec.district}` : (rec.location || rec.district))}</td>
             <td style="padding: 14px;">
               <span style="${badgeStyle} padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 0.72rem;">
-                ${rec.irrigationBadge || 'Irrigation Plan'}
+                ${escapeHtml(rec.irrigationBadge || 'Irrigation Plan')}
               </span>
             </td>
             <td style="padding: 14px; text-align: right;">
-              <a href="${linkUrl}" class="btn btn-outline btn-sm">Inspect</a>
+              <a href="${escapeHtml(linkUrl)}" class="btn btn-outline btn-sm">Inspect</a>
             </td>
           `;
           tbody.appendChild(tr);
@@ -299,7 +302,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="6" style="padding: 24px; text-align: center; color: var(--gray-600);">
-              No records in Firebase yet for ${farmer.name}. <a href="recommendation.html" style="color: var(--agri-primary); font-weight: 700; text-decoration: underline;">Run a crop recommendation</a> to save your first record!
+              No saved records yet for ${escapeHtml(farmer.name)}. <a href="recommendation.html" style="color: var(--agri-primary); font-weight: 700; text-decoration: underline;">Run a crop recommendation</a> to save your first record!
             </td>
           </tr>
         `;

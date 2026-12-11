@@ -70,22 +70,13 @@
           <div style="flex: 1; min-width: 180px;">
             <label class="form-label" style="margin-bottom: 4px;">Crop / ಬೆಳೆ</label>
             <select id="select-crop" class="form-select" onchange="recalculate()">
-              <option value="Finger Millet (Ragi)" selected>Finger Millet (Ragi • ರಾಗಿ)</option>
-              <option value="Cotton">Cotton (ಹತ್ತಿ)</option>
-              <option value="Paddy (Rice)">Paddy (Rice • ಭತ್ತ)</option>
-              <option value="Maize (Corn)">Maize (Corn • ಮೆಕ್ಕೆಜೋಳ)</option>
-              <option value="Chickpea (Bengal Gram)">Chickpea (Bengal Gram • ಕಡಲೆ)</option>
-              <option value="Coffee (Arabica / Robusta)">Coffee (ಕಾಫಿ)</option>
-              <option value="Groundnut (Peanut)">Groundnut (ಕಡಲೆಕಾಯಿ)</option>
-              <option value="Sugarcane">Sugarcane (ಕಬ್ಬು)</option>
-              <option value="Sorghum (Jowar)">Sorghum (Jowar • ಜೋಳ)</option>
-              <option value="Sunflower">Sunflower (ಸೂರ್ಯಕಾಂತಿ)</option>
             </select>
           </div>
 
           <div style="flex: 1; min-width: 180px;">
             <label class="form-label" style="margin-bottom: 4px;">Location / ಸ್ಥಳ</label>
-            <input type="text" id="select-location" class="form-input" value="Hassan, Karnataka" onchange="recalculate()">
+            <input type="text" id="select-location" class="form-input" list="location-list" value="Hassan, Karnataka" onchange="onLocationChange()">
+            <datalist id="location-list"></datalist>
           </div>
 
           <div style="flex: 1; min-width: 180px;">
@@ -96,7 +87,14 @@
               <option value="alluvial">Alluvial (ಮೆಕ್ಕಲು ಮಣ್ಣು)</option>
               <option value="clayey">Clayey (ಜೇಡಿ ಮಣ್ಣು)</option>
               <option value="laterite">Laterite (ಜಂಬಿಟ್ಟಿಗೆ)</option>
+              <option value="loamy">Loamy (ಗೋಡು ಮಣ್ಣು)</option>
+              <option value="sandy">Sandy (ಮರಳು ಮಣ್ಣು)</option>
             </select>
+          </div>
+
+          <div style="flex: 1; min-width: 180px;">
+            <label class="form-label" for="input-days" style="margin-bottom: 4px;">Days since last watering / ನೀರು ಹಾಯಿಸಿ ಎಷ್ಟು ದಿನ</label>
+            <input type="number" id="input-days" class="form-input" min="0" max="30" value="7" onchange="recalculate()">
           </div>
         </div>
       </div>
@@ -108,23 +106,22 @@
           <div>
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
               <span id="directive-badge" class="badge" style="font-size: 0.8rem; padding: 4px 12px; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;">
-                Directive: DELAY IRRIGATION / ನೀರು ಹಾಯಿಸುವುದನ್ನು ಮುಂದೂಡಿ
+                Calculating...
               </span>
             </div>
             <div id="directive-headline" style="font-size: 1.8rem; font-weight: 900; color: var(--gray-900); margin-top: 4px;">
-              No Irrigation Required Today (0.0 mm)
+              Calculating from live weather...
             </div>
             <p id="directive-crop-info" style="font-size: 0.85rem; color: var(--gray-600); margin-top: 4px;">
-              Crop: <strong>Finger Millet (Ragi • ರಾಗಿ)</strong> • Hassan (Red Loamy Soil)
             </p>
           </div>
 
           <div style="text-align: right;">
             <div style="font-size: 0.72rem; color: var(--gray-500); text-transform: uppercase;">Rain Forecast Safeguard</div>
             <div id="rain-forecast-indicator" style="font-size: 1.4rem; font-weight: 900; color: #b45309; margin-top: 2px;">
-              🌧 65% Rain Forecast
+              --
             </div>
-            <div id="rain-forecast-timeline" style="font-size: 0.75rem; color: var(--gray-500);">Expected within 24-48h</div>
+            <div id="rain-forecast-timeline" style="font-size: 0.75rem; color: var(--gray-500);"></div>
           </div>
         </div>
 
@@ -135,7 +132,6 @@
             <span>Practical Explanation / ಪ್ರಾಯೋಗಿಕ ಕಾರಣ:</span>
           </h4>
           <p id="irrigation-explanation" style="font-size: 0.85rem; color: var(--gray-700); line-height: 1.5;">
-            Imminent precipitation is forecasted for your location. Soil moisture is currently adequate. Applying canal or borewell irrigation now would risk waterlogging, leach soil nitrogen, and unnecessarily consume electricity.
           </p>
         </div>
 
@@ -148,21 +144,21 @@
 
           <div class="grid-3">
             <div class="step-card">
-              <span id="action-1-num" class="step-number" style="color: var(--agri-primary);">1. Hold Off Pumping / ಪಂಪ್ ಚಾಲೂ ಮಾಡಬೇಡಿ</span>
-              <p id="action-1-en" class="step-en">Do not operate borewell or drip lines for 48 hours.</p>
-              <p id="action-1-kn" class="step-kn">ಮಳೆ ಮುನ್ಸೂಚನೆ ಇರುವುದರಿಂದ ಎರಡು ದಿನ ನೀರು ಹಾಯಿಸಬೇಡಿ.</p>
+              <span id="action-1-num" class="step-number" style="color: var(--agri-primary);">1. --</span>
+              <p id="action-1-en" class="step-en"></p>
+              <p id="action-1-kn" class="step-kn"></p>
             </div>
 
             <div class="step-card">
-              <span id="action-2-num" class="step-number" style="color: var(--sky-700);">2. Clear Drainage / ಬಸಿಗಾಲುವೆ ಸ್ವಚ್ಛಗೊಳಿಸಿ</span>
-              <p id="action-2-en" class="step-en">Ensure excess rainwater flows easily out of field corners.</p>
-              <p id="action-2-kn" class="step-kn">ಮಳೆ ನೀರು ಗದ್ದೆಯಲ್ಲಿ ನಿಲ್ಲದಂತೆ ಬಸಿಗಾಲುವೆ ಸರಿಪಡಿಸಿ.</p>
+              <span id="action-2-num" class="step-number" style="color: var(--sky-700);">2. Soil Care / ಮಣ್ಣಿನ ಆರೈಕೆ</span>
+              <p id="action-2-en" class="step-en"></p>
+              <p id="action-2-kn" class="step-kn"></p>
             </div>
 
             <div class="step-card">
-              <span id="action-3-num" class="step-number" style="color: var(--amber-900);">3. Save Power / ವಿದ್ಯುತ್ ಉಳಿತಾಯ</span>
-              <p id="action-3-en" class="step-en">Prevent motor burnout and save on agricultural energy usage.</p>
-              <p id="action-3-kn" class="step-kn">ಅನಗತ್ಯ ಮೋಟಾರ್ ಚಾಲನೆ ತಪ್ಪಿಸಿ ಪಂಪ್ ರಕ್ಷಣೆ ಮಾಡಿ.</p>
+              <span id="action-3-num" class="step-number" style="color: var(--amber-900);">3. Check Soil / ಮಣ್ಣು ಪರೀಕ್ಷಿಸಿ</span>
+              <p id="action-3-en" class="step-en">Dig 15 cm deep near the roots. If a handful of soil will not hold together, it is dry: water earlier than shown.</p>
+              <p id="action-3-kn" class="step-kn">ಬೇರಿನ ಬಳಿ ೧೫ ಸೆಂ.ಮೀ ಅಗೆದು ನೋಡಿ. ಮಣ್ಣು ಉಂಡೆ ಕಟ್ಟದಿದ್ದರೆ ಒಣಗಿದೆ ಎಂದರ್ಥ; ಬೇಗ ನೀರು ಹಾಯಿಸಿ.</p>
             </div>
           </div>
         </div>
@@ -175,26 +171,26 @@
           <div class="grid-4" style="gap: 12px;">
             <div style="background: #ffffff; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--soil-200);">
               <div style="font-size: 0.7rem; color: var(--gray-500); font-weight: 700;">Crop ETc Demand</div>
-              <div id="metric-etc" style="font-size: 1.25rem; font-weight: 900; color: var(--gray-900); margin-top: 2px;">4.5 mm/day</div>
+              <div id="metric-etc" style="font-size: 1.25rem; font-weight: 900; color: var(--gray-900); margin-top: 2px;">--</div>
               <div style="font-size: 0.68rem; color: var(--gray-500);">Evapotranspiration loss</div>
             </div>
 
             <div style="background: #ffffff; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--soil-200);">
               <div style="font-size: 0.7rem; color: var(--gray-500); font-weight: 700;">Rainfall Supply</div>
-              <div id="metric-rain-supply" style="font-size: 1.25rem; font-weight: 900; color: #0284c7; margin-top: 2px;">+4.2 mm</div>
-              <div style="font-size: 0.68rem; color: var(--gray-500);">Forecast natural supply</div>
+              <div id="metric-rain-supply" style="font-size: 1.25rem; font-weight: 900; color: #0284c7; margin-top: 2px;">--</div>
+              <div style="font-size: 0.68rem; color: var(--gray-500);">Expected in next 48 hours</div>
             </div>
 
             <div style="background: #ffffff; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--soil-200);">
-              <div style="font-size: 0.7rem; color: var(--gray-500); font-weight: 700;">Net Irrigation Deficit</div>
-              <div id="metric-net-deficit" style="font-size: 1.25rem; font-weight: 900; color: var(--agri-primary); margin-top: 2px;">0.0 mm</div>
-              <div style="font-size: 0.68rem; color: var(--gray-500);">Deficit to be pumped</div>
+              <div style="font-size: 0.7rem; color: var(--gray-500); font-weight: 700;">Water Short in Root Zone</div>
+              <div id="metric-net-deficit" style="font-size: 1.25rem; font-weight: 900; color: var(--agri-primary); margin-top: 2px;">--</div>
+              <div style="font-size: 0.68rem; color: var(--gray-500);">Since last watering, after rain</div>
             </div>
 
             <div style="background: #ffffff; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--soil-200);">
-              <div style="font-size: 0.7rem; color: var(--gray-500); font-weight: 700;">Electricity Impact</div>
-              <div id="metric-power" style="font-size: 1.25rem; font-weight: 900; color: #b45309; margin-top: 2px;">~3.5 kWh saved</div>
-              <div style="font-size: 0.68rem; color: var(--gray-500);">Pump power conserved</div>
+              <div style="font-size: 0.7rem; color: var(--gray-500); font-weight: 700;">Pump Time</div>
+              <div id="metric-power" style="font-size: 1.25rem; font-weight: 900; color: #b45309; margin-top: 2px;">--</div>
+              <div style="font-size: 0.68rem; color: var(--gray-500);">Needed today</div>
             </div>
           </div>
         </div>
@@ -231,99 +227,112 @@
       const location = params.get('location');
       const soilType = params.get('soilType');
 
-      if (crop) {
-        const cropSelect = document.getElementById('select-crop');
-        for (let i = 0; i < cropSelect.options.length; i++) {
-          if (cropSelect.options[i].value.toLowerCase().includes(crop.toLowerCase().split(' ')[0])) {
-            cropSelect.selectedIndex = i;
-            break;
-          }
-        }
+      const cropSelect = document.getElementById('select-crop');
+      for (const [name, profile] of Object.entries(CROP_PROFILES)) {
+        cropSelect.add(new Option(`${name} • ${profile.kannadaName.split(' (')[0]}`, name));
       }
+      const locationList = document.getElementById('location-list');
+      for (const [district, data] of Object.entries(KARNATAKA_DISTRICTS_TALUKS)) {
+        for (const taluk of data.taluks) locationList.append(new Option('', `${taluk.en}, ${district}, Karnataka`));
+      }
+      cropSelect.value = CROP_PROFILES[crop] ? crop : 'Finger Millet (Ragi)';
 
       if (location) {
         document.getElementById('select-location').value = location;
       }
 
-      if (soilType) {
+      if (SOIL_WATER_MM_PER_M[soilType]) {
         document.getElementById('select-soil').value = soilType;
+      } else {
+        useTypicalSoil();
       }
 
       recalculate();
     });
 
+    // A new place usually means a different soil, so start from that area's common one.
+    // The farmer can still change it.
+    function useTypicalSoil() {
+      const soil = getTypicalSoil(document.getElementById('select-location').value);
+      if (soil) document.getElementById('select-soil').value = soil;
+    }
+
+    function onLocationChange() {
+      useTypicalSoil();
+      recalculate();
+    }
+
+    let irrigationRequestId = 0; // only the newest request may update the page
+
     async function recalculate() {
-      const cropName = document.getElementById('select-crop').value;
-      const location = document.getElementById('select-location').value;
-      const soilType = document.getElementById('select-soil').value;
+      const requestId = ++irrigationRequestId;
+      const el = id => document.getElementById(id);
+      const cropName = el('select-crop').value;
+      const location = el('select-location').value;
+      const soilType = el('select-soil').value;
+      const days = Math.min(30, Math.max(0, parseInt(el('input-days').value, 10) || 0));
+      const profile = CROP_PROFILES[cropName];
 
-      const profile = CROP_PROFILES[cropName] || CROP_PROFILES['Finger Millet (Ragi)'];
-      const locInfo = typeof resolveKarnatakaLocation === 'function' ? resolveKarnatakaLocation(location) : { district: 'Hassan', taluk: 'Hassan', isTaluk: false };
+      el('directive-badge').innerText = 'Calculating...';
+      el('link-weather-btn').href = `weather.html?location=${encodeURIComponent(location)}&crop=${encodeURIComponent(cropName)}`;
 
-      // Fetch district/taluk weather & get crop advice
-      const weather = await fetchDistrictWeather(location);
-      const advice = getCropAgroAdvice(cropName, soilType, weather);
-
-      const displayLoc = locInfo.isTaluk ? `${locInfo.taluk} (${locInfo.district} Dist)` : locInfo.district;
-      document.getElementById('directive-crop-info').innerHTML = `Crop: <strong>${cropName} (${profile.kannadaName})</strong> • ${displayLoc} (${soilType.replace('_', ' ')} soil)`;
-      document.getElementById('link-weather-btn').href = `weather.html?location=${encodeURIComponent(location)}&crop=${encodeURIComponent(cropName)}`;
-
-      const rainChance = weather.rainChance || 30;
-      const dailyConsumption = profile.dailyWaterConsumptionMm || 4.0;
-      document.getElementById('metric-etc').innerText = `${dailyConsumption} mm/day`;
-
-      const card = document.getElementById('directive-card');
-      const badge = document.getElementById('directive-badge');
-      const headline = document.getElementById('directive-headline');
-      const expl = document.getElementById('irrigation-explanation');
-      const rainIndicator = document.getElementById('rain-forecast-indicator');
-      const rainTimeline = document.getElementById('rain-forecast-timeline');
-
-      if (advice.irrigationDirective.status === 'delay') {
-        // Delay irrigation
-        card.style.borderColor = 'var(--amber-300)';
-        badge.style.background = '#fef3c7';
-        badge.style.color = '#92400e';
-        badge.style.borderColor = '#fcd34d';
-        badge.innerText = `Directive: ${advice.irrigationDirective.badgeEn} / ${advice.irrigationDirective.badgeKn}`;
-        headline.innerText = advice.irrigationDirective.headlineEn;
-        rainIndicator.innerText = `🌧 ${rainChance}% Rain Chance`;
-        rainTimeline.innerText = `Forecasted in ${district} within 24-48h`;
-        
-        expl.innerText = `${advice.irrigationDirective.practicalActionEn} ${advice.irrigationDirective.soilNoteEn}`;
-
-        document.getElementById('action-1-num').innerText = '1. Hold Off Pumping / ಪಂಪ್ ಚಾಲೂ ಮಾಡಬೇಡಿ';
-        document.getElementById('action-1-en').innerText = advice.irrigationDirective.practicalActionEn;
-        document.getElementById('action-1-kn').innerText = advice.irrigationDirective.practicalActionKn;
-
-        document.getElementById('metric-rain-supply').innerText = `+${weather.precipitation || 4.2} mm`;
-        document.getElementById('metric-net-deficit').innerText = '0.0 mm';
-        document.getElementById('metric-power').innerText = '~3.5 kWh saved';
-      } else {
-        // Recommend irrigation
-        card.style.borderColor = 'var(--agri-primary)';
-        badge.style.background = 'var(--forest-100)';
-        badge.style.color = 'var(--forest-800)';
-        badge.style.borderColor = 'var(--agri-mint)';
-        badge.innerText = `Directive: ${advice.irrigationDirective.badgeEn} / ${advice.irrigationDirective.badgeKn}`;
-        headline.innerText = advice.irrigationDirective.headlineEn;
-        rainIndicator.innerText = `☀️ ${rainChance}% Rain (Dry)`;
-        rainTimeline.innerText = `Clear skies in ${district}`;
-
-        expl.innerText = `${advice.irrigationDirective.practicalActionEn} ${advice.irrigationDirective.soilNoteEn}`;
-
-        document.getElementById('action-1-num').innerText = '1. Apply Irrigation / ನೀರು ಹಾಯಿಸಿ';
-        document.getElementById('action-1-en').innerText = `Apply ~${advice.irrigationDirective.litersPerAcre.toLocaleString()} liters/acre (${advice.irrigationDirective.pumpRuntimeHours}).`;
-        document.getElementById('action-1-kn').innerText = advice.irrigationDirective.practicalActionKn;
-
-        document.getElementById('metric-rain-supply').innerText = '0.0 mm';
-        document.getElementById('metric-net-deficit').innerText = `${advice.irrigationDirective.waterNeedMm} mm`;
-        document.getElementById('metric-power').innerText = advice.irrigationDirective.pumpRuntimeHours;
+      let weather;
+      try {
+        weather = await fetchDistrictWeather(location);
+      } catch (err) {
+        if (requestId === irrigationRequestId) showIrrigationError(err);
+        return;
       }
+      if (requestId !== irrigationRequestId) return;
+
+      const advice = getCropAgroAdvice(cropName, soilType, weather, days).irrigationDirective;
+
+      el('directive-crop-info').innerText = `Crop: ${cropName} (${profile.kannadaName}) • ${weather.displayName} (${soilType.replace('_', ' ')} soil) • Weather at ${weather.observationTime}`;
+
+      const look = {
+        delay: { border: 'var(--amber-300)', bg: '#fef3c7', color: '#92400e', edge: '#fcd34d', action: '1. Hold Off Pumping / ಪಂಪ್ ಚಾಲೂ ಮಾಡಬೇಡಿ' },
+        none: { border: 'var(--agri-mint)', bg: 'var(--forest-100)', color: 'var(--forest-800)', edge: 'var(--agri-mint)', action: '1. No Watering Yet / ಸದ್ಯಕ್ಕೆ ನೀರು ಬೇಡ' },
+        irrigate: { border: 'var(--sky-600)', bg: '#dbeafe', color: '#1e40af', edge: '#93c5fd', action: '1. Apply Irrigation / ನೀರು ಹಾಯಿಸಿ' }
+      }[advice.status];
+
+      el('directive-card').style.borderColor = look.border;
+      const badge = el('directive-badge');
+      badge.style.background = look.bg;
+      badge.style.color = look.color;
+      badge.style.borderColor = look.edge;
+      badge.innerText = `${advice.badgeEn} / ${advice.badgeKn}`;
+
+      el('directive-headline').innerText = advice.headlineEn;
+      el('rain-forecast-indicator').innerText = `${advice.rainChance48h >= 40 ? '🌧' : '☀️'} ${advice.rainChance48h}% Rain Chance`;
+      el('rain-forecast-timeline').innerText = `${weather.talukName || weather.districtName}, next 48 hours`;
+      el('irrigation-explanation').innerText = `${advice.practicalActionEn} Based on today's weather, rain and evaporation for this place, assuming you last watered fully ${days} days ago.`;
+
+      el('action-1-num').innerText = look.action;
+      el('action-1-en').innerText = advice.summaryEn;
+      el('action-1-kn').innerText = advice.practicalActionKn;
+      el('action-2-en').innerText = advice.soilNoteEn;
+      el('action-2-kn').innerText = advice.soilNoteKn;
+
+      el('metric-etc').innerText = `${advice.etcToday} mm/day`;
+      el('metric-rain-supply').innerText = `${advice.expectedRain} mm`;
+      el('metric-net-deficit').innerText = `${advice.depletion} mm`;
+      el('metric-power').innerText = advice.pumpRuntimeHours;
+    }
+
+    function showIrrigationError(err) {
+      const message = err.code ? err.message : 'Irrigation advice could not be calculated. Please try again.';
+      for (const id of ['directive-crop-info', 'rain-forecast-timeline', 'action-1-kn', 'action-2-en', 'action-2-kn']) document.getElementById(id).innerText = '';
+      for (const id of ['rain-forecast-indicator', 'metric-etc', 'metric-rain-supply', 'metric-net-deficit', 'metric-power']) document.getElementById(id).innerText = '--';
+      document.getElementById('directive-badge').innerText = 'NOT AVAILABLE / ಲಭ್ಯವಿಲ್ಲ';
+      document.getElementById('directive-headline').innerText = 'Irrigation advice needs live weather';
+      document.getElementById('irrigation-explanation').innerText = message;
+      document.getElementById('action-1-num').innerText = '1. --';
+      document.getElementById('action-1-en').innerText = message;
     }
   </script>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="js/firebaseClient.js"></script>
 </body>
