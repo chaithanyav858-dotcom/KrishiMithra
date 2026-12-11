@@ -221,6 +221,147 @@ const KARNATAKA_DISTRICTS_TALUKS = {
       { en: 'Hosakote', kn: 'ಹೊಸಕೋಟೆ', lat: 13.0667, lon: 77.8000 },
       { en: 'Nelamangala', kn: 'ನೆಲಮಂಗಲ', lat: 13.1000, lon: 77.3833 }
     ]
+  },
+  'Bengaluru Urban': {
+    kannada: 'ಬೆಂಗಳೂರು ನಗರ',
+    zone: 'Eastern Dry Zone',
+    taluks: [
+      { en: 'Bengaluru North', kn: 'ಬೆಂಗಳೂರು ಉತ್ತರ', lat: 13.0400, lon: 77.5900 },
+      { en: 'Bengaluru South', kn: 'ಬೆಂಗಳೂರು ದಕ್ಷಿಣ', lat: 12.9000, lon: 77.5800 },
+      { en: 'Anekal', kn: 'ಆನೇಕಲ್', lat: 12.7100, lon: 77.6900 },
+      { en: 'Yelahanka', kn: 'ಯಲಹಂಕ', lat: 13.1007, lon: 77.5963 }
+    ]
+  },
+  'Kolar': {
+    kannada: 'ಕೋಲಾರ',
+    zone: 'Eastern Dry Zone',
+    taluks: [
+      { en: 'Kolar', kn: 'ಕೋಲಾರ', lat: 13.1367, lon: 78.1292 },
+      { en: 'Bangarapet', kn: 'ಬಂಗಾರಪೇಟೆ', lat: 12.9900, lon: 78.1800 },
+      { en: 'Malur', kn: 'ಮಾಲೂರು', lat: 13.0000, lon: 77.9400 },
+      { en: 'Mulbagal', kn: 'ಮುಳಬಾಗಿಲು', lat: 13.1600, lon: 78.4000 },
+      { en: 'Srinivaspur', kn: 'ಶ್ರೀನಿವಾಸಪುರ', lat: 13.3400, lon: 78.2100 }
+    ]
+  },
+  'Chikkaballapur': {
+    kannada: 'ಚಿಕ್ಕಬಳ್ಳಾಪುರ',
+    zone: 'Eastern Dry Zone',
+    taluks: [
+      { en: 'Chikkaballapur', kn: 'ಚಿಕ್ಕಬಳ್ಳಾಪುರ', lat: 13.4355, lon: 77.7315 },
+      { en: 'Gauribidanur', kn: 'ಗೌರಿಬಿದನೂರು', lat: 13.6100, lon: 77.5200 },
+      { en: 'Chintamani', kn: 'ಚಿಂತಾಮಣಿ', lat: 13.4000, lon: 78.0500 },
+      { en: 'Sidlaghatta', kn: 'ಶಿಡ್ಲಘಟ್ಟ', lat: 13.3900, lon: 77.8600 }
+    ]
+  },
+  'Ramanagara': {
+    kannada: 'ರಾಮನಗರ',
+    zone: 'Eastern Dry Zone',
+    taluks: [
+      { en: 'Ramanagara', kn: 'ರಾಮನಗರ', lat: 12.7209, lon: 77.2799 },
+      { en: 'Channapatna', kn: 'ಚನ್ನಪಟ್ಟಣ', lat: 12.6500, lon: 77.2100 },
+      { en: 'Kanakapura', kn: 'ಕನಕಪುರ', lat: 12.5500, lon: 77.4200 },
+      { en: 'Magadi', kn: 'ಮಾಗಡಿ', lat: 12.9600, lon: 77.2200 }
+    ]
+  },
+  'Chamarajanagar': {
+    kannada: 'ಚಾಮರಾಜನಗರ',
+    zone: 'Southern Dry Zone',
+    taluks: [
+      { en: 'Chamarajanagar', kn: 'ಚಾಮರಾಜನಗರ', lat: 11.9261, lon: 76.9437 },
+      { en: 'Kollegal', kn: 'ಕೊಳ್ಳೇಗಾಲ', lat: 12.1500, lon: 77.1100 },
+      { en: 'Gundlupet', kn: 'ಗುಂಡ್ಲುಪೇಟೆ', lat: 11.8100, lon: 76.6900 }
+    ]
+  },
+  'Dakshina Kannada': {
+    kannada: 'ದಕ್ಷಿಣ ಕನ್ನಡ',
+    zone: 'Coastal Zone',
+    taluks: [
+      { en: 'Mangaluru', kn: 'ಮಂಗಳೂರು', lat: 12.9141, lon: 74.8560 },
+      { en: 'Puttur', kn: 'ಪುತ್ತೂರು', lat: 12.7600, lon: 75.2000 },
+      { en: 'Bantwal', kn: 'ಬಂಟ್ವಾಳ', lat: 12.8900, lon: 75.0300 },
+      { en: 'Belthangady', kn: 'ಬೆಳ್ತಂಗಡಿ', lat: 12.9800, lon: 75.2700 },
+      { en: 'Sullia', kn: 'ಸುಳ್ಯ', lat: 12.5600, lon: 75.3900 }
+    ]
+  },
+  'Uttara Kannada': {
+    kannada: 'ಉತ್ತರ ಕನ್ನಡ',
+    zone: 'Coastal & Hill Zone',
+    taluks: [
+      { en: 'Karwar', kn: 'ಕಾರವಾರ', lat: 14.8136, lon: 74.1297 },
+      { en: 'Sirsi', kn: 'ಶಿರಸಿ', lat: 14.6200, lon: 74.8300 },
+      { en: 'Kumta', kn: 'ಕುಮಟಾ', lat: 14.4200, lon: 74.4200 },
+      { en: 'Bhatkal', kn: 'ಭಟ್ಕಳ', lat: 13.9900, lon: 74.5500 },
+      { en: 'Haliyal', kn: 'ಹಳಿಯಾಳ', lat: 15.3300, lon: 74.7600 }
+    ]
+  },
+  'Raichur': {
+    kannada: 'ರಾಯಚೂರು',
+    zone: 'Northeastern Dry Zone',
+    taluks: [
+      { en: 'Raichur', kn: 'ರಾಯಚೂರು', lat: 16.2120, lon: 77.3439 },
+      { en: 'Sindhanur', kn: 'ಸಿಂಧನೂರು', lat: 15.7700, lon: 76.7600 },
+      { en: 'Manvi', kn: 'ಮಾನ್ವಿ', lat: 15.9900, lon: 77.0500 },
+      { en: 'Lingsugur', kn: 'ಲಿಂಗಸೂಗೂರು', lat: 16.1600, lon: 76.5200 }
+    ]
+  },
+  'Bidar': {
+    kannada: 'ಬೀದರ್',
+    zone: 'Northeastern Transition Zone',
+    taluks: [
+      { en: 'Bidar', kn: 'ಬೀದರ್', lat: 17.9104, lon: 77.5199 },
+      { en: 'Basavakalyan', kn: 'ಬಸವಕಲ್ಯಾಣ', lat: 17.8700, lon: 76.9500 },
+      { en: 'Bhalki', kn: 'ಭಾಲ್ಕಿ', lat: 18.0400, lon: 77.2100 },
+      { en: 'Humnabad', kn: 'ಹುಮ್ನಾಬಾದ್', lat: 17.7700, lon: 77.1300 }
+    ]
+  },
+  'Yadgir': {
+    kannada: 'ಯಾದಗಿರಿ',
+    zone: 'Northeastern Dry Zone',
+    taluks: [
+      { en: 'Yadgir', kn: 'ಯಾದಗಿರಿ', lat: 16.7702, lon: 77.1376 },
+      { en: 'Shahapur', kn: 'ಶಹಾಪುರ', lat: 16.6900, lon: 76.8400 },
+      { en: 'Shorapur', kn: 'ಶೋರಾಪುರ', lat: 16.5200, lon: 76.7600 }
+    ]
+  },
+  'Koppal': {
+    kannada: 'ಕೊಪ್ಪಳ',
+    zone: 'Northern Dry Zone',
+    taluks: [
+      { en: 'Koppal', kn: 'ಕೊಪ್ಪಳ', lat: 15.3547, lon: 76.1548 },
+      { en: 'Gangavathi', kn: 'ಗಂಗಾವತಿ', lat: 15.4300, lon: 76.5300 },
+      { en: 'Kushtagi', kn: 'ಕುಷ್ಟಗಿ', lat: 15.7600, lon: 76.2000 },
+      { en: 'Yelburga', kn: 'ಯಲಬುರ್ಗಾ', lat: 15.6200, lon: 76.0100 }
+    ]
+  },
+  'Gadag': {
+    kannada: 'ಗದಗ',
+    zone: 'Northern Dry Zone',
+    taluks: [
+      { en: 'Gadag', kn: 'ಗದಗ', lat: 15.4315, lon: 75.6355 },
+      { en: 'Ron', kn: 'ರೋಣ', lat: 15.7000, lon: 75.7300 },
+      { en: 'Shirahatti', kn: 'ಶಿರಹಟ್ಟಿ', lat: 15.2300, lon: 75.5900 },
+      { en: 'Nargund', kn: 'ನರಗುಂದ', lat: 15.7200, lon: 75.3800 }
+    ]
+  },
+  'Haveri': {
+    kannada: 'ಹಾವೇರಿ',
+    zone: 'Northern Transition Zone',
+    taluks: [
+      { en: 'Haveri', kn: 'ಹಾವೇರಿ', lat: 14.7951, lon: 75.3991 },
+      { en: 'Ranebennur', kn: 'ರಾಣೇಬೆನ್ನೂರು', lat: 14.6200, lon: 75.6200 },
+      { en: 'Byadgi', kn: 'ಬ್ಯಾಡಗಿ', lat: 14.6800, lon: 75.4900 },
+      { en: 'Savanur', kn: 'ಸವಣೂರು', lat: 14.9700, lon: 75.3400 }
+    ]
+  },
+  'Vijayanagara': {
+    kannada: 'ವಿಜಯನಗರ',
+    zone: 'Northeastern Dry Zone',
+    taluks: [
+      { en: 'Hosapete', kn: 'ಹೊಸಪೇಟೆ', lat: 15.2689, lon: 76.3909 },
+      { en: 'Harapanahalli', kn: 'ಹರಪನಹಳ್ಳಿ', lat: 14.7900, lon: 75.9900 },
+      { en: 'Hagaribommanahalli', kn: 'ಹಗರಿಬೊಮ್ಮನಹಳ್ಳಿ', lat: 15.0500, lon: 76.2100 },
+      { en: 'Kudligi', kn: 'ಕೂಡ್ಲಿಗಿ', lat: 14.9000, lon: 76.3900 }
+    ]
   }
 };
 
@@ -236,9 +377,34 @@ function matchesExactTerm(text, term) {
   return rx.test(text);
 }
 
+const LOCATION_ALIASES = {
+  'bangalore': 'Bengaluru Urban',
+  'bengaluru': 'Bengaluru Urban',
+  'hubli': 'Hubballi',
+  'belgaum': 'Belagavi',
+  'gulbarga': 'Kalaburagi',
+  'bijapur': 'Vijayapura',
+  'bellary': 'Ballari',
+  'shimoga': 'Shivamogga',
+  'chikmagalur': 'Chikkamagaluru',
+  'tumkur': 'Tumakuru',
+  'mysore': 'Mysuru',
+  'mangalore': 'Mangaluru',
+  'coorg': 'Kodagu',
+  'hospet': 'Hosapete',
+  'mercara': 'Madikeri'
+};
+
 function resolveKarnatakaLocation(query) {
   if (!query) query = 'Hassan';
-  const cleanQ = String(query).trim();
+  let cleanQ = String(query).trim();
+
+  // Apply common alternate spelling aliases cleanly
+  for (const [alias, canonical] of Object.entries(LOCATION_ALIASES)) {
+    if (matchesExactTerm(cleanQ, alias)) {
+      cleanQ = cleanQ.replace(new RegExp(escapeRx(alias), 'ig'), canonical);
+    }
+  }
 
   // 1. Check if query matches any District first
   for (const [distName, distObj] of Object.entries(KARNATAKA_DISTRICTS_TALUKS)) {
@@ -254,7 +420,8 @@ function resolveKarnatakaLocation(query) {
             lat: t.lat,
             lon: t.lon,
             zone: distObj.zone,
-            isTaluk: true
+            isTaluk: true,
+            matched: true
           };
         }
       }
@@ -269,7 +436,8 @@ function resolveKarnatakaLocation(query) {
             lat: t.lat,
             lon: t.lon,
             zone: distObj.zone,
-            isTaluk: true
+            isTaluk: false,
+            matched: true
           };
         }
       }
@@ -282,7 +450,8 @@ function resolveKarnatakaLocation(query) {
         lat: defTaluk.lat,
         lon: defTaluk.lon,
         zone: distObj.zone,
-        isTaluk: false
+        isTaluk: false,
+        matched: true
       };
     }
   }
@@ -299,13 +468,14 @@ function resolveKarnatakaLocation(query) {
           lat: t.lat,
           lon: t.lon,
           zone: distObj.zone,
-          isTaluk: true
+          isTaluk: true,
+          matched: true
         };
       }
     }
   }
 
-  // 3. Fallback to Hassan
+  // 3. Fallback to Hassan (marked matched: false so weather geocoding can check custom places)
   return {
     district: 'Hassan',
     districtKn: 'ಹಾಸನ',
@@ -314,29 +484,22 @@ function resolveKarnatakaLocation(query) {
     lat: 13.0033,
     lon: 76.1004,
     zone: 'Southern Transition Zone',
-    isTaluk: false
+    isTaluk: false,
+    matched: false
   };
 }
 
-const DISTRICT_DATA = {
-  'Hassan': { lat: 13.0033, lon: 76.1004, kannada: 'ಹಾಸನ', zone: 'Southern Transition Zone' },
-  'Mandya': { lat: 12.5226, lon: 76.8973, kannada: 'ಮಂಡ್ಯ', zone: 'Southern Dry / Cauvery Basin' },
-  'Mysuru': { lat: 12.2958, lon: 76.6394, kannada: 'ಮೈಸೂರು', zone: 'Southern Dry Zone' },
-  'Shivamogga': { lat: 13.9299, lon: 75.5681, kannada: 'ಶಿವಮೊಗ್ಗ', zone: 'Malnad / Central Zone' },
-  'Chikkamagaluru': { lat: 13.3161, lon: 75.7720, kannada: 'ಚಿಕ್ಕಮಗಳೂರು', zone: 'Hill / Coffee Tract' },
-  'Belagavi': { lat: 15.8497, lon: 74.4977, kannada: 'ಬೆಳಗಾವಿ', zone: 'Northern Transition Zone' },
-  'Dharwad': { lat: 15.4589, lon: 75.0078, kannada: 'ಧಾರವಾಡ', zone: 'Northern Transition / Black Soil' },
-  'Tumakuru': { lat: 13.3409, lon: 77.1006, kannada: 'ತುಮಕೂರು', zone: 'Eastern Dry Zone' },
-  'Davangere': { lat: 14.4644, lon: 75.9218, kannada: 'ದಾವಣಗೆರೆ', zone: 'Central Dry Zone' },
-  'Bengaluru Rural': { lat: 13.2846, lon: 77.5684, kannada: 'ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ', zone: 'Eastern Dry Zone' },
-  'Bagalkot': { lat: 16.1817, lon: 75.6958, kannada: 'ಬಾಗಲಕೋಟೆ', zone: 'Northern Dry Zone' },
-  'Ballari': { lat: 15.1394, lon: 76.9214, kannada: 'ಬಳ್ಳಾರಿ', zone: 'Northeastern Dry Zone' },
-  'Kalaburagi': { lat: 17.3297, lon: 76.8343, kannada: 'ಕಲಬುರಗಿ', zone: 'Northeastern Transition Zone' },
-  'Vijayapura': { lat: 16.8302, lon: 75.7100, kannada: 'ವಿಜಯಪುರ', zone: 'Northern Dry Zone' },
-  'Kodagu': { lat: 12.4244, lon: 75.7382, kannada: 'ಕೊಡಗು', zone: 'Western Ghats / Plantation' },
-  'Udupi': { lat: 13.3409, lon: 74.7421, kannada: 'ಉಡುಪಿ', zone: 'Coastal Zone' },
-  'Chitradurga': { lat: 14.2251, lon: 76.3980, kannada: 'ಚಿತ್ರದುರ್ಗ', zone: 'Central Dry Zone' }
-};
+const DISTRICT_DATA = Object.fromEntries(
+  Object.entries(KARNATAKA_DISTRICTS_TALUKS).map(([k, v]) => [
+    k,
+    {
+      lat: v.taluks[0].lat,
+      lon: v.taluks[0].lon,
+      kannada: v.kannada,
+      zone: v.zone
+    }
+  ])
+);
 
 const CROP_PROFILES = {
   'Red Gram (Tur / Pigeonpea)': {
@@ -537,10 +700,10 @@ function evaluateCrop(inputs) {
   const scores = [];
 
   // Regional Zone Categories
-  const isNorthKarnataka = ['Kalaburagi', 'Vijayapura', 'Bagalkot', 'Belagavi', 'Dharwad', 'Ballari'].includes(dist);
+  const isNorthKarnataka = ['Kalaburagi', 'Vijayapura', 'Bagalkot', 'Belagavi', 'Dharwad', 'Ballari', 'Bidar', 'Yadgir', 'Raichur', 'Koppal', 'Gadag', 'Haveri', 'Vijayanagara'].includes(dist);
   const isMalnadPlantation = ['Chikkamagaluru', 'Kodagu'].includes(dist) || taluk.toLowerCase().includes('sakleshpur');
-  const isCoastal = ['Udupi'].includes(dist);
-  const isSouthernDryZone = ['Hassan', 'Mandya', 'Tumakuru', 'Mysuru', 'Bengaluru Rural', 'Chitradurga'].includes(dist);
+  const isCoastal = ['Udupi', 'Dakshina Kannada', 'Uttara Kannada'].includes(dist);
+  const isSouthernDryZone = ['Hassan', 'Mandya', 'Tumakuru', 'Mysuru', 'Bengaluru Rural', 'Bengaluru Urban', 'Kolar', 'Chikkaballapur', 'Ramanagara', 'Chamarajanagar', 'Chitradurga'].includes(dist);
   const isCentralZone = ['Davangere', 'Shivamogga'].includes(dist);
 
   for (const [cropName, profile] of Object.entries(CROP_PROFILES)) {
@@ -740,29 +903,93 @@ function decodeWeatherCode(code) {
   return { textEn: 'Mild Weather', textKn: 'ಸಾಧಾರಣ ಹವಾಮಾನ', icon: '🌤️' };
 }
 
-async function fetchDistrictWeather(locationName) {
-  const locInfo = resolveKarnatakaLocation(locationName);
-  const fallback = getFallbackWeather(locInfo.district);
+function formatWeatherTimestamp(isoStr) {
+  if (!isoStr) return 'Live Model';
+  try {
+    const dt = new Date(isoStr);
+    if (Number.isNaN(dt.getTime())) return isoStr;
+    return dt.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true });
+  } catch (e) {
+    return isoStr;
+  }
+}
+
+async function fetchDistrictWeather(locationInput) {
+  let customGeo = null;
+  let locationName = typeof locationInput === 'string' ? locationInput : (locationInput && locationInput.label) || 'Hassan';
+
+  if (locationInput && typeof locationInput === 'object' && typeof locationInput.lat === 'number' && typeof locationInput.lon === 'number') {
+    customGeo = {
+      lat: locationInput.lat,
+      lon: locationInput.lon,
+      displayName: locationInput.label || 'Your GPS Farm Location',
+      districtName: locationInput.label || 'GPS Location',
+      talukName: null,
+      kannadaName: 'ನಿಮ್ಮ ಸ್ಥಳ',
+      zone: 'Live GPS Coordinates'
+    };
+  }
+
+  let locInfo = resolveKarnatakaLocation(locationName);
+
+  // If query is not in our Karnataka dictionary, geocode via Open-Meteo Geocoding API
+  if (!customGeo && !locInfo.matched && typeof locationName === 'string' && locationName.trim().length >= 2) {
+    try {
+      const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(locationName.trim())}&count=5&language=en&format=json`;
+      const geoRes = await fetch(geoUrl);
+      if (geoRes.ok) {
+        const geoJson = await geoRes.json();
+        const results = geoJson.results || [];
+        const best = results.find(r => r.country_code === 'IN' && r.admin1 === 'Karnataka')
+          || results.find(r => r.country_code === 'IN')
+          || results[0];
+        if (best) {
+          customGeo = {
+            lat: best.latitude,
+            lon: best.longitude,
+            displayName: [best.name, best.admin1, best.country].filter(Boolean).join(', '),
+            districtName: best.name,
+            talukName: null,
+            kannadaName: best.admin1 || 'India',
+            zone: best.admin1 ? `${best.admin1} Region` : 'Live Geocoded Location'
+          };
+        }
+      }
+    } catch (e) {
+      // Fallback to locInfo if geocoding fails
+    }
+  }
+
+  const targetLat = customGeo ? customGeo.lat : locInfo.lat;
+  const targetLon = customGeo ? customGeo.lon : locInfo.lon;
+  const cleanDisplay = customGeo
+    ? customGeo.displayName
+    : (locInfo.isTaluk && locInfo.taluk.toLowerCase() !== locInfo.district.toLowerCase()
+      ? `${locInfo.taluk}, ${locInfo.district}, Karnataka`
+      : `${locInfo.district}, Karnataka`);
+
+  const fallback = getFallbackWeather(customGeo ? customGeo.districtName : locInfo.district);
   const fallbackData = {
     ...fallback,
-    location: locInfo.isTaluk ? `${locInfo.taluk}, ${locInfo.district}, Karnataka` : `${locInfo.district}, Karnataka`,
-    districtName: locInfo.district,
-    talukName: locInfo.isTaluk ? locInfo.taluk : null,
-    kannadaName: locInfo.isTaluk ? locInfo.talukKn : locInfo.districtKn,
-    lat: locInfo.lat,
-    lon: locInfo.lon,
-    zone: locInfo.zone
+    location: cleanDisplay,
+    displayName: cleanDisplay,
+    districtName: customGeo ? customGeo.districtName : locInfo.district,
+    talukName: customGeo ? null : (locInfo.isTaluk ? locInfo.taluk : null),
+    kannadaName: customGeo ? customGeo.kannadaName : (locInfo.isTaluk ? locInfo.talukKn : locInfo.districtKn),
+    lat: targetLat,
+    lon: targetLon,
+    zone: customGeo ? customGeo.zone : locInfo.zone
   };
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  const timeoutId = setTimeout(() => controller.abort(), 9000);
 
   try {
     const params = new URLSearchParams({
-      latitude: String(locInfo.lat),
-      longitude: String(locInfo.lon),
-      current: 'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,surface_pressure',
-      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+      latitude: String(targetLat),
+      longitude: String(targetLon),
+      current: 'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl,surface_pressure',
+      daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum',
       timezone: 'auto',
       forecast_days: '5'
     });
@@ -784,30 +1011,26 @@ async function fetchDistrictWeather(locationName) {
 
     const condition = decodeWeatherCode(current.weather_code);
     const forecast = daily.time.map((date, index) => ({
-      day: index === 0 ? 'Today' : new Date(`${date}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'long' }),
+      day: index === 0 ? 'Today' : new Date(`${date}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short' }),
       date,
       maxTemp: daily.temperature_2m_max[index],
       minTemp: daily.temperature_2m_min[index],
       rainChance: daily.precipitation_probability_max[index] ?? 0,
+      rainMm: daily.precipitation_sum ? (daily.precipitation_sum[index] ?? 0) : 0,
       weatherCode: daily.weather_code[index] ?? 0
     }));
 
     return {
       ...fallbackData,
-      location: fallbackData.location,
-      districtName: locInfo.district,
-      talukName: locInfo.isTaluk ? locInfo.taluk : null,
-      kannadaName: locInfo.isTaluk ? locInfo.talukKn : locInfo.districtKn,
-      zone: locInfo.zone,
-      lat: locInfo.lat,
-      lon: locInfo.lon,
+      location: cleanDisplay,
+      displayName: cleanDisplay,
       temperature: current.temperature_2m,
       apparentTemperature: current.apparent_temperature,
       humidity: current.relative_humidity_2m,
       precipitation: current.precipitation ?? 0,
       rainChance: forecast[0]?.rainChance ?? 0,
       windSpeed: current.wind_speed_10m,
-      pressure: current.surface_pressure ?? 1012,
+      pressure: Math.round(current.pressure_msl ?? current.surface_pressure ?? 1012),
       conditionText: condition.textEn,
       conditionKn: condition.textKn,
       icon: condition.icon,
@@ -823,11 +1046,12 @@ async function fetchDistrictWeather(locationName) {
           maxTemp: day.maxTemp,
           minTemp: day.minTemp,
           rainChance: day.rainChance,
+          rainMm: day.rainMm,
           icon: dayCondition.icon
         };
       }),
       isLive: true,
-      observationTime: current.time || 'Live Model'
+      observationTime: formatWeatherTimestamp(current.time)
     };
   } catch (error) {
     console.warn('Live weather unavailable; using regional fallback:', error);
@@ -840,17 +1064,30 @@ async function fetchDistrictWeather(locationName) {
 function getFallbackWeather(districtName) {
   const district = DISTRICT_DATA[districtName] || DISTRICT_DATA['Hassan'];
   const baselines = {
-    'Hassan': { temp: 26.8, hum: 74, rain: 45, wind: 12.4, condEn: 'Light Drizzle', condKn: 'ತುಂತುರು ಮಳೆ', icon: '🌦️' },
-    'Dharwad': { temp: 29.5, hum: 58, rain: 20, wind: 14.1, condEn: 'Partly Cloudy', condKn: 'ಭಾಗಶಃ ಮೋಡ', icon: '⛅' },
-    'Belagavi': { temp: 27.2, hum: 68, rain: 35, wind: 13.0, condEn: 'Scattered Clouds', condKn: 'ಮೋಡ ಕವಿದ ವಾತಾವರಣ', icon: '☁️' },
-    'Mandya': { temp: 28.6, hum: 66, rain: 25, wind: 10.2, condEn: 'Warm & Sunny', condKn: 'ಬಿಸಿಲು', icon: '☀️' },
-    'Mysuru': { temp: 28.0, hum: 70, rain: 30, wind: 11.0, condEn: 'Partly Cloudy', condKn: 'ಭಾಗಶಃ ಮೋಡ', icon: '⛅' },
-    'Shivamogga': { temp: 27.0, hum: 78, rain: 55, wind: 11.5, condEn: 'Intermittent Showers', condKn: 'ಚದುರಿದ ಮಳೆ', icon: '🌧️' },
-    'Chikkamagaluru': { temp: 24.2, hum: 82, rain: 60, wind: 13.8, condEn: 'Mist & Showers', condKn: 'ಮಂಜು ಮತ್ತು ತುಂತುರು ಮಳೆ', icon: '🌦️' },
-    'Ballari': { temp: 32.4, hum: 44, rain: 10, wind: 15.0, condEn: 'Dry & Sunny', condKn: 'ಒಣ ಬಿಸಿಲು', icon: '☀️' }
+    'Hassan': { temp: 26.8, hum: 64, rain: 20, wind: 11.4, condEn: 'Partly Cloudy', condKn: 'ಭಾಗಶಃ ಮೋಡ', icon: '⛅' },
+    'Dharwad': { temp: 29.5, hum: 52, rain: 10, wind: 13.1, condEn: 'Partly Cloudy', condKn: 'ಭಾಗಶಃ ಮೋಡ', icon: '⛅' },
+    'Belagavi': { temp: 27.2, hum: 58, rain: 15, wind: 13.0, condEn: 'Partly Cloudy', condKn: 'ಭಾಗಶಃ ಮೋಡ', icon: '⛅' },
+    'Mandya': { temp: 28.6, hum: 56, rain: 10, wind: 10.2, condEn: 'Warm & Sunny', condKn: 'ಬಿಸಿಲು', icon: '☀️' },
+    'Mysuru': { temp: 28.0, hum: 60, rain: 15, wind: 11.0, condEn: 'Partly Cloudy', condKn: 'ಭಾಗಶಃ ಮೋಡ', icon: '⛅' },
+    'Shivamogga': { temp: 27.0, hum: 68, rain: 25, wind: 11.5, condEn: 'Partly Cloudy', condKn: 'ಭಾಗಶಃ ಮೋಡ', icon: '⛅' },
+    'Chikkamagaluru': { temp: 24.2, hum: 72, rain: 25, wind: 12.8, condEn: 'Mild & Misty', condKn: 'ತಂಪಾದ ಹವಾಮಾನ', icon: '🌤️' },
+    'Ballari': { temp: 31.4, hum: 44, rain: 5, wind: 14.0, condEn: 'Dry & Sunny', condKn: 'ಒಣ ಬಿಸಿಲು', icon: '☀️' }
   };
 
-  const b = baselines[districtName] || { temp: 27.5, hum: 65, rain: 30, wind: 12.0, condEn: 'Mild Weather', condKn: 'ಸಾಧಾರಣ ಹವಾಮಾನ', icon: '🌤️' };
+  const b = baselines[districtName] || { temp: 27.5, hum: 58, rain: 15, wind: 12.0, condEn: 'Mild Weather', condKn: 'ಸಾಧಾರಣ ಹವಾಮಾನ', icon: '🌤️' };
+
+  const dynamicForecast = [0, 1, 2, 3, 4].map(offset => {
+    const dt = new Date();
+    dt.setDate(dt.getDate() + offset);
+    return {
+      dayName: offset === 0 ? 'Today' : dt.toLocaleDateString('en-IN', { weekday: 'short' }),
+      date: dt.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }),
+      maxTemp: Math.round(b.temp + 2 + (offset % 2)),
+      minTemp: Math.round(b.temp - 7),
+      rainChance: offset === 0 ? b.rain : Math.max(5, b.rain - offset * 2),
+      icon: offset === 0 ? b.icon : '🌤️'
+    };
+  });
 
   return {
     location: `${districtName}, Karnataka`,
@@ -858,24 +1095,18 @@ function getFallbackWeather(districtName) {
     kannadaName: district.kannada,
     zone: district.zone,
     temperature: b.temp,
-    apparentTemperature: b.temp + 1.2,
+    apparentTemperature: b.temp + 1.0,
     humidity: b.hum,
-    precipitation: b.rain > 40 ? 3.5 : 0.4,
+    precipitation: 0.0,
     rainChance: b.rain,
     windSpeed: b.wind,
     pressure: 1012,
     conditionText: b.condEn,
     conditionKn: b.condKn,
     icon: b.icon,
-    forecast: [
-      { dayName: 'Today', date: 'Oct 29', maxTemp: Math.round(b.temp + 2), minTemp: Math.round(b.temp - 6), rainChance: b.rain, icon: b.icon },
-      { dayName: 'Fri', date: 'Oct 30', maxTemp: Math.round(b.temp + 3), minTemp: Math.round(b.temp - 5), rainChance: Math.max(10, b.rain - 10), icon: '⛅' },
-      { dayName: 'Sat', date: 'Oct 31', maxTemp: Math.round(b.temp + 3), minTemp: Math.round(b.temp - 5), rainChance: 15, icon: '☀️' },
-      { dayName: 'Sun', date: 'Nov 01', maxTemp: Math.round(b.temp + 4), minTemp: Math.round(b.temp - 4), rainChance: 10, icon: '☀️' },
-      { dayName: 'Mon', date: 'Nov 02', maxTemp: Math.round(b.temp + 3), minTemp: Math.round(b.temp - 5), rainChance: 20, icon: '🌤️' }
-    ],
+    forecast: dynamicForecast,
     isLive: false,
-    observationTime: 'Current Regional Model'
+    observationTime: 'Regional Baseline (Offline)'
   };
 }
 

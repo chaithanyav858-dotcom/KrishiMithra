@@ -1,0 +1,7 @@
+# Local-only dev servers & React/Express source not used by Vercel static + Python API deployment
+node_modules/
+client/
+server/
+html-css/
+public/server.js
+.git/
