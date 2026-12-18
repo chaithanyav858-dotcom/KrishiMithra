@@ -31,11 +31,6 @@ export function LandingPage({ setActivePage }) {
       {/* Hero Section */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-agri-deep via-agri to-[#144733] text-white p-8 md:p-16 shadow-lg border border-agri-leaf/20">
         <div className="relative z-10 max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-agri-leaf/20 border border-agri-leaf/40 text-xs font-semibold text-agri-mist">
-            <Sparkles className="w-3.5 h-3.5 text-agri-mint" />
-            <span>5th Sem CSE Mini Project • Malnad College of Engineering, Hassan</span>
-          </div>
-
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
             Smart farming decisions powered by <span className="text-agri-mint underline decoration-agri-leaf/50">AI & real-time weather</span> insights.
           </h1>
